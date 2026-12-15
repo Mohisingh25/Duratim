@@ -1,0 +1,133 @@
+{
+ "plant-press": {
+  "alt": "The hot press line inside the Duratim plant in Hoshiarpur",
+  "w": 1833,
+  "h": 1349,
+  "widths": [
+   640,
+   1100,
+   1600
+  ],
+  "jpg": 1100
+ },
+ "plant-detail": {
+  "alt": "Looking up at the daylight openings of a multi-daylight hot press",
+  "w": 294,
+  "h": 946,
+  "widths": [
+   294
+  ],
+  "jpg": 294
+ },
+ "interior-corridor": {
+  "alt": "A long corridor lined with vertical timber slats",
+  "w": 917,
+  "h": 1459,
+  "widths": [
+   520,
+   917
+  ],
+  "jpg": 917
+ },
+ "interior-doorway": {
+  "alt": "A timber-panelled doorway opening onto a sunlit living space",
+  "w": 917,
+  "h": 1459,
+  "widths": [
+   520,
+   917
+  ],
+  "jpg": 917
+ },
+ "board-samples": {
+  "alt": "Plywood and veneer sample boards laid out on a table",
+  "w": 917,
+  "h": 1460,
+  "widths": [
+   520,
+   917
+  ],
+  "jpg": 917
+ },
+ "kitchen-cabinets": {
+  "alt": "A modern kitchen with oak-finish cabinets and a built-in oven",
+  "w": 917,
+  "h": 1459,
+  "widths": [
+   520,
+   917
+  ],
+  "jpg": 917
+ },
+ "staircase": {
+  "alt": "A floating timber staircase beside a dark wood-panelled wall",
+  "w": 917,
+  "h": 1459,
+  "widths": [
+   520,
+   917
+  ],
+  "jpg": 917
+ },
+ "kitchen-sink": {
+  "alt": "A bright kitchen counter with a sink below a window",
+  "w": 1831,
+  "h": 2916,
+  "widths": [
+   520,
+   917,
+   1400
+  ],
+  "jpg": 917
+ },
+ "slat-wall": {
+  "alt": "A grey sofa in front of a wall of vertical timber slats",
+  "w": 917,
+  "h": 1459,
+  "widths": [
+   520,
+   917
+  ],
+  "jpg": 917
+ },
+ "living-room": {
+  "alt": "A living room with display shelving and cream leather seating",
+  "w": 541,
+  "h": 854,
+  "widths": [
+   541
+  ],
+  "jpg": 541
+ },
+ "plantation": {
+  "alt": "Tall plantation trees grown as an agro-forestry crop in Punjab",
+  "w": 1832,
+  "h": 1462,
+  "widths": [
+   640,
+   1100,
+   1500
+  ],
+  "jpg": 1100
+ },
+ "rings-dark": {
+  "alt": "",
+  "w": 1600,
+  "h": 942,
+  "widths": [
+   800,
+   1600
+  ],
+  "jpg": 1100
+ },
+ "herringbone-dark": {
+  "alt": "",
+  "w": 1460,
+  "h": 916,
+  "widths": [
+   800,
+   1460
+  ],
+  "jpg": 1100
+ }
+}
