@@ -4,6 +4,7 @@
 export const technologies = [
   {
     id: "mattcore",
+    tag: "Gap-free core",
     name: "MattCore",
     icon: "mattcore",
     short: "A solid, gap-free core before the face veneer goes on.",
@@ -11,6 +12,7 @@ export const technologies = [
   },
   {
     id: "quadpro",
+    tag: "Pressed four times",
     name: "QuadPro Cycle",
     icon: "quadpro",
     short: "Four pressing stages lock the layers tighter.",
@@ -18,6 +20,7 @@ export const technologies = [
   },
   {
     id: "truecal",
+    tag: "Calibrated on both sides",
     name: "TrueCal Calibration",
     icon: "truecal",
     short: "Both sides calibrated to one uniform thickness.",
@@ -25,6 +28,7 @@ export const technologies = [
   },
   {
     id: "termiguard",
+    tag: "Termite and borer treated",
     name: "TermiGuard",
     icon: "termiguard",
     short: "Every core veneer treated against termites and borers.",
@@ -32,6 +36,7 @@ export const technologies = [
   },
   {
     id: "firoguard",
+    tag: "Fire-retardant grades",
     name: "FiroGuard",
     icon: "firoguard",
     short: "Fire retardant through the core, certified to IS 5509.",
@@ -39,6 +44,7 @@ export const technologies = [
   },
   {
     id: "boilguard",
+    tag: "144-hour boil tested",
     name: "BoilGuard 144",
     icon: "boilguard",
     short: "144 hours in boiling water without delaminating.",
@@ -46,6 +52,7 @@ export const technologies = [
   },
   {
     id: "pure",
+    tag: "Low emission, E0/E1",
     name: "Pure E0/E1",
     icon: "pure-e1",
     short: "Low formaldehyde emission for cleaner indoor air.",
@@ -67,6 +74,7 @@ export const process = [
 export const products = [
   {
     id: "magnum",
+    tags: ["All seven technologies", "Fire retardant"],
     name: "Magnum",
     line: "A lifetime promise",
     grade: "All seven Duratim technologies",
@@ -87,6 +95,7 @@ export const products = [
   },
   {
     id: "dura-pro-fr",
+    tags: ["Fire retardant", "BWP grade"],
     name: "Dura Pro FR",
     line: "Fire retardant BWP grade",
     grade: "Fire retardant, BWP grade",
@@ -107,6 +116,7 @@ export const products = [
   },
   {
     id: "dura-pro",
+    tags: ["100% hardwood", "BWP grade"],
     name: "Dura Pro",
     line: "100% hardwood BWP grade plywood",
     grade: "100% hardwood, BWP grade",
@@ -127,6 +137,7 @@ export const products = [
   },
   {
     id: "elite",
+    tags: ["Boiling water proof", "BWP grade"],
     name: "Elite",
     line: "100% boiling water proof plywood",
     grade: "100% boiling water proof",
@@ -147,6 +158,7 @@ export const products = [
   },
   {
     id: "select-pro",
+    tags: ["Hardwood", "BWR grade"],
     name: "Select Pro",
     line: "Hardwood construction, BWR grade",
     grade: "Hardwood construction, BWR grade",
@@ -167,6 +179,7 @@ export const products = [
   },
   {
     id: "select",
+    tags: ["Everyday furniture", "BWR grade"],
     name: "Select",
     line: "Alternate construction, BWR grade",
     grade: "Alternate construction, BWR grade",
@@ -187,10 +200,11 @@ export const products = [
   },
 ];
 
-// Grade finder on the home page: a room, a photo, and the grades the brochure recommends for it.
+// Grade finder (products page) and the photo tiles on the home page: a room, a photo, and the grades the brochure recommends for it.
 export const spaces = [
   {
     id: "kitchens",
+    tile: "Kitchens",
     label: "Kitchens",
     photo: "kitchen-cabinets",
     text: "Steam, spills and heat are part of every kitchen. These grades are bonded with BWP-grade resin and tested for 144 hours in boiling water.",
@@ -198,6 +212,7 @@ export const spaces = [
   },
   {
     id: "humid",
+    tile: "Bathrooms",
     label: "Bathrooms and humid spaces",
     photo: "kitchen-sink",
     text: "Where moisture never fully leaves, the bond is what matters. Both grades stay firmly bonded through BoilGuard 144 testing.",
@@ -205,6 +220,7 @@ export const spaces = [
   },
   {
     id: "furniture",
+    tile: "Wardrobes and beds",
     label: "Wardrobes, beds and shelving",
     photo: "living-room",
     text: "For furniture in dry and moderately humid rooms. BWR-grade bonding and both-side calibration make clean joinery and neat finishing easy.",
@@ -212,6 +228,7 @@ export const spaces = [
   },
   {
     id: "public",
+    tile: "Offices and hotels",
     label: "Offices, hotels and hospitals",
     photo: "interior-corridor",
     text: "Spaces where safety comes first need plywood that resists fire. Dura Pro FR is treated through the core and certified to IS 5509.",
@@ -219,6 +236,7 @@ export const spaces = [
   },
   {
     id: "life",
+    tile: "A home for life",
     label: "A home built for life",
     photo: "slat-wall",
     text: "Magnum carries all seven Duratim technologies and a lifetime warranty. It is plywood you choose once, for life.",
@@ -227,14 +245,38 @@ export const spaces = [
 ];
 
 export const standards = [
-  { code: "IS 303", what: "Plywood for general purposes" },
-  { code: "IS 710", what: "Marine plywood" },
-  { code: "IS 1659", what: "Block boards" },
-  { code: "IS 2202", what: "Wooden flush door shutters" },
-  { code: "IS 5509", what: "Fire-retardant plywood" },
-  { code: "E1", what: "Low formaldehyde emission class" },
-  { code: "CE", what: "CE marking" },
+  { code: "IS 303", what: "Plywood for general purposes", group: "Indian Standards" },
+  { code: "IS 710", what: "Marine plywood", group: "Indian Standards" },
+  { code: "IS 1659", what: "Block boards", group: "Indian Standards" },
+  { code: "IS 2202", what: "Wooden flush door shutters", group: "Indian Standards" },
+  { code: "IS 5509", what: "Fire-retardant plywood", group: "Indian Standards" },
+  { code: "E1", what: "Low formaldehyde emission class", group: "Emission and marks" },
+  { code: "CE", what: "CE marking", group: "Emission and marks" },
 ];
+
+// Home page: the facts behind the promise. Every figure here is from the brochure.
+export const proof = [
+  { figure: "Lifetime", label: "warranty on Magnum", text: "Every grade is covered in writing: from 11 years on Select to a lifetime on Magnum." },
+  { figure: "500%", label: "money-back guarantee on Magnum", text: "Four grades carry a money-back guarantee: 500% on Magnum, 300% on Dura Pro FR and Dura Pro, 200% on Elite." },
+  { figure: "144 hours", label: "in boiling water", text: "BWP grades are tested for 144 hours in boiling water, double the 72-hour BWP benchmark, without delaminating." },
+  { figure: "Every batch", label: "tested in our own lab", text: "Bonding strength, thickness and boiling water resistance are checked in-house before a batch leaves the plant." },
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Testimonials
+//  Add REAL feedback only, with the person's permission. The section appears on
+//  the home page by itself as soon as this list has at least one entry, and stays
+//  hidden while it is empty. Example of one entry:
+//
+//    { quote: "What they said, in their own words.", name: "Full name",
+//      role: "Carpenter / Dealer / Architect / Homeowner", city: "City", grade: "dura-pro" },
+//
+//  `grade` is optional (one of the product ids above).
+// ─────────────────────────────────────────────────────────────────────────────
+export const testimonials = [];
+
+// Indian states and union territories for the enquiry form.
+export const states = ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"];
 
 // Sample warranty records used only while the site runs in preview mode
 // (no warrantyEndpoint set). Replace with a real backend before launch.

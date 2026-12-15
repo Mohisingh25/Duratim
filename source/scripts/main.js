@@ -1,5 +1,5 @@
 /* Duratim — shared behaviour: day/night view, menu, header state, scroll reveals,
-   the calibration sheet, the grade finder and the hero photos. No dependencies. */
+   the calibration sheet, the grade finder, the grade showcase and the hero photos. No dependencies. */
 (function () {
   "use strict";
 
@@ -168,7 +168,102 @@
         }
       });
     });
-    selectTab(0, false);
+    // products.html?space=kitchens#finder opens that space first
+    var startTab = 0;
+    try {
+      var wantSpace = new URLSearchParams(location.search).get("space");
+      tabs.forEach(function (t, k) {
+        if (wantSpace && t.id === "finder-tab-" + wantSpace) startTab = k;
+      });
+    } catch (e) {}
+    selectTab(startTab, false);
+  }
+
+  /* ---------- Grade showcase: swipe, arrows or the name buttons ---------- */
+  var show = doc.querySelector("[data-showcase]");
+  if (show) {
+    var track = show.querySelector(".showcase__track");
+    var slides = [].slice.call(track.querySelectorAll("[data-slide]"));
+    var goButtons = [].slice.call(show.querySelectorAll("[data-go]"));
+    var prevBtn = show.querySelector("[data-prev]");
+    var nextBtn = show.querySelector("[data-next]");
+    var current = 0;
+    var goTo = function (i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var s = slides[i];
+      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    var paintShow = function (i) {
+      current = i;
+      goButtons.forEach(function (b, k) {
+        if (k === i) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+      if (prevBtn) prevBtn.disabled = i === 0;
+      if (nextBtn) nextBtn.disabled = i === slides.length - 1;
+      var b = goButtons[i];
+      var row = b && b.parentNode;
+      if (row && row.scrollWidth > row.clientWidth) {
+        row.scrollTo({ left: b.offsetLeft - row.clientWidth / 2 + b.offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    };
+    goButtons.forEach(function (b, i) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        goTo(i);
+      });
+    });
+    if (prevBtn) prevBtn.addEventListener("click", function () { goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goTo(current + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+    });
+    var showTick = false;
+    track.addEventListener(
+      "scroll",
+      function () {
+        if (showTick) return;
+        showTick = true;
+        requestAnimationFrame(function () {
+          showTick = false;
+          var mid = track.scrollLeft + track.clientWidth / 2;
+          var best = 0;
+          var gap = Infinity;
+          slides.forEach(function (s, k) {
+            var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+            if (d < gap) { gap = d; best = k; }
+          });
+          if (best !== current) paintShow(best);
+        });
+      },
+      { passive: true }
+    );
+    paintShow(0);
+  }
+
+  /* ---------- Phone action bar: appears after the first screen, steps aside at the footer ---------- */
+  var quickbar = doc.querySelector("[data-quickbar]");
+  if (quickbar) {
+    var barTick = false;
+    var paintBar = function () {
+      barTick = false;
+      var y = window.pageYOffset || root.scrollTop;
+      var nearEnd = window.innerHeight + y > root.scrollHeight - 360;
+      quickbar.classList.toggle("is-on", y > 520 && !nearEnd);
+    };
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!barTick) {
+          barTick = true;
+          requestAnimationFrame(paintBar);
+        }
+      },
+      { passive: true }
+    );
+    paintBar();
   }
 
   /* ---------- Hero photos lean slightly towards the pointer ---------- */

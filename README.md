@@ -67,10 +67,46 @@ interiors. They are stored ready-sized in `site/assets/img/photos/` as
 ### Interactive parts
 
 - **Calibration slider** (home): drag it to press the uneven sheet flat.
-- **Where will you use it?** (home): pick a room to see its photo and the grades made for it.
-- **Seven technologies** (home): each one opens to its full explanation.
-- **Product cards and rows**: lift, zoom and highlight on hover; hero photos lean towards the pointer.
-All of them work with the keyboard, and the page still reads in full with JavaScript turned off.
+- **Grade showcase** (home): one large card per grade. Swipe, use the arrows or the name buttons.
+- **Enquiry popup** (every page): any "Enquire now" button opens the form with that grade chosen.
+- **Space tiles** (home) open **Where will you use it?** on the Products page on that space.
+- **Phone action bar**: on phones, "Enquire now" and "Check warranty" stay within reach after the first screen.
+All of them work with the keyboard, and the page still reads in full with JavaScript turned off
+(the "Enquire now" buttons then lead to the Contact page).
+
+### Home page, section by section
+
+1. Hero with the calibration slider
+2. Moving strip of the seven technologies
+3. About: story, plantation photo and the three-point promise
+4. Grade showcase, with "Compare all grades" and "Download brochure"
+5. Space tiles
+6. The QuadPro process
+7. What stands behind every sheet: guarantees, tests, standards and marks
+8. Testimonials (only when you add real ones, see below)
+9. Check your warranty / Send an enquiry
+
+### Testimonials
+
+The section is built but stays hidden until it has real content. Open `source/content.mjs`, find
+`export const testimonials = [];` and add entries in the shape shown in the comment above it, then
+rebuild. Use real feedback only, with the person's permission. Do not publish invented reviews.
+
+### Brochure download
+
+The "Download brochure" buttons serve `site/assets/docs/duratim-brochure.pdf`, a 2.4 MB screen copy of
+the brochure. Replace that file to update it. Set `brochure: ""` in `site.config.mjs` to remove the buttons.
+
+### Enquiry popup and direct contact buttons
+
+The popup and the Contact page share one form (`enquiryFields` in `source/templates/blocks.mjs`).
+"Talk to us on WhatsApp" and "Call" buttons appear under both forms as soon as `whatsapp` and
+`phone` are filled in `site.config.mjs`. Until then they are simply not shown.
+
+### Privacy notice
+
+`privacy.html` describes what the two forms collect, in plain words, based on how this site works.
+Have it checked by whoever advises Duratim on legal matters before launch.
 
 ## 3. The site is in preview mode until you connect it
 
@@ -156,13 +192,43 @@ Try the scanner with the images in `test-qr/` (show one on another screen).
 `.htaccess` (Apache/cPanel) and `_headers` (Netlify, Cloudflare Pages) set compression,
 caching and security headers. Any static host works.
 
+### Go live on GitHub Pages (free)
+
+The folder is ready for it: `.github/workflows/deploy.yml` publishes `/site` on every push.
+
+1. On github.com, create a new **public** repository called `duratim-website`. Leave it empty (no README).
+2. In Terminal:
+   ```bash
+   cd ~/Documents/duratim-website
+   git init -b main
+   git add .
+   git commit -m "Duratim website"
+   git remote add origin https://github.com/YOUR-USERNAME/duratim-website.git
+   git push -u origin main
+   ```
+3. In the repository: **Settings → Pages → Source → GitHub Actions**.
+4. **Actions** tab → "Deploy website to GitHub Pages" → **Run workflow**. After about a minute the site is at
+   `https://YOUR-USERNAME.github.io/duratim-website/`.
+5. While it lives at that address, set `baseUrl` in `source/site.config.mjs` to it, run `node build.mjs`,
+   commit and push. (This keeps sharing previews, the sitemap and the "page not found" page correct.)
+
+To use **www.duratimply.com**: Settings → Pages → Custom domain → `www.duratimply.com`. At the domain
+registrar add a `CNAME` record `www` → `YOUR-USERNAME.github.io`, and for the bare domain four `A` records:
+`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. When GitHub shows the domain as
+verified, tick **Enforce HTTPS**, set `baseUrl` back to `https://www.duratimply.com`, rebuild and push.
+
+Good to know: free GitHub accounts can only publish Pages from a public repository, so the code is visible.
+GitHub Pages serves files only; the enquiry form and warranty check still need the endpoints in section 3.
+Every later change is: edit, `node build.mjs`, `git add . && git commit -m "…" && git push`.
+
 ### Before launch
 
 - [ ] Phone, WhatsApp, email and pin code in `site.config.mjs`
 - [ ] Enquiry form connected and tested
 - [ ] Warranty endpoint connected; sample codes no longer in use
 - [ ] Warranty terms and conditions added (the site says "subject to Duratim's warranty terms" but has no terms page)
-- [ ] Privacy policy page added (both forms collect personal details)
+- [ ] Privacy notice (`privacy.html`) reviewed
+- [ ] Real testimonials added, or the section left hidden
 - [ ] Copy points below confirmed with Duratim
 
 ### Copy points to confirm with Duratim

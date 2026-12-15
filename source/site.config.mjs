@@ -37,6 +37,11 @@ export default {
     youtube: "",
   },
 
+  // ── Brochure download ─────────────────────────────────────────────────────
+  // The PDF behind the "Download brochure" buttons. Replace the file to update it.
+  // Leave empty ("") to remove the buttons.
+  brochure: "assets/docs/duratim-brochure.pdf",
+
   // ── Day / night view ──────────────────────────────────────────────────────
   // What a visitor sees before they use the switch in the header:
   //   "auto"  follow their phone or computer setting (day = light, night = dark)

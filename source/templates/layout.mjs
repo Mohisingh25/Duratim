@@ -1,6 +1,7 @@
 // Page shell: <head>, header, footer. Every page goes through layout().
 import { h, inlineSvg, svgImg, telHref, picture, SUN, MOON } from "./helpers.mjs";
 import { standards } from "../content.mjs";
+import { enquiryDialog, quickbar, enquireAttrs, brochureLink } from "./blocks.mjs";
 
 const NAV = [
   ["about.html", "About"],
@@ -62,7 +63,7 @@ ${ld}
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav__list">
         ${NAV.map(([href, label]) => `<li><a class="nav__link" href="${href}"${active === href ? ' aria-current="page"' : ""}>${label}</a></li>`).join("\n        ")}
-        <li class="nav__cta"><a class="btn btn--primary btn--small" href="contact.html#enquiry">Send an enquiry</a></li>
+        <li class="nav__cta"><a class="btn btn--primary btn--small" ${enquireAttrs("")}>Enquire now</a></li>
       </ul>
     </nav>
   </div>
@@ -71,8 +72,11 @@ ${ld}
 ${page.body}
 </main>
 ${footer(site)}
+${page.noDialog ? "" : enquiryDialog(site)}
+${page.noQuickbar ? "" : quickbar()}
 <script src="assets/js/config.js?v=${ver.config}" defer></script>
 <script src="assets/js/main.js?v=${ver.main}" defer></script>
+<script src="assets/js/forms.js?v=${ver["forms.js"]}" defer></script>
 ${(page.scripts || []).map((s) => `<script src="assets/js/${s}?v=${ver[s] || ver.main}" defer></script>`).join("\n")}
 </body>
 </html>
@@ -105,7 +109,9 @@ function footer(site) {
         <h2>Support</h2>
         <ul role="list">
           <li><a href="warranty.html">Check your warranty</a></li>
-          <li><a href="contact.html#enquiry">Send an enquiry</a></li>
+          <li><a ${enquireAttrs("")}>Send an enquiry</a></li>
+          ${site.brochure ? `<li>${brochureLink(site, "")}</li>` : ""}
+          <li><a href="privacy.html">Privacy notice</a></li>
           ${social.map(([k, v]) => `<li><a href="${h(v)}" rel="noopener">${k.charAt(0).toUpperCase() + k.slice(1)}</a></li>`).join("\n          ")}
         </ul>
       </nav>
@@ -141,12 +147,12 @@ export function pageHead({ crumbs, title, lede, bg = "rings-dark" }) {
 }
 
 /** Red call-to-action strip at the foot of inner pages. */
-export function band(title, text, href, label) {
+export function band(title, text, href, label, attrs = "") {
   return `<section class="section section--tight">
   <div class="wrap">
     <div class="band">
       <div><h2 class="h-section">${title}</h2><p>${text}</p></div>
-      <a class="btn btn--white" href="${href}">${label}</a>
+      <a class="btn btn--white" href="${href}"${attrs ? " " + attrs : ""}>${label}</a>
     </div>
   </div>
 </section>`;

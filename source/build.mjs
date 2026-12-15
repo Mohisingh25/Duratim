@@ -4,7 +4,7 @@
 // Edit site.config.mjs (contact details, form endpoints) or content.mjs (copy),
 // run this again, then upload the contents of /site to your hosting.
 
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +24,9 @@ const write = (p, data) => {
 const hash = (s) => createHash("md5").update(s).digest("hex").slice(0, 8);
 
 site.baseUrl = site.baseUrl.replace(/\/+$/, "");
+// Brochure download: hide the buttons if the file is missing, and show its size.
+if (site.brochure && !existsSync(join(OUT, site.brochure))) site.brochure = "";
+if (site.brochure) site.brochureSize = (statSync(join(OUT, site.brochure)).size / 1048576).toFixed(1) + " MB";
 
 // 1. Scripts. (Photos, logos, fonts and favicon already live in /site/assets and are never touched.)
 const SCRIPTS = ["main.js", "forms.js", "warranty.js"];
@@ -86,6 +89,7 @@ const all = [
   ...products.map((p, i) => pages.productPage(site, p, i)),
   pages.warranty(site),
   pages.contact(site),
+  pages.privacy(site),
   pages.notFound(site),
 ];
 for (const page of all) write(page.file, layout(site, page, ver));

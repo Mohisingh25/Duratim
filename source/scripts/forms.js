@@ -18,6 +18,7 @@
     var value = input.value.trim();
     var label = input.getAttribute("data-label") || "this field";
     var type = input.getAttribute("data-type") || input.type;
+    if (type === "checkbox") return input.required && !input.checked ? "Tick " + label + "." : "";
     if (!value) return input.required ? "Enter " + label + "." : "";
     if (type === "tel") {
       var digits = value.replace(/\D/g, "");
@@ -55,26 +56,49 @@
     return !first;
   }
 
+  /* A message that appears while the pointer is still down moves the page under it, and the
+     click on the next field or on the button is lost. So while a press is in progress, the
+     check of the field being left waits until the press has finished. */
+  var pressing = false;
+  var waiting = [];
+  function release() {
+    pressing = false;
+    setTimeout(function () {
+      var list = waiting;
+      waiting = [];
+      list.forEach(function (t) {
+        mark(t, problem(t));
+      });
+    }, 0);
+  }
+  doc.addEventListener("pointerdown", function () { pressing = true; }, true);
+  doc.addEventListener("pointerup", release, true);
+  doc.addEventListener("pointercancel", release, true);
+
   function watch(form) {
     form.addEventListener(
       "blur",
       function (e) {
         var t = e.target;
-        if (t.matches && t.matches("input, select, textarea") && !t.closest(".hp")) mark(t, problem(t));
+        if (!(t.matches && t.matches("input, select, textarea")) || t.closest(".hp")) return;
+        if (pressing) waiting.push(t);
+        else mark(t, problem(t));
       },
       true
     );
-    form.addEventListener("input", function (e) {
+    function recheck(e) {
       var field = e.target.closest && e.target.closest(".field--error");
       if (field) mark(e.target, problem(e.target));
-    });
+    }
+    form.addEventListener("input", recheck);
+    form.addEventListener("change", recheck);
   }
 
   function read(form) {
     var out = {};
     [].forEach.call(form.elements, function (el) {
       if (!el.name || el.closest(".hp") || el.type === "submit" || el.type === "button") return;
-      out[el.name] = el.value.trim();
+      out[el.name] = el.type === "checkbox" ? (el.checked ? "yes" : "") : el.value.trim();
     });
     return out;
   }
@@ -110,103 +134,138 @@
 
   window.DTForms = { esc: esc, validate: validate, watch: watch, read: read, busy: busy, postJSON: postJSON, TICK: TICK };
 
-  /* ---------- Enquiry form ---------- */
-  var form = doc.getElementById("enquiry-form");
-  if (!form) return;
-  var out = doc.getElementById("enquiry-result");
-  var failBox = doc.getElementById("enquiry-error");
-  var submit = form.querySelector('[type="submit"]');
-  watch(form);
-
-  // contact.html?product=magnum preselects the grade
-  try {
-    var wanted = new URLSearchParams(location.search).get("product");
+  /* ---------- Enquiry forms: the contact page form and the popup share this ---------- */
+  function pickProduct(form, id) {
     var select = form.elements.product;
-    if (wanted && select) {
-      [].forEach.call(select.options, function (opt) {
-        if (opt.getAttribute("data-id") === wanted) select.value = opt.value;
-      });
-    }
-  } catch (e) {}
+    if (!id || !select) return;
+    [].forEach.call(select.options, function (opt) {
+      if (opt.getAttribute("data-id") === id) select.value = opt.value;
+    });
+  }
 
   function compose(d) {
     var lines = ["New enquiry from the Duratim website", "", "Name: " + d.name, "Phone: " + d.phone];
     if (d.email) lines.push("Email: " + d.email);
-    lines.push("City: " + d.city);
+    lines.push("City: " + d.city + (d.state ? ", " + d.state : ""));
     if (d.role) lines.push("I am: " + d.role);
     if (d.product) lines.push("Interested in: " + d.product);
     if (d.message) lines.push("", d.message);
     return lines.join("\n");
   }
 
-  function done(how, d) {
-    var name = esc(d.name.split(" ")[0]);
-    var copy = {
-      sent: ["Enquiry sent", "Thanks, " + name + ". We’ve received your enquiry and will get back to you on " + esc(d.phone) + "."],
-      whatsapp: ["Finish in WhatsApp", "Your enquiry is ready in WhatsApp. Press send there and it reaches our team."],
-      email: ["Finish in your mail app", "Your enquiry is ready as an email. Press send there and it reaches our team."],
-      preview: [
-        "Preview mode: nothing was sent",
-        "The form works, but it isn’t connected to an inbox yet. Add an enquiry endpoint, WhatsApp number or email address in <code>source/site.config.mjs</code> and rebuild.",
-      ],
-    }[how];
-    form.hidden = true;
-    out.innerHTML =
-      '<div class="done" tabindex="-1"><h3 class="h-sub">' + TICK + esc(copy[0]) + "</h3><p>" + copy[1] +
-      '</p><div class="btn-row"><button type="button" class="btn btn--line btn--small" id="enquiry-again">Send another enquiry</button></div></div>';
-    out.firstChild.focus();
-    doc.getElementById("enquiry-again").addEventListener("click", function () {
-      form.reset();
-      form.hidden = false;
-      out.innerHTML = "";
-      form.elements.name.focus();
+  function enquiry(form) {
+    var scope = form.parentNode;
+    var out = scope.querySelector("[data-enquiry-result]");
+    var failBox = form.querySelector("[data-enquiry-error]");
+    var submit = form.querySelector('[type="submit"]');
+    watch(form);
+
+    function done(how, d) {
+      var name = esc(d.name.split(" ")[0]);
+      var copy = {
+        sent: ["Enquiry sent", "Thanks, " + name + ". We’ve received your enquiry and will get back to you on " + esc(d.phone) + "."],
+        whatsapp: ["Finish in WhatsApp", "Your enquiry is ready in WhatsApp. Press send there and it reaches our team."],
+        email: ["Finish in your mail app", "Your enquiry is ready as an email. Press send there and it reaches our team."],
+        preview: [
+          "Preview mode: nothing was sent",
+          "The form works, but it isn’t connected to an inbox yet. Add an enquiry endpoint, WhatsApp number or email address in <code>source/site.config.mjs</code> and rebuild.",
+        ],
+      }[how];
+      form.hidden = true;
+      out.innerHTML =
+        '<div class="done" tabindex="-1"><h3 class="h-sub">' + TICK + esc(copy[0]) + "</h3><p>" + copy[1] +
+        '</p><div class="btn-row"><button type="button" class="btn btn--line btn--small" data-enquiry-again>Send another enquiry</button></div></div>';
+      out.firstChild.focus();
+      out.querySelector("[data-enquiry-again]").addEventListener("click", function () {
+        form.reset();
+        form.hidden = false;
+        out.innerHTML = "";
+        form.elements.name.focus();
+      });
+    }
+
+    function fail() {
+      var extra = cfg.phone ? ' You can also call us on <a href="tel:' + esc(cfg.phone.replace(/[^\d+]/g, "")) + '">' + esc(cfg.phone) + "</a>." : "";
+      failBox.innerHTML = "<span><b>Your enquiry wasn’t sent.</b> Check your internet connection and try again." + extra + "</span>";
+      failBox.hidden = false;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      failBox.hidden = true;
+      if (form.elements.website && form.elements.website.value) return; // spam trap
+      if (!validate(form)) return;
+      var data = read(form);
+      data.source = form.closest("dialog") ? "website-enquiry-popup" : "website-enquiry";
+      data.page = location.href;
+      data.sentAt = new Date().toISOString();
+      var extraFields = cfg.enquiryFields || {};
+      for (var k in extraFields) data[k] = extraFields[k];
+
+      if (cfg.enquiryEndpoint) {
+        busy(submit, true, "Sending");
+        postJSON(cfg.enquiryEndpoint, data)
+          .then(function () {
+            busy(submit, false);
+            done("sent", data);
+          })
+          .catch(function () {
+            busy(submit, false);
+            fail();
+          });
+        return;
+      }
+      var text = compose(data);
+      if (cfg.whatsapp) {
+        window.open("https://wa.me/" + String(cfg.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+        done("whatsapp", data);
+      } else if (cfg.email) {
+        location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent("Website enquiry from " + data.name) + "&body=" + encodeURIComponent(text);
+        done("email", data);
+      } else {
+        busy(submit, true, "Sending");
+        setTimeout(function () {
+          busy(submit, false);
+          done("preview", data);
+        }, 500);
+      }
     });
   }
 
-  function fail() {
-    var extra = cfg.phone ? ' You can also call us on <a href="tel:' + esc(cfg.phone.replace(/[^\d+]/g, "")) + '">' + esc(cfg.phone) + "</a>." : "";
-    failBox.innerHTML = "<span><b>Your enquiry wasn’t sent.</b> Check your internet connection and try again." + extra + "</span>";
-    failBox.hidden = false;
+  var forms = [].slice.call(doc.querySelectorAll("[data-enquiry-form]"));
+  forms.forEach(enquiry);
+
+  // contact.html?product=magnum preselects the grade on the contact page
+  var pageForm = doc.getElementById("enquiry-form");
+  if (pageForm) {
+    try {
+      pickProduct(pageForm, new URLSearchParams(location.search).get("product"));
+    } catch (e) {}
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    failBox.hidden = true;
-    if (form.elements.website && form.elements.website.value) return; // spam trap
-    if (!validate(form)) return;
-    var data = read(form);
-    data.source = "website-enquiry";
-    data.page = location.href;
-    data.sentAt = new Date().toISOString();
-    var extraFields = cfg.enquiryFields || {};
-    for (var k in extraFields) data[k] = extraFields[k];
+  /* ---------- Enquiry popup ---------- */
+  var dialog = doc.getElementById("enquiry-dialog");
+  if (!dialog || typeof dialog.showModal !== "function") return; // links fall back to the contact page
+  var popForm = dialog.querySelector("[data-enquiry-form]");
 
-    if (cfg.enquiryEndpoint) {
-      busy(submit, true, "Sending");
-      postJSON(cfg.enquiryEndpoint, data)
-        .then(function () {
-          busy(submit, false);
-          done("sent", data);
-        })
-        .catch(function () {
-          busy(submit, false);
-          fail();
-        });
-      return;
-    }
-    var text = compose(data);
-    if (cfg.whatsapp) {
-      window.open("https://wa.me/" + String(cfg.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      done("whatsapp", data);
-    } else if (cfg.email) {
-      location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent("Website enquiry from " + data.name) + "&body=" + encodeURIComponent(text);
-      done("email", data);
-    } else {
-      busy(submit, true, "Sending");
-      setTimeout(function () {
-        busy(submit, false);
-        done("preview", data);
-      }, 500);
-    }
+  function openEnquiry(productId) {
+    var navToggle = doc.querySelector('.nav-toggle[aria-expanded="true"]');
+    if (navToggle) navToggle.click();
+    if (popForm && !popForm.hidden) pickProduct(popForm, productId);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    var first = popForm && !popForm.hidden ? popForm.elements.name : dialog.querySelector("[data-enquiry-again]");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  doc.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-enquire]");
+    if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openEnquiry(t.getAttribute("data-product"));
   });
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog || (e.target.closest && e.target.closest("[data-enquire-close]"))) dialog.close();
+  });
+  window.DTEnquiry = { open: openEnquiry };
 })();

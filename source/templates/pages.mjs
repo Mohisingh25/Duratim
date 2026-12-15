@@ -1,6 +1,7 @@
 // Page bodies. Each function returns { file, title, description, body, ... } for layout().
 import { h, icon, inlineSvg, svgImg, picture, wordmark, wordmarkIsTall, preloadPhoto, ARROW, QR, TICK, telHref, mapsHref } from "./helpers.mjs";
 import { pageHead, band } from "./layout.mjs";
+import { stripBlock, aboutBlock, showcaseBlock, spacesBlock, proofBlock, testimonialsBlock, enquiryFields, reachButtons, enquireAttrs, brochureLink } from "./blocks.mjs";
 import { technologies, products, process, standards, featureLabel, sampleWarranties, spaces } from "../content.mjs";
 
 const HALF = "(min-width: 54rem) 50vw, 100vw";
@@ -10,7 +11,7 @@ const byId = Object.fromEntries(products.map((p) => [p.id, p]));
 
 /* ---------- shared blocks ---------- */
 
-function processBlock(headingId = "process-h") {
+function processBlock(headingId = "process-h", more = "") {
   return `<section class="section" aria-labelledby="${headingId}">
   <div class="wrap">
     <div class="head">
@@ -24,6 +25,7 @@ function processBlock(headingId = "process-h") {
         )
         .join("\n      ")}
     </ol>
+    ${more}
   </div>
 </section>`;
 }
@@ -57,7 +59,7 @@ function actionsBlock() {
   <div class="action action--red">
     <h2 class="h-section">Send an enquiry</h2>
     <p>Homeowner, architect, contractor or dealer: tell us what you’re building and our team will get back to you.</p>
-    <a class="btn btn--white" href="contact.html#enquiry">Send an enquiry</a>
+    <a class="btn btn--white" ${enquireAttrs("")}>Send an enquiry</a>
   </div>
 </section>`;
 }
@@ -74,7 +76,7 @@ function gradeLink(id) {
 
 /** Pick a room, see its photo and the grades made for it. Works as plain stacked sections without JavaScript. */
 function finderBlock() {
-  return `<section class="section finder" aria-labelledby="finder-h" data-finder>
+  return `<section class="section finder" id="finder" aria-labelledby="finder-h" data-finder>
   <div class="wrap">
     <div class="head">
       <h2 class="h-section" id="finder-h">Where will you use it?</h2>
@@ -127,11 +129,15 @@ export function home(site) {
   <div class="hero__grid">
     <div class="hero__text">
       <h1 class="h-display hero__title">India’s truly <br>calibrated <br>plywood brand</h1>
-      <p class="lede">Every Duratim sheet is calibrated on both sides to one uniform thickness, made in a fully automated plant and tested in-house, batch by batch.</p>
+      <p class="lede">Every Duratim sheet has the same thickness from edge to edge, on both faces. Furniture fits right the first time, and every sheet is covered by a written warranty you can check online.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="contact.html#enquiry">Send an enquiry</a>
+        <a class="btn btn--primary" href="#grades">See the six grades</a>
         <a class="btn btn--line" href="warranty.html">Check your warranty</a>
       </div>
+      <ul class="hero__facts" role="list">
+        <li><b>11 years to lifetime</b> warranty</li>
+        <li><b>Made in</b> ${h(site.address.city)}, ${h(site.address.state)}</li>
+      </ul>
     </div>
     <div class="hero__photos" data-tilt>
       <div class="hero__main">${picture("interior-doorway", { sizes: HERO_SIZES, lazy: false })}</div>
@@ -158,88 +164,19 @@ export function home(site) {
   </div>
 </section>
 
-<section aria-labelledby="promise-h">
-  <div class="wrap">
-    <h2 class="vh" id="promise-h">The Duratim promise</h2>
-    <div class="promise">
-      <div class="promise__item" data-reveal="rise" style="--i:0">
-        <div class="promise__icon">${icon("truecal")}</div>
-        <h3 class="promise__title">Every sheet. Both sides calibrated.</h3>
-        <p>Uniform thickness and a flawless surface finish. No shimming, faster installation.</p>
-      </div>
-      <div class="promise__item" data-reveal="rise" style="--i:1">
-        <div class="promise__icon">${icon("plant")}</div>
-        <h3 class="promise__title">Fully automated plant</h3>
-        <p>Precision machinery controls every aspect of production, ensuring consistency across large batches.</p>
-      </div>
-      <div class="promise__item" data-reveal="rise" style="--i:2">
-        <div class="promise__icon">${icon("air")}</div>
-        <h3 class="promise__title">Tested in-house, every batch</h3>
-        <p>Every batch is tested in our own lab for bonding strength, thickness and boiling water resistance.</p>
-      </div>
-    </div>
-  </div>
-</section>
+${stripBlock()}
 
-<section class="split" aria-labelledby="story-h">
-  <div class="split__media" data-reveal="sheet">${picture("plant-press", { sizes: HALF })}</div>
-  <div class="split__body">
-    <h2 class="h-section" id="story-h">Our name is new. Our roots run deep.</h2>
-    <div class="prose">
-      <p>Duratim was born in the fertile land of Punjab, home to the agro-forestry timber that goes into every sheet we make.</p>
-      <p>Founded in ${h(site.founded)}, we are backed by three generations of experience in the plywood industry. We began as specialists in core veneers, the layers at the very heart of every sheet. That’s why we know, better than most, that great plywood is only as strong as its core.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>Founded</dt><dd>${h(site.founded)}</dd></div>
-      <div><dt>Experience</dt><dd>Three generations in plywood</dd></div>
-      <div><dt>Made in</dt><dd>${h(site.address.city)}, ${h(site.address.state)}</dd></div>
-    </dl>
-    <a class="link" href="about.html">Read our story</a>
-  </div>
-</section>
+${aboutBlock(site)}
 
-${processBlock()}
+${showcaseBlock(site)}
 
-<section class="section tech" aria-labelledby="tech-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h-section" id="tech-h">Seven technologies. One promise.</h2>
-      <p>Each one answers a problem carpenters and homeowners know well: uneven thickness, weak bonding, termites, fire, moisture and indoor air. Open any of them to see how it works.</p>
-    </div>
-    <ol class="tech__list" role="list">
-      ${technologies
-        .map(
-          (t) => `<li class="tech__item"><details name="tech"><summary><span class="tech__icon">${icon(t.icon)}</span><span><span class="tech__name">${h(t.name)}</span><span class="tech__short">${h(t.short)}</span></span><span class="tech__plus" aria-hidden="true"></span></summary><p>${h(t.body)}</p></details></li>`
-        )
-        .join("\n      ")}
-    </ol>
-    <p class="tech__more"><a class="btn btn--white" href="technology.html">See the full technology page</a></p>
-  </div>
-</section>
+${spacesBlock()}
 
-${finderBlock()}
+${processBlock("process-h", `<p class="process__more"><a class="link" href="technology.html">See all seven technologies</a></p>`)}
 
-<section class="section section--flush-top" aria-labelledby="range-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h-section" id="range-h">Six grades, from 11 years to a lifetime.</h2>
-      <p>Every grade is built on MattCore, pressed through the QuadPro Cycle and calibrated on both sides. Choose by where the plywood will be used.</p>
-    </div>
-    ${rangeBlock()}
-  </div>
-</section>
+${proofBlock()}
 
-<section class="split split--flip" aria-labelledby="green-h">
-  <div class="split__media" data-reveal="sheet">${picture("plantation", { sizes: HALF })}</div>
-  <div class="split__body">
-    <h2 class="h-section" id="green-h">Rooted in responsibility</h2>
-    <div class="prose">
-      <p>Good plywood starts long before it reaches the factory. Our timber comes from agro-forestry plantations in Punjab: trees grown on farmland as a crop, then harvested and replanted in cycles.</p>
-      <p>Every sheet is bonded with resin developed in-house for low formaldehyde emissions, meeting E1 emission standards.</p>
-    </div>
-    <a class="link" href="about.html#sustainability">How we source and bond</a>
-  </div>
-</section>
+${testimonialsBlock()}
 
 ${actionsBlock()}`;
 
@@ -442,8 +379,14 @@ export function productsPage(site) {
   <div class="wrap">
     <h2 class="vh" id="range-h">The range</h2>
     ${cardsBlock()}
+    <div class="btn-row range-actions">
+      <a class="btn btn--primary" ${enquireAttrs("")}>Enquire now</a>
+      ${brochureLink(site)}
+    </div>
   </div>
 </section>
+
+${finderBlock().replace('class="section finder"', 'class="section section--flush-top finder"')}
 
 <section class="section section--flush-top" aria-labelledby="compare-h">
   <div class="wrap">
@@ -467,7 +410,7 @@ export function productsPage(site) {
   </div>
 </section>
 
-${band("Not sure which grade you need?", "Tell us where the plywood will be used and we’ll point you to the right one.", "contact.html#enquiry", "Send an enquiry")}`;
+${band("Not sure which grade you need?", "Tell us where the plywood will be used and we’ll point you to the right one.", "contact.html#enquiry", "Send an enquiry", "data-enquire")}`;
 
   return {
     file: "products.html",
@@ -503,7 +446,7 @@ export function productPage(site, p, i) {
     </div>
     <p class="lede">${h(p.summary)}</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href="contact.html?product=${p.id}#enquiry">Enquire about ${h(p.name)}</a>
+      <a class="btn btn--primary" ${enquireAttrs(p.id)}>Enquire about ${h(p.name)}</a>
       <a class="btn btn--line" href="warranty.html">Check your warranty</a>
     </div>
   </div>
@@ -646,7 +589,8 @@ export function warranty(site) {
     title: "Check or Register Your Duratim Plywood Warranty",
     description: "Scan the QR code on your Duratim plywood or enter the warranty code to confirm it is genuine, see its warranty and register it.",
     body,
-    scripts: preview ? ["warranty-sample-data.js", "forms.js", "warranty.js"] : ["forms.js", "warranty.js"],
+    scripts: preview ? ["warranty-sample-data.js", "warranty.js"] : ["warranty.js"],
+    noQuickbar: true,
   };
 }
 
@@ -662,12 +606,6 @@ export function contact(site) {
     site.hours ? `<div><dt>Hours</dt><dd style="font:600 1.05rem var(--display);color:#fff">${h(site.hours)}</dd></div>` : "",
   ].filter(Boolean);
 
-  const field = (id, label, attrs, { optional = false, wide = false } = {}) => `<div class="field${wide ? " field--wide" : ""}">
-            <label for="e-${id}">${label}${optional ? ' <span class="opt">(optional)</span>' : ""}</label>
-            <input class="input" id="e-${id}" name="${id}" ${attrs}${optional ? "" : " required"} aria-describedby="e-${id}-err">
-            <p class="field__error" id="e-${id}-err" hidden></p>
-          </div>`;
-
   const body = `${pageHead({
     crumbs: [["index.html", "Home"], [null, "Contact"]],
     title: "Contact and enquiries",
@@ -680,46 +618,15 @@ export function contact(site) {
       <h2 class="h-section" id="enq-h">Send an enquiry</h2>
       <p class="contact__intro">For product questions, dealership, project supply or anything else about Duratim plywood.</p>
       ${connected ? "" : `<p class="notice" style="margin-bottom:1.75rem"><span><b>Preview mode.</b> This form isn’t connected to an inbox yet, so nothing is sent. Add an endpoint, WhatsApp number or email in <code>source/site.config.mjs</code> and rebuild.</span></p>`}
-      <form class="form" id="enquiry-form" novalidate>
-        <div class="form__grid">
-          ${field("name", "Your name", 'autocomplete="name" data-label="your name"')}
-          ${field("phone", "Phone number", 'type="tel" inputmode="tel" autocomplete="tel" data-label="your phone number"')}
-          ${field("email", "Email", 'type="email" autocomplete="email" data-label="your email"', { optional: true })}
-          ${field("city", "City", 'autocomplete="address-level2" data-label="your city"')}
-          <div class="field">
-            <label for="e-role">I am a <span class="opt">(optional)</span></label>
-            <select class="input" id="e-role" name="role">
-              <option value="">Choose one</option>
-              <option>Homeowner</option>
-              <option>Architect or interior designer</option>
-              <option>Contractor or carpenter</option>
-              <option>Dealer or distributor</option>
-              <option>Other</option>
-            </select>
-            <p class="field__error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="e-product">Grade you’re interested in <span class="opt">(optional)</span></label>
-            <select class="input" id="e-product" name="product">
-              <option value="">Not sure yet</option>
-              ${products.map((p) => `<option data-id="${p.id}">${h(p.name)}</option>`).join("\n              ")}
-            </select>
-            <p class="field__error" hidden></p>
-          </div>
-          <div class="field field--wide">
-            <label for="e-message">What are you building? <span class="opt">(optional)</span></label>
-            <textarea class="input" id="e-message" name="message" rows="4"></textarea>
-            <p class="field__error" hidden></p>
-          </div>
-        </div>
-        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-        <p class="notice notice--error" id="enquiry-error" hidden></p>
+      <form class="form" id="enquiry-form" data-enquiry-form novalidate>
+        ${enquiryFields("e")}
+        <p class="notice notice--error" id="enquiry-error" data-enquiry-error hidden></p>
         <div class="form__foot">
           <button class="btn btn--primary" type="submit">Send enquiry</button>
-          <p>By sending this form you agree that Duratim may contact you about your enquiry.</p>
         </div>
       </form>
-      <div id="enquiry-result" aria-live="polite"></div>
+      <div id="enquiry-result" data-enquiry-result aria-live="polite"></div>
+      ${reachButtons(site)}
       <noscript><p class="notice" style="margin-top:1.5rem"><span>The enquiry form needs JavaScript. Turn it on in your browser to send an enquiry.</span></p></noscript>
     </div>
     <aside>
@@ -743,19 +650,63 @@ export function contact(site) {
     title: "Contact Duratim: Plywood Enquiries and Dealership",
     description: `Send an enquiry to Duratim Performance Ply. Manufacturing unit: ${site.manufacturer}, ${a.line1}, ${a.city}, ${a.state}, ${a.country}.`,
     body,
-    scripts: ["forms.js"],
+    noDialog: true,
+    noQuickbar: true,
+  };
+}
+
+/* ---------- Privacy ---------- */
+
+export function privacy(site) {
+  const a = site.address;
+  const reach = [site.email ? `email <a href="mailto:${h(site.email)}">${h(site.email)}</a>` : "", site.phone ? `call <a href="${telHref(site.phone)}">${h(site.phone)}</a>` : ""].filter(Boolean);
+  const body = `${pageHead({
+    crumbs: [["index.html", "Home"], [null, "Privacy"]],
+    title: "Privacy notice",
+    lede: "What this website collects, why, and what you can ask us to do with it.",
+  })}
+
+<section class="section">
+  <div class="wrap legal">
+    <div class="prose">
+      <h2 class="h-sub">Who we are</h2>
+      <p>This website is run by ${h(site.brandLong)}, manufactured by ${h(site.manufacturer)}, ${h(a.line1)}, ${h(a.city)}, ${h(a.state)}, ${h(a.country)}.</p>
+
+      <h2 class="h-sub">What we collect</h2>
+      <p><strong>When you send an enquiry:</strong> your name, phone number, city and, if you give them, your email, state, the grade you are interested in and your message.</p>
+      <p><strong>When you register a warranty:</strong> the warranty code on your sheet, your name, phone number, city, the dealer you bought from and the purchase date.</p>
+      <p>We do not ask for payment details, and this website sets no advertising or tracking cookies. Your choice of day or night view is saved only in your own browser.</p>
+
+      <h2 class="h-sub">Why we collect it</h2>
+      <p>To answer your enquiry, to record and honour your warranty, and to confirm that a sheet is genuine. We do not sell your details or use them for anything else.</p>
+
+      <h2 class="h-sub">Who can see it</h2>
+      <p>Our own team, and the Duratim dealer who needs it to serve you. When someone checks a warranty code that is already registered, the page shows only the owner’s initials and city.</p>
+
+      <h2 class="h-sub">Your choices</h2>
+      <p>You can ask us to show you, correct or delete the details you have given us. ${reach.length ? `To do that, ${reach.join(" or ")}.` : `To do that, <a href="contact.html#enquiry">send us an enquiry</a> and mention “privacy”.`}</p>
+    </div>
+  </div>
+</section>`;
+  return {
+    file: "privacy.html",
+    title: "Privacy notice",
+    description: "What the Duratim website collects when you send an enquiry or register a warranty, why, and how to ask us to change or delete it.",
+    body,
   };
 }
 
 /* ---------- 404 ---------- */
 
-export function notFound() {
+export function notFound(site) {
+  // Folder the site lives in: "/" on its own domain, "/duratim-website/" on a github.io project address.
+  const basePath = new URL(site.baseUrl + "/").pathname;
   return {
     file: "404.html",
     title: "Page not found",
     description: "This page isn’t on the Duratim website.",
     noindex: true,
-    base: "/", // so styles load when the server shows this page for any missing address
+    base: basePath, // so styles load when the server shows this page for any missing address
     body: `<section class="section">
   <div class="wrap lost">
     <h1 class="h-display" style="font-size:clamp(2.4rem,1rem + 5.6vw,5.25rem);max-width:14ch">This page isn’t here</h1>
