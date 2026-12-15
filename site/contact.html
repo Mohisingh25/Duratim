@@ -11,7 +11,7 @@
 <script>(function(){var d=document.documentElement,t=null,f="auto";try{t=localStorage.getItem("duratim-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=f==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):f}d.setAttribute("data-theme",t);d.className="js";addEventListener("load",function(){if(!window.DT_READY)d.className="no-js"})})()</script>
 <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/saira-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=5189737a">
+<link rel="stylesheet" href="assets/css/main.css?v=024f5276">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
@@ -46,7 +46,7 @@
         <li><a class="nav__link" href="products.html">Products</a></li>
         <li><a class="nav__link" href="warranty.html">Warranty</a></li>
         <li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
-        <li class="nav__cta"><a class="btn btn--primary btn--small" href="contact.html#enquiry">Send an enquiry</a></li>
+        <li class="nav__cta"><a class="btn btn--primary btn--small" href="contact.html#enquiry" data-enquire>Enquire now</a></li>
       </ul>
     </nav>
   </div>
@@ -69,7 +69,7 @@
       <h2 class="h-section" id="enq-h">Send an enquiry</h2>
       <p class="contact__intro">For product questions, dealership, project supply or anything else about Duratim plywood.</p>
       <p class="notice" style="margin-bottom:1.75rem"><span><b>Preview mode.</b> This form isn’t connected to an inbox yet, so nothing is sent. Add an endpoint, WhatsApp number or email in <code>source/site.config.mjs</code> and rebuild.</span></p>
-      <form class="form" id="enquiry-form" novalidate>
+      <form class="form" id="enquiry-form" data-enquiry-form novalidate>
         <div class="form__grid">
           <div class="field">
             <label for="e-name">Your name</label>
@@ -92,14 +92,18 @@
             <p class="field__error" id="e-city-err" hidden></p>
           </div>
           <div class="field">
+            <label for="e-state">State <span class="opt">(optional)</span></label>
+            <select class="input" id="e-state" name="state" autocomplete="address-level1">
+              <option value="">Choose a state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+            </select>
+            <p class="field__error" hidden></p>
+          </div>
+          <div class="field">
             <label for="e-role">I am a <span class="opt">(optional)</span></label>
             <select class="input" id="e-role" name="role">
               <option value="">Choose one</option>
-              <option>Homeowner</option>
-              <option>Architect or interior designer</option>
-              <option>Contractor or carpenter</option>
-              <option>Dealer or distributor</option>
-              <option>Other</option>
+              <option>Homeowner</option><option>Architect or interior designer</option><option>Contractor or carpenter</option><option>Dealer or distributor</option><option>Other</option>
             </select>
             <p class="field__error" hidden></p>
           </div>
@@ -107,12 +111,7 @@
             <label for="e-product">Grade you’re interested in <span class="opt">(optional)</span></label>
             <select class="input" id="e-product" name="product">
               <option value="">Not sure yet</option>
-              <option data-id="magnum">Magnum</option>
-              <option data-id="dura-pro-fr">Dura Pro FR</option>
-              <option data-id="dura-pro">Dura Pro</option>
-              <option data-id="elite">Elite</option>
-              <option data-id="select-pro">Select Pro</option>
-              <option data-id="select">Select</option>
+              <option data-id="magnum">Magnum</option><option data-id="dura-pro-fr">Dura Pro FR</option><option data-id="dura-pro">Dura Pro</option><option data-id="elite">Elite</option><option data-id="select-pro">Select Pro</option><option data-id="select">Select</option>
             </select>
             <p class="field__error" hidden></p>
           </div>
@@ -121,15 +120,19 @@
             <textarea class="input" id="e-message" name="message" rows="4"></textarea>
             <p class="field__error" hidden></p>
           </div>
+          <div class="field field--wide field--check">
+            <label class="agree" for="e-consent"><input type="checkbox" id="e-consent" name="consent" value="yes" required data-label="the box to agree" aria-describedby="e-consent-err"><span>I agree that Duratim may contact me about this enquiry. <a href="privacy.html">Privacy notice</a></span></label>
+            <p class="field__error" id="e-consent-err" hidden></p>
+          </div>
         </div>
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-        <p class="notice notice--error" id="enquiry-error" hidden></p>
+        <p class="notice notice--error" id="enquiry-error" data-enquiry-error hidden></p>
         <div class="form__foot">
           <button class="btn btn--primary" type="submit">Send enquiry</button>
-          <p>By sending this form you agree that Duratim may contact you about your enquiry.</p>
         </div>
       </form>
-      <div id="enquiry-result" aria-live="polite"></div>
+      <div id="enquiry-result" data-enquiry-result aria-live="polite"></div>
+      
       <noscript><p class="notice" style="margin-top:1.5rem"><span>The enquiry form needs JavaScript. Turn it on in your browser to send an enquiry.</span></p></noscript>
     </div>
     <aside>
@@ -167,7 +170,9 @@
         <h2>Support</h2>
         <ul role="list">
           <li><a href="warranty.html">Check your warranty</a></li>
-          <li><a href="contact.html#enquiry">Send an enquiry</a></li>
+          <li><a href="contact.html#enquiry" data-enquire>Send an enquiry</a></li>
+          <li><a class="" href="assets/docs/duratim-brochure.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download brochure<span class="vh"> (PDF, 2.2 MB)</span></a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
           
         </ul>
       </nav>
@@ -186,8 +191,11 @@
     </div>
   </div>
 </footer>
+
+
 <script src="assets/js/config.js?v=bbfa06df" defer></script>
-<script src="assets/js/main.js?v=1f18fe64" defer></script>
-<script src="assets/js/forms.js?v=65fe0c62" defer></script>
+<script src="assets/js/main.js?v=7f7bdc55" defer></script>
+<script src="assets/js/forms.js?v=814ab26a" defer></script>
+
 </body>
 </html>
