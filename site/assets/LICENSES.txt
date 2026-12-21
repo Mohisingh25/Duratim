@@ -9,8 +9,4 @@ Saira (assets/fonts/saira-latin-wght-normal.woff2)
   Copyright The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
   Licensed under the SIL Open Font License, Version 1.1 — https://openfontlicense.org
 
-jsQR 1.4.0 (assets/vendor/jsqr.min.js)
-  Copyright Cosmo Wolfe (https://github.com/cozmo/jsQR)
-  Licensed under the Apache License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0
-
 Photography, logos, product marks and copy are from the Duratim brochure and belong to Duratim.

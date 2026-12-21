@@ -243,6 +243,189 @@
     paintShow(0);
   }
 
+  /* ---------- Small helper: left / right swipe ---------- */
+  function onSwipe(el, go) {
+    var x0 = null;
+    var y0 = 0;
+    el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener(
+      "touchend",
+      function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        var dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------- Banner: real photos that change by themselves, by swipe, arrows or the bars ---------- */
+  var bannerEl = doc.querySelector("[data-banner]");
+  if (bannerEl) {
+    var bSlides = [].slice.call(bannerEl.querySelectorAll(".banner__slide"));
+    var bDots = [].slice.call(bannerEl.querySelectorAll("[data-banner-go]"));
+    var bIndex = 0;
+    var bTimer = null;
+    var bHold = false;
+    var B_TIME = 6500;
+    var bPlay = function () {
+      clearTimeout(bTimer);
+      var still = bHold || reduceMotion || doc.hidden;
+      bannerEl.classList.toggle("is-paused", still);
+      if (!still) bTimer = setTimeout(function () { bShow(bIndex + 1); }, B_TIME);
+    };
+    var bShow = function (i) {
+      bIndex = (i + bSlides.length) % bSlides.length;
+      bSlides.forEach(function (s, k) {
+        s.classList.toggle("is-on", k === bIndex);
+        if (k === bIndex) s.removeAttribute("inert");
+        else s.setAttribute("inert", "");
+      });
+      bDots.forEach(function (d, k) {
+        if (k === bIndex) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      // fetch the next photo before it is needed
+      var nextImg = bSlides[(bIndex + 1) % bSlides.length].querySelector("img");
+      if (nextImg) nextImg.loading = "eager";
+      bPlay();
+    };
+    bannerEl.style.setProperty("--banner-time", B_TIME + "ms");
+    bDots.forEach(function (d, k) { d.addEventListener("click", function () { bShow(k); }); });
+    bannerEl.querySelector("[data-banner-prev]").addEventListener("click", function () { bShow(bIndex - 1); });
+    bannerEl.querySelector("[data-banner-next]").addEventListener("click", function () { bShow(bIndex + 1); });
+    bannerEl.addEventListener("mouseenter", function () { bHold = true; bPlay(); });
+    bannerEl.addEventListener("mouseleave", function () { bHold = false; bPlay(); });
+    bannerEl.addEventListener("focusin", function () { bHold = true; bPlay(); });
+    bannerEl.addEventListener("focusout", function () { bHold = false; bPlay(); });
+    doc.addEventListener("visibilitychange", bPlay);
+    onSwipe(bannerEl, function (dir) { bShow(bIndex + dir); });
+    bShow(0);
+  }
+
+  /* ---------- Technology dial: plays through the seven until someone takes over ---------- */
+  var dial = doc.querySelector("[data-dial]");
+  if (dial) {
+    var dTabs = [].slice.call(dial.querySelectorAll('[role="tab"]'));
+    var dPanels = [].slice.call(dial.querySelectorAll(".dial__panel"));
+    var dBig = dial.querySelector("[data-dial-big]");
+    var dN = dial.querySelector("[data-dial-n]");
+    var dIndex = 0;
+    var dTimer = null;
+    var dAuto = !reduceMotion;
+    var dSeen = false;
+    var D_TIME = 4500;
+    var dPlay = function () {
+      clearTimeout(dTimer);
+      var playing = dAuto && dSeen && !doc.hidden;
+      var ring = dial.querySelector(".dial__progress");
+      var fresh = ring.cloneNode(true); // restarts the timer ring
+      ring.parentNode.replaceChild(fresh, ring);
+      dial.classList.toggle("is-playing", playing);
+      if (playing) dTimer = setTimeout(function () { dShow(dIndex + 1); }, D_TIME);
+    };
+    var dShow = function (i, focus) {
+      dIndex = (i + dTabs.length) % dTabs.length;
+      dTabs.forEach(function (t, k) {
+        var on = k === dIndex;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        dPanels[k].classList.toggle("is-on", on);
+      });
+      var big = dBig.cloneNode(false); // a new node replays the pop
+      big.innerHTML = dTabs[dIndex].querySelector(".dial__icon").innerHTML;
+      dBig.parentNode.replaceChild(big, dBig);
+      dBig = big;
+      dN.textContent = dIndex + 1;
+      if (focus) dTabs[dIndex].focus();
+      dPlay();
+    };
+    var dTake = function (i, focus) {
+      dAuto = false;
+      dShow(i, focus);
+    };
+    dial.style.setProperty("--dial-time", D_TIME + "ms");
+    dTabs.forEach(function (t, k) {
+      t.addEventListener("click", function () { dTake(k); });
+      t.addEventListener("keydown", function (e) {
+        var to = { ArrowRight: k + 1, ArrowDown: k + 1, ArrowLeft: k - 1, ArrowUp: k - 1, Home: 0, End: dTabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        dTake(to, true);
+      });
+    });
+    dial.querySelector("[data-dial-prev]").addEventListener("click", function () { dTake(dIndex - 1); });
+    dial.querySelector("[data-dial-next]").addEventListener("click", function () { dTake(dIndex + 1); });
+    onSwipe(dial.querySelector(".dial"), function (dir) { dTake(dIndex + dir); });
+    doc.addEventListener("visibilitychange", dPlay);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          dSeen = entries[0].isIntersecting;
+          dPlay();
+        },
+        { threshold: 0.35 }
+      ).observe(dial.querySelector(".dial"));
+    }
+  }
+
+  /* ---------- Marks are stamped in when they come into view; a tap stamps one again ---------- */
+  [].forEach.call(doc.querySelectorAll("[data-marks]"), function (list) {
+    var buttons = [].slice.call(list.querySelectorAll(".mark__in"));
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var was = b.getAttribute("aria-pressed") === "true";
+        buttons.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", was ? "false" : "true");
+        var ic = b.querySelector(".mark__icon");
+        ic.classList.remove("is-stamping");
+        void ic.offsetWidth;
+        ic.classList.add("is-stamping");
+      });
+    });
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      list.classList.add("is-in");
+      return;
+    }
+    var seen = new IntersectionObserver(
+      function (entries) {
+        if (!entries[0].isIntersecting) return;
+        list.classList.add("is-in");
+        seen.disconnect();
+      },
+      { threshold: 0.25 }
+    );
+    seen.observe(list);
+  });
+
+  /* ---------- Figures count up once ---------- */
+  var counters = [].slice.call(doc.querySelectorAll("[data-count]"));
+  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    var countIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          countIO.unobserve(en.target);
+          var el = en.target;
+          var end = +el.getAttribute("data-count");
+          var suffix = el.getAttribute("data-suffix") || "";
+          var t0 = null;
+          var step = function (t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min(1, (t - t0) / 1300);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    counters.forEach(function (c) { countIO.observe(c); });
+  }
+
   /* ---------- Phone action bar: appears after the first screen, steps aside at the footer ---------- */
   var quickbar = doc.querySelector("[data-quickbar]");
   if (quickbar) {
