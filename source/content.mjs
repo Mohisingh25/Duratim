@@ -244,22 +244,31 @@ export const spaces = [
   },
 ];
 
+// Standards and marks. `mark` is [x, width] of that mark inside
+// site/assets/img/brand/certifications.svg (the strip from the brochure, 240.84 wide).
 export const standards = [
-  { code: "IS 303", what: "Plywood for general purposes", group: "Indian Standards" },
-  { code: "IS 710", what: "Marine plywood", group: "Indian Standards" },
-  { code: "IS 1659", what: "Block boards", group: "Indian Standards" },
-  { code: "IS 2202", what: "Wooden flush door shutters", group: "Indian Standards" },
-  { code: "IS 5509", what: "Fire-retardant plywood", group: "Indian Standards" },
-  { code: "E1", what: "Low formaldehyde emission class", group: "Emission and marks" },
-  { code: "CE", what: "CE marking", group: "Emission and marks" },
+  { code: "IS 303", what: "General purpose plywood", mark: [85.1, 22.16] },
+  { code: "IS 710", what: "Marine plywood", mark: [0, 22.16] },
+  { code: "IS 1659", what: "Block boards", mark: [28.74, 22.16] },
+  { code: "IS 2202", what: "Flush door shutters", mark: [56.84, 22.32] },
+  { code: "IS 5509", what: "Fire-retardant plywood", mark: [113.19, 22.16] },
+  { code: "E1", what: "Low emission class", mark: [149.16, 16.38] },
+  { code: "Make in India", what: "Made in Punjab", mark: [199.25, 41.59] },
 ];
 
 // Home page: the facts behind the promise. Every figure here is from the brochure.
 export const proof = [
-  { figure: "Lifetime", label: "warranty on Magnum", text: "Every grade is covered in writing: from 11 years on Select to a lifetime on Magnum." },
-  { figure: "500%", label: "money-back guarantee on Magnum", text: "Four grades carry a money-back guarantee: 500% on Magnum, 300% on Dura Pro FR and Dura Pro, 200% on Elite." },
-  { figure: "144 hours", label: "in boiling water", text: "BWP grades are tested for 144 hours in boiling water, double the 72-hour BWP benchmark, without delaminating." },
-  { figure: "Every batch", label: "tested in our own lab", text: "Bonding strength, thickness and boiling water resistance are checked in-house before a batch leaves the plant." },
+  { figure: "Lifetime", label: "warranty on Magnum", text: "Every grade is covered in writing, from 11 years up." },
+  { figure: "500%", count: 500, suffix: "%", label: "money-back guarantee on Magnum", text: "300% on Dura Pro FR and Dura Pro, 200% on Elite." },
+  { figure: "144 hours", count: 144, suffix: " hours", label: "in boiling water", text: "Double the 72-hour BWP benchmark, without delaminating." },
+  { figure: "Every batch", label: "tested in our own lab", text: "Bonding strength, thickness and boiling water resistance." },
+];
+
+// Home page banner: one real photo and one short message per slide.
+export const banner = [
+  { photo: "interior-doorway", focus: "50% 38%", title: "Plywood that is truly calibrated", sub: "One thickness, edge to edge, on both faces.", cta: "See the six grades", href: "#grades" },
+  { photo: "plant-press", focus: "50% 45%", title: "Pressed four times, then calibrated", sub: "Made in our own automated plant in Punjab.", cta: "See how it is made", href: "#process-h" },
+  { photo: "kitchen-cabinets", focus: "50% 55%", title: "Bought Duratim? Register your warranty", sub: "It takes two minutes with your invoice.", cta: "Register your warranty", href: "warranty.html" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -278,15 +287,3 @@ export const testimonials = [];
 // Indian states and union territories for the enquiry form.
 export const states = ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"];
 
-// Sample warranty records used only while the site runs in preview mode
-// (no warrantyEndpoint set). Replace with a real backend before launch.
-export const sampleWarranties = [
-  { code: "DTMG-7K4P-2Q9X", product: "magnum", batch: "MG-2611-014", manufactured: "2026-11", status: "registered",
-    registration: { name: "Sample Customer", city: "Ludhiana", dealer: "Sample Ply House", purchaseDate: "2026-11-28", registeredOn: "2026-12-02" } },
-  { code: "DTFR-3M8T-5W2A", product: "dura-pro-fr", batch: "FR-2611-032", manufactured: "2026-11", status: "unregistered" },
-  { code: "DTDP-9C6R-1H7N", product: "dura-pro", batch: "DP-2610-108", manufactured: "2026-10", status: "unregistered" },
-  { code: "DTEL-4X2J-8B5V", product: "elite", batch: "EL-2609-077", manufactured: "2026-09", status: "registered",
-    registration: { name: "Sample Customer", city: "Jalandhar", dealer: "Sample Timber Traders", purchaseDate: "2026-10-06", registeredOn: "2026-10-09" } },
-  { code: "DTSP-6N1Q-3Z8D", product: "select-pro", batch: "SP-2611-051", manufactured: "2026-11", status: "unregistered" },
-  { code: "DTSL-2V9F-7K3M", product: "select", batch: "SL-2612-006", manufactured: "2026-12", status: "unregistered" },
-];

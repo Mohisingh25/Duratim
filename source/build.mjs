@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import site from "./site.config.mjs";
-import { products, sampleWarranties } from "./content.mjs";
+import { products } from "./content.mjs";
 import { layout } from "./templates/layout.mjs";
 import * as pages from "./templates/pages.mjs";
 
@@ -23,13 +23,16 @@ const write = (p, data) => {
 };
 const hash = (s) => createHash("md5").update(s).digest("hex").slice(0, 8);
 
+// The GitHub Pages workflow passes the real address of the published site, so links,
+// the sitemap and the "page not found" page are right there without editing the config.
+if (process.env.SITE_URL) site.baseUrl = process.env.SITE_URL;
 site.baseUrl = site.baseUrl.replace(/\/+$/, "");
 // Brochure download: hide the buttons if the file is missing, and show its size.
 if (site.brochure && !existsSync(join(OUT, site.brochure))) site.brochure = "";
 if (site.brochure) site.brochureSize = (statSync(join(OUT, site.brochure)).size / 1048576).toFixed(1) + " MB";
 
 // 1. Scripts. (Photos, logos, fonts and favicon already live in /site/assets and are never touched.)
-const SCRIPTS = ["main.js", "forms.js", "warranty.js"];
+const SCRIPTS = ["main.js", "forms.js"];
 for (const name of SCRIPTS) write(`assets/js/${name}`, read(`scripts/${name}`));
 
 // 2. Stylesheet, lightly minified (comments and spare whitespace removed).
@@ -66,18 +69,12 @@ const configJs =
   ";\n";
 write("assets/js/config.js", configJs);
 
-const sampleJs =
-  "/* Sample warranty records for PREVIEW MODE only. Not loaded once warrantyEndpoint is set. */\n" +
-  "window.DURATIM_SAMPLE_WARRANTIES = " + JSON.stringify(sampleWarranties, null, 2) + ";\n";
-if (!site.warrantyEndpoint) write("assets/js/warranty-sample-data.js", sampleJs);
 
 const ver = {
   css: hash(css),
   config: hash(configJs),
   main: hash(read("scripts/main.js")),
   "forms.js": hash(read("scripts/forms.js")),
-  "warranty.js": hash(read("scripts/warranty.js")),
-  "warranty-sample-data.js": hash(sampleJs),
 };
 
 // 4. Pages.
@@ -205,6 +202,6 @@ write(
 
 const mode = [
   site.enquiryEndpoint ? "enquiries → endpoint" : site.whatsapp ? "enquiries → WhatsApp" : site.email ? "enquiries → email" : "enquiries → PREVIEW MODE (not connected)",
-  site.warrantyEndpoint ? "warranty → endpoint" : "warranty → PREVIEW MODE (sample codes)",
+  site.warrantyEndpoint ? "warranty → endpoint" : "warranty → PREVIEW MODE (nothing is sent)",
 ];
 console.log(`Built ${all.length} pages into ${OUT}\n  ${mode.join("\n  ")}`);

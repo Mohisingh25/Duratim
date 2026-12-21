@@ -1,6 +1,6 @@
 // Home-page sections and the enquiry popup. Used by pages.mjs and layout.mjs.
 import { h, icon, svgImg, picture, wordmark, wordmarkIsTall, telHref, ARROW } from "./helpers.mjs";
-import { technologies, products, standards, proof, testimonials, spaces, states, featureLabel } from "../content.mjs";
+import { technologies, products, standards, proof, testimonials, spaces, states, featureLabel, banner } from "../content.mjs";
 
 const tech = Object.fromEntries(technologies.map((t) => [t.id, t]));
 const byId = Object.fromEntries(products.map((p) => [p.id, p]));
@@ -38,33 +38,102 @@ export function stripBlock() {
 </section>`;
 }
 
-/* ---------- About: story, plant photo, promise ---------- */
+/* ---------- Banner: real photos first, one short message each ---------- */
+export function bannerBlock() {
+  const n = banner.length;
+  return `<section class="banner" aria-roledescription="carousel" aria-label="Duratim at a glance" data-banner>
+  <div class="banner__slides">
+    ${banner
+      .map(
+        (b, i) => `<div class="banner__slide${i === 0 ? " is-on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+      ${picture(b.photo, { sizes: "100vw", lazy: i > 0, focus: b.focus, alt: "" })}
+      <div class="banner__shade"></div>
+      <div class="wrap banner__text">
+        <p class="banner__title">${h(b.title)}</p>
+        <p class="banner__sub">${h(b.sub)}</p>
+        <a class="btn btn--primary" href="${b.href}">${h(b.cta)}</a>
+      </div>
+    </div>`
+      )
+      .join("\n    ")}
+  </div>
+  <div class="wrap banner__ui">
+    <button class="banner__arrow" type="button" data-banner-prev aria-label="Previous slide">${CHEV("prev")}</button>
+    <div class="banner__dots">
+      ${banner.map((b, i) => `<button type="button" data-banner-go="${i}" aria-label="Slide ${i + 1}: ${h(b.title)}"${i === 0 ? ' aria-current="true"' : ""}><span></span></button>`).join("")}
+    </div>
+    <button class="banner__arrow" type="button" data-banner-next aria-label="Next slide">${CHEV("next")}</button>
+  </div>
+</section>`;
+}
+
+/* ---------- Seven technologies: a dial that plays through them ---------- */
+export function techBlock() {
+  const gradesWith = (id) => products.filter((p) => p.features.includes(id));
+  return `<section class="section techdial" id="technologies" aria-labelledby="tech-h" data-dial>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h-section" id="tech-h">Seven technologies in one sheet</h2>
+      <p>Tap a symbol to see what it does.</p>
+    </div>
+    <div class="dial">
+      <div class="dial__ring">
+        <span class="dial__orbit" aria-hidden="true"></span>
+        <svg class="dial__timer" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="dial__progress" cx="50" cy="50" r="49" pathLength="100"/></svg>
+        <div role="tablist" aria-label="Technologies">
+          ${technologies
+            .map(
+              (t, i) =>
+                `<button class="dial__btn" type="button" style="--i:${i}" role="tab" id="dial-tab-${t.id}" aria-controls="dial-panel-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="dial__icon">${icon(t.icon)}</span><span class="vh">${h(t.name)}</span></button>`
+            )
+            .join("\n          ")}
+        </div>
+        <div class="dial__core" aria-hidden="true">
+          <span class="dial__big" data-dial-big>${icon(technologies[0].icon)}</span>
+          <span class="dial__count"><b data-dial-n>1</b> / ${technologies.length}</span>
+        </div>
+      </div>
+      <div class="dial__side">
+        ${technologies
+          .map((t, i) => {
+            const g = gradesWith(t.id);
+            return `<div class="dial__panel${i === 0 ? " is-on" : ""}" role="tabpanel" id="dial-panel-${t.id}" aria-labelledby="dial-tab-${t.id}">
+          <p class="dial__tag">${h(t.tag)}</p>
+          <h3 class="dial__name">${h(t.name)}</h3>
+          <p class="dial__short">${h(t.short)}</p>
+          <p class="dial__in">${g.length === products.length ? "In every grade" : `In ${g.map((p) => `<a href="${p.id}.html">${h(p.name)}</a>`).join(", ")}`}</p>
+        </div>`;
+          })
+          .join("\n        ")}
+        <div class="dial__nav">
+          <button class="iconbtn" type="button" data-dial-prev aria-label="Previous technology">${CHEV("prev")}</button>
+          <button class="iconbtn" type="button" data-dial-next aria-label="Next technology">${CHEV("next")}</button>
+          <a class="link" href="technology.html">How each one works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+/* ---------- About: plant photo, one line of story, the promise ---------- */
 export function aboutBlock(site) {
   return `<section class="section about-home" aria-labelledby="story-h">
   <div class="wrap about-home__grid">
+    <figure class="photo-card" data-reveal="sheet">
+      ${picture("plant-press", { sizes: "(min-width: 62rem) 36rem, 92vw" })}
+      <figcaption><b>Our own automated plant</b><span>${h(site.address.city)}, ${h(site.address.state)}</span></figcaption>
+      <p class="photo-card__badge"><b>3</b><span>generations<br>in plywood</span></p>
+    </figure>
     <div class="about-home__text">
       <h2 class="h-section" id="story-h">Our name is new. Our roots run deep.</h2>
-      <p class="about-home__lead">Founded in ${h(site.founded)} and backed by three generations in the plywood industry, we began as specialists in core veneers, the layers at the very heart of every sheet.</p>
-      <div class="prose">
-        <p>That’s why we know, better than most, that great plywood is only as strong as its core. Duratim was born in the fertile land of Punjab, home to the agro-forestry timber that goes into every sheet we make.</p>
-        <p>Today every sheet is made in our own fully automated plant in ${h(site.address.city)}, pressed four times and calibrated on both sides before it leaves.</p>
-      </div>
+      <p class="about-home__lead">Founded in ${h(site.founded)}, backed by three generations in plywood.</p>
+      <ul class="pledge__list" role="list">
+        <li>${CHECK}<span><b>Both sides calibrated.</b> No shimming, faster fitting.</span></li>
+        <li>${CHECK}<span><b>Made by machines.</b> The same sheet, batch after batch.</span></li>
+        <li>${CHECK}<span><b>Tested in our own lab.</b> Before any batch leaves.</span></li>
+      </ul>
       <a class="link" href="about.html">Read our story</a>
-    </div>
-    <div class="about-home__side">
-      <figure class="photo-card" data-reveal="sheet">
-        ${picture("plantation", { sizes: "(min-width: 62rem) 34rem, 92vw" })}
-        <figcaption><b>Agro-forestry timber</b><span>Grown as a crop on farmland in ${h(site.address.state)}, then replanted</span></figcaption>
-        <p class="photo-card__badge"><b>3</b><span>generations<br>in plywood</span></p>
-      </figure>
-      <div class="pledge">
-        <h3 class="pledge__title">The Duratim promise</h3>
-        <ul class="pledge__list" role="list">
-          <li>${CHECK}<span><b>Both sides calibrated.</b> One uniform thickness, so there is no shimming and installation is faster.</span></li>
-          <li>${CHECK}<span><b>Made by machines, not by chance.</b> Precision machinery controls every stage for consistency across large batches.</span></li>
-          <li>${CHECK}<span><b>Tested before it leaves.</b> Every batch is checked in our own lab for bonding, thickness and boiling water resistance.</span></li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>`;
@@ -102,7 +171,7 @@ export function showcaseBlock(site) {
   <div class="wrap">
     <div class="head">
       <h2 class="h-section" id="range-h">Six grades, from 11 years to a lifetime</h2>
-      <p>Every grade is calibrated on both sides. They differ in construction, bonding and how long they are covered. Swipe through them, or pick one.</p>
+      <p>All calibrated on both sides. Swipe to compare.</p>
     </div>
     <nav class="showcase__tabs" aria-label="Grades">
       ${products.map((p, i) => `<a class="showcase__tab" href="#grade-${p.id}" data-go="${i}"${i === 0 ? ' aria-current="true"' : ""}>${h(p.name)}</a>`).join("\n      ")}
@@ -146,29 +215,40 @@ export function spacesBlock() {
 </section>`;
 }
 
+/* ---------- Standards and marks: one tile per mark, cut from the brochure's own strip ---------- */
+const STRIP_W = 240.84;
+const STRIP_H = 24.33;
+export function standardsTiles() {
+  return `<ul class="marks" role="list" data-marks>
+      ${standards
+        .map((s, i) => {
+          const [x, w] = s.mark;
+          const pos = STRIP_W - w > 0.01 ? ((x / (STRIP_W - w)) * 100).toFixed(3) : "0";
+          return `<li class="mark" style="--n:${i}"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="${h(s.code)} mark" style="--ratio:${(w / STRIP_H).toFixed(4)};--pos:${pos}%"></span>
+        <span class="mark__code">${h(s.code)}</span>
+        <span class="mark__what">${h(s.what)}</span>
+      </button></li>`;
+        })
+        .join("\n      ")}
+    </ul>`;
+}
+
 /* ---------- Proof: guarantees, tests and standards ---------- */
 export function proofBlock() {
-  const groups = [...new Set(standards.map((s) => s.group))];
   return `<section class="section proof" aria-labelledby="proof-h">
   <div class="wrap">
     <div class="head">
       <h2 class="h-section" id="proof-h">What stands behind every sheet</h2>
-      <p>A promise is only worth what backs it. These are the guarantees, tests and standards behind ours.</p>
+      <p>Guarantees, tests and standards.</p>
     </div>
     <ul class="proof__grid" role="list">
-      ${proof.map((f) => `<li class="proof__item"><h3><b>${h(f.figure)}</b> ${h(f.label)}</h3><p>${h(f.text)}</p></li>`).join("\n      ")}
+      ${proof.map((f) => `<li class="proof__item"><h3><b${f.count ? ` data-count="${f.count}" data-suffix="${h(f.suffix)}"` : ""}>${h(f.figure)}</b> ${h(f.label)}</h3><p>${h(f.text)}</p></li>`).join("\n      ")}
     </ul>
     <div class="certs">
       <h3 class="certs__title">Standards and marks</h3>
-      ${groups
-        .map(
-          (g) => `<div class="certs__group">
-        <h4>${h(g)}</h4>
-        <ul class="chips" role="list">${standards.filter((s) => s.group === g).map((s) => `<li><b>${h(s.code)}</b>${h(s.what)}</li>`).join("")}${g === groups[groups.length - 1] ? "<li><b>Make in India</b>Made in Hoshiarpur, Punjab</li>" : ""}</ul>
-      </div>`
-        )
-        .join("\n      ")}
-      <p class="certs__note">Have a sheet in front of you? <a class="link" href="warranty.html">Check that it is genuine</a></p>
+      ${standardsTiles()}
+      <p class="certs__note">Bought Duratim? <a class="link" href="warranty.html">Register your warranty</a></p>
     </div>
   </div>
 </section>`;
@@ -214,9 +294,9 @@ export function enquiryFields(prefix, { compact = false } = {}) {
           ${field("phone", "Phone number", 'type="tel" inputmode="tel" autocomplete="tel" data-label="your phone number"')}
           ${field("email", "Email", 'type="email" autocomplete="email" data-label="your email"', { optional: true })}
           ${field("city", "City", 'autocomplete="address-level2" data-label="your city"')}
+          ${field("pincode", "PIN code", 'inputmode="numeric" autocomplete="postal-code" maxlength="6" data-type="pin" data-label="your 6-digit PIN code"')}
           ${select("state", "State", "Choose a state", states.map((s) => `<option>${h(s)}</option>`).join(""))}
           ${compact ? "" : select("role", "I am a", "Choose one", ["Homeowner", "Architect or interior designer", "Contractor or carpenter", "Dealer or distributor", "Other"].map((r) => `<option>${r}</option>`).join(""))}
-          ${select("product", "Grade you’re interested in", "Not sure yet", products.map((p) => `<option data-id="${p.id}">${h(p.name)}</option>`).join(""))}
           <div class="field field--wide">
             <label for="${prefix}-message">What are you building? <span class="opt">(optional)</span></label>
             <textarea class="input" id="${prefix}-message" name="message" rows="${compact ? 3 : 4}"></textarea>
@@ -227,6 +307,59 @@ export function enquiryFields(prefix, { compact = false } = {}) {
             <p class="field__error" id="${prefix}-consent-err" hidden></p>
           </div>
         </div>
+        <input type="hidden" name="product" value="">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>`;
+}
+
+/* ---------- Warranty registration fields ---------- */
+export function registerFields() {
+  const f = (id, label, attrs, { optional = false, wide = false, hint = "" } = {}) => `<div class="field${wide ? " field--wide" : ""}">
+            <label for="r-${id}">${label}${optional ? ' <span class="opt">(optional)</span>' : ""}</label>
+            <input class="input" id="r-${id}" name="${id}" ${attrs}${optional ? "" : " required"} aria-describedby="r-${id}-err">
+            ${hint ? `<p class="field__hint">${hint}</p>` : ""}
+            <p class="field__error" id="r-${id}-err" hidden></p>
+          </div>`;
+  const sel = (id, label, first, options, { optional = false, pick = "" } = {}) => `<div class="field">
+            <label for="r-${id}">${label}${optional ? ' <span class="opt">(optional)</span>' : ""}</label>
+            <select class="input" id="r-${id}" name="${id}"${optional ? "" : ` required data-label="${pick}"`} aria-describedby="r-${id}-err">
+              <option value="">${first}</option>
+              ${options.map((o) => `<option>${h(o)}</option>`).join("")}
+            </select>
+            <p class="field__error" id="r-${id}-err" hidden></p>
+          </div>`;
+  return `<fieldset class="form__set">
+          <legend>Your details</legend>
+          <div class="form__grid">
+            ${f("name", "Full name", 'autocomplete="name" data-label="your full name"')}
+            ${f("phone", "Mobile number", 'type="tel" inputmode="tel" autocomplete="tel" data-label="your mobile number"')}
+            ${f("whatsapp", "WhatsApp number", 'type="tel" inputmode="tel" data-label="your WhatsApp number"', { optional: true })}
+            ${f("email", "Email", 'type="email" autocomplete="email" data-label="your email"', { optional: true })}
+            ${f("company", "Company name", 'autocomplete="organization"', { optional: true })}
+            ${f("city", "City", 'autocomplete="address-level2" data-label="your city"')}
+            ${sel("state", "State", "Choose a state", states, { pick: "your state" })}
+            ${f("pincode", "PIN code", 'inputmode="numeric" autocomplete="postal-code" maxlength="6" data-type="pin" data-label="your 6-digit PIN code"')}
+          </div>
+        </fieldset>
+        <fieldset class="form__set">
+          <legend>Your purchase</legend>
+          <div class="form__grid">
+            ${sel("product", "Product", "Choose the product", products.map((p) => p.name), { pick: "the product you bought" })}
+            ${sel("grade", "Grade", "Choose the grade", ["BWR", "BWP"], { optional: true })}
+            ${f("dealer", "Dealer or shop name", 'data-label="the dealer or shop you bought from"')}
+            ${f("purchased", "Invoice date", 'type="date" data-label="the invoice date"')}
+            ${f("invoiceNo", "Invoice number", "", { optional: true })}
+            <div class="field field--wide">
+              <label for="r-invoice">Upload your invoice</label>
+              <input class="input input--file" id="r-invoice" name="invoice" type="file" accept="image/*,application/pdf" required data-label="a photo or PDF of your invoice" aria-describedby="r-invoice-hint r-invoice-err">
+              <p class="field__hint" id="r-invoice-hint">A clear photo or a PDF, up to 5 MB.</p>
+              <p class="field__error" id="r-invoice-err" hidden></p>
+            </div>
+            <div class="field field--wide field--check">
+              <label class="agree" for="r-consent"><input type="checkbox" id="r-consent" name="consent" value="yes" required data-label="the box to agree" aria-describedby="r-consent-err"><span>I confirm these details are correct and agree that Duratim may contact me about this warranty. <a href="privacy.html">Privacy notice</a></span></label>
+              <p class="field__error" id="r-consent-err" hidden></p>
+            </div>
+          </div>
+        </fieldset>
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>`;
 }
 
@@ -249,6 +382,7 @@ export function enquiryDialog(site) {
       <div>
         <h2 class="h-sub" id="enq-pop-h">Send an enquiry</h2>
         <p class="enq__sub">Tell us what you need. Our team will call you back.</p>
+        <p class="enq__about" data-enquiry-about hidden></p>
       </div>
       <button class="iconbtn enq__close" type="button" data-enquire-close aria-label="Close the enquiry form">${CLOSE}</button>
     </div>
@@ -270,7 +404,7 @@ export function enquiryDialog(site) {
 export function quickbar() {
   return `<div class="quickbar" data-quickbar>
   <a class="quickbar__btn quickbar__btn--red" ${enquireAttrs("")}>Enquire now</a>
-  <a class="quickbar__btn" href="warranty.html">Check warranty</a>
+  <a class="quickbar__btn" href="warranty.html">Register warranty</a>
 </div>`;
 }
 

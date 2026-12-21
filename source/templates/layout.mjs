@@ -108,7 +108,7 @@ function footer(site) {
       <nav aria-label="Support">
         <h2>Support</h2>
         <ul role="list">
-          <li><a href="warranty.html">Check your warranty</a></li>
+          <li><a href="warranty.html">Register your warranty</a></li>
           <li><a ${enquireAttrs("")}>Send an enquiry</a></li>
           ${site.brochure ? `<li>${brochureLink(site, "")}</li>` : ""}
           <li><a href="privacy.html">Privacy notice</a></li>
@@ -125,7 +125,7 @@ function footer(site) {
     <div class="site-footer__base">
       <p>© ${new Date().getFullYear()} ${h(site.brand)}. Manufactured by ${h(site.manufacturer)}.</p>
       <ul class="site-footer__std" role="list" aria-label="Standards and marks">
-        ${standards.map((s) => `<li>${h(s.code)}</li>`).join("")}<li>Make in India</li>
+        ${standards.map((s) => `<li>${h(s.code)}</li>`).join("")}
       </ul>
     </div>
   </div>

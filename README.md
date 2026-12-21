@@ -1,21 +1,19 @@
 # Duratim Performance Ply — website
 
 A fast, static website for Duratim: company story, technology, six product pages,
-warranty check + registration (with QR scanning) and an enquiry form, in a day (light)
+warranty registration (with invoice upload) and an enquiry form, in a day (light)
 and a night (dark) view. No framework, no database, no build tools to install.
 
 ```
 duratim-website/
 ├── site/        ← the finished website. Upload the CONTENTS of this folder to your hosting.
 ├── source/      ← where you edit. Run `node build.mjs` here to regenerate /site.
-├── test-qr/     ← two sample QR codes for trying the scanner
 └── README.md
 ```
 
 ## 1. Look at it
 
-Double-click `site/index.html`. Everything works from the file, except the camera
-scanner in some browsers. For a proper preview (camera included):
+Double-click `site/index.html`. Everything works from the file. For a proper preview:
 
 ```bash
 cd site
@@ -66,25 +64,28 @@ interiors. They are stored ready-sized in `site/assets/img/photos/` as
 
 ### Interactive parts
 
+- **Banner** (home): three real photos with one short message each. It changes by itself; swipe, use the arrows or the bars.
 - **Calibration slider** (home): drag it to press the uneven sheet flat.
+- **Technology dial** (home): the seven technologies on a ring. It plays through them; tap a symbol, swipe or use the arrows.
 - **Grade showcase** (home): one large card per grade. Swipe, use the arrows or the name buttons.
-- **Enquiry popup** (every page): any "Enquire now" button opens the form with that grade chosen.
-- **Space tiles** (home) open **Where will you use it?** on the Products page on that space.
-- **Phone action bar**: on phones, "Enquire now" and "Check warranty" stay within reach after the first screen.
-All of them work with the keyboard, and the page still reads in full with JavaScript turned off
-(the "Enquire now" buttons then lead to the Contact page).
+- **Standards and marks** (home, About): equal tiles cut from the brochure's own mark strip, stamped in on scroll; tap one to stamp it again.
+- **Figures** count up once when they come into view.
+- **Enquiry popup** (every page) and the **phone action bar** ("Enquire now", "Register warranty").
+All of them work with the keyboard, respect "reduce motion", and the page still reads in full with JavaScript turned off.
 
 ### Home page, section by section
 
-1. Hero with the calibration slider
-2. Moving strip of the seven technologies
-3. About: story, plantation photo and the three-point promise
+1. Photo banner
+2. Headline, one line of text, the calibration slider
+3. Seven technologies (dial)
 4. Grade showcase, with "Compare all grades" and "Download brochure"
-5. Space tiles
-6. The QuadPro process
+5. The QuadPro process
+6. About: plant photo, one line of story, the three-point promise
 7. What stands behind every sheet: guarantees, tests, standards and marks
 8. Testimonials (only when you add real ones, see below)
-9. Check your warranty / Send an enquiry
+9. Register your warranty / Send an enquiry
+
+The banner slides are in `banner` in `source/content.mjs` (photo, title, one line, button).
 
 ### Testimonials
 
@@ -113,8 +114,8 @@ Have it checked by whoever advises Duratim on legal matters before launch.
 Nothing is connected to a server yet, so two pages show a yellow **Preview mode** notice:
 
 - **Enquiry form** (`contact.html`): validates and shows the success state, but sends nothing.
-- **Warranty** (`warranty.html`): checks against six sample codes in `source/content.mjs`.
-  Registrations are saved only in that browser.
+- **Warranty** (`warranty.html`): the registration form validates everything, including the invoice
+  file, and shows the result, but sends and stores nothing.
 
 The notices disappear automatically once the settings below are filled in.
 
@@ -135,52 +136,24 @@ In `source/site.config.mjs`:
 2. **`whatsapp`** — with no endpoint, the enquiry opens in WhatsApp, pre-written, to this number.
 3. **`email`** — with neither of the above, it opens in the visitor's mail app.
 
-### Warranty — one endpoint, two calls
+### Warranty registration — one endpoint
 
-Set `warrantyEndpoint`. The page then stops loading the sample data and calls:
+The warranty page is a registration form: the customer fills in their details, picks the product and
+uploads the invoice. Set `warrantyEndpoint` in `site.config.mjs` to a URL that accepts a
+`multipart/form-data` POST and answers with any 2xx status. Fields sent:
 
-**Check** — `GET {warrantyEndpoint}?code=DTDP9C6R1H7N` (letters and digits only, upper case)
+`name`, `phone`, `whatsapp`, `email`, `company`, `city`, `state`, `pincode`, `product`, `grade`,
+`dealer`, `purchased` (invoice date, YYYY-MM-DD), `invoiceNo`, `invoice` (the file: photo or PDF, up to
+5 MB), `consent`, `source`, `sentAt`.
 
-```json
-{ "found": true, "product": "dura-pro", "batch": "DP-2610-108", "manufactured": "2026-10",
-  "status": "unregistered" }
-```
-```json
-{ "found": true, "product": "magnum", "batch": "MG-2611-014", "manufactured": "2026-11",
-  "status": "registered",
-  "registration": { "name": "R. S.", "city": "Ludhiana", "dealer": "…", "purchaseDate": "2026-11-28" } }
-```
-```json
-{ "found": false }
-```
-`product` is one of `magnum`, `dura-pro-fr`, `dura-pro`, `elite`, `select-pro`, `select`.
-The page shows only initials of `registration.name`, but return as little personal data as you can.
+Required on the page: name, mobile, city, state, PIN code, product, dealer, invoice date, invoice file
+and the consent box. Until an endpoint is set, the page says "Preview mode" and sends nothing.
+Because a file is attached, WhatsApp or email links cannot carry a registration; it needs a form
+service or your own server.
 
-**Register** — `POST {warrantyEndpoint}` with JSON
+### QR codes on samples and printed material
 
-```json
-{ "code": "DTDP9C6R1H7N", "name": "…", "phone": "…", "email": "…", "city": "…",
-  "dealer": "…", "purchaseDate": "2026-12-01", "invoice": "…", "source": "website-warranty" }
-```
-Reply `{ "ok": true, "registration": { "name": "…", "city": "…", "dealer": "…", "purchaseDate": "…" } }`.
-
-If the endpoint is on another domain, it must send CORS headers for the website's origin.
-Rate-limit the check so codes can't be guessed in bulk.
-
-### QR codes on the product
-
-Print a QR code that holds this link, with the code in readable text beside it:
-
-```
-https://www.duratimply.com/warranty.html?code=YOUR-CODE
-```
-
-- Scanned with a phone's own camera, it opens the warranty page and checks the code immediately.
-- The **Scan the QR code** button on the page reads the same QR through the browser.
-- A code can be any 6 or more letters and digits. Hyphens and spaces are ignored.
-- Camera scanning needs the site on **https** (or `localhost`).
-
-Try the scanner with the images in `test-qr/` (show one on another screen).
+Point a QR code at `https://YOUR-SITE/warranty.html` to open the registration form directly.
 
 ## 4. Go live
 
@@ -194,7 +167,7 @@ caching and security headers. Any static host works.
 
 ### Go live on GitHub Pages (free)
 
-The folder is ready for it: `.github/workflows/deploy.yml` publishes `/site` on every push.
+The folder is ready for it: `.github/workflows/main.yml` publishes `/site` on every push.
 
 1. On github.com, create a new **public** repository called `duratim-website`. Leave it empty (no README).
 2. In Terminal:
@@ -209,13 +182,13 @@ The folder is ready for it: `.github/workflows/deploy.yml` publishes `/site` on 
 3. In the repository: **Settings → Pages → Source → GitHub Actions**.
 4. **Actions** tab → "Deploy website to GitHub Pages" → **Run workflow**. After about a minute the site is at
    `https://YOUR-USERNAME.github.io/duratim-website/`.
-5. While it lives at that address, set `baseUrl` in `source/site.config.mjs` to it, run `node build.mjs`,
-   commit and push. (This keeps sharing previews, the sitemap and the "page not found" page correct.)
+5. Nothing else to set: the workflow tells the build the address the site is published at, so sharing
+   previews, the sitemap and the "page not found" page are correct on GitHub Pages by themselves.
 
 To use **www.duratimply.com**: Settings → Pages → Custom domain → `www.duratimply.com`. At the domain
 registrar add a `CNAME` record `www` → `YOUR-USERNAME.github.io`, and for the bare domain four `A` records:
 `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. When GitHub shows the domain as
-verified, tick **Enforce HTTPS**, set `baseUrl` back to `https://www.duratimply.com`, rebuild and push.
+verified, tick **Enforce HTTPS**. The next deploy picks the new address up by itself.
 
 Good to know: free GitHub accounts can only publish Pages from a public repository, so the code is visible.
 GitHub Pages serves files only; the enquiry form and warranty check still need the endpoints in section 3.
@@ -225,7 +198,7 @@ Every later change is: edit, `node build.mjs`, `git add . && git commit -m "…"
 
 - [ ] Phone, WhatsApp, email and pin code in `site.config.mjs`
 - [ ] Enquiry form connected and tested
-- [ ] Warranty endpoint connected; sample codes no longer in use
+- [ ] Warranty endpoint connected and tested with a real invoice upload
 - [ ] Warranty terms and conditions added (the site says "subject to Duratim's warranty terms" but has no terms page)
 - [ ] Privacy notice (`privacy.html`) reviewed
 - [ ] Real testimonials added, or the section left hidden
@@ -248,7 +221,6 @@ The site follows the brochure. A few things in the brochure disagree with each o
 - Fonts (Jost, Saira) are self-hosted variable files, preloaded, with size-matched fallbacks to prevent layout shift.
 - Photos are AVIF with WebP and JPEG fallbacks, in several widths, lazy-loaded with fixed dimensions.
 - Logos, product marks, seals and icons are vectors taken straight from the brochure PDF.
-- The QR decoder (130 KB) loads only when someone presses **Scan** on a phone without a built-in one.
 - Animations use transform, opacity and clip only, and switch off for visitors who ask for reduced motion.
 - Pages pre-render on hover in Chrome and cross-fade between each other (View Transitions).
 
@@ -258,5 +230,5 @@ affects the result.
 
 ## Licences
 
-Fonts: Jost and Saira, SIL Open Font License 1.1. QR decoding: jsQR, Apache-2.0.
+Fonts: Jost and Saira, SIL Open Font License 1.1.
 See `site/assets/LICENSES.txt`. Photos, logos and copy come from the Duratim brochure.

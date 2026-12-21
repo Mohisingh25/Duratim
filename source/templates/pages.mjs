@@ -1,8 +1,8 @@
 // Page bodies. Each function returns { file, title, description, body, ... } for layout().
 import { h, icon, inlineSvg, svgImg, picture, wordmark, wordmarkIsTall, preloadPhoto, ARROW, QR, TICK, telHref, mapsHref } from "./helpers.mjs";
 import { pageHead, band } from "./layout.mjs";
-import { stripBlock, aboutBlock, showcaseBlock, spacesBlock, proofBlock, testimonialsBlock, enquiryFields, reachButtons, enquireAttrs, brochureLink } from "./blocks.mjs";
-import { technologies, products, process, standards, featureLabel, sampleWarranties, spaces } from "../content.mjs";
+import { bannerBlock, techBlock, aboutBlock, showcaseBlock, proofBlock, testimonialsBlock, standardsTiles, enquiryFields, registerFields, reachButtons, enquireAttrs, brochureLink } from "./blocks.mjs";
+import { technologies, products, process, standards, featureLabel, spaces } from "../content.mjs";
 
 const HALF = "(min-width: 54rem) 50vw, 100vw";
 const HERO_SIZES = "(min-width: 54rem) 40vw, 100vw";
@@ -51,10 +51,10 @@ function actionsBlock() {
   return `<section class="actions" aria-label="Warranty and enquiries">
   <div class="action action--dark">
     ${picture("rings-dark", { sizes: HALF, alt: "" })}
-    <span class="action__scan">${QR}</span>
-    <h2 class="h-section">Check your warranty</h2>
-    <p>Scan the QR code on your Duratim sheet, or type the code, to confirm it is genuine and register your warranty.</p>
-    <a class="btn btn--white" href="warranty.html">Check your warranty</a>
+    <span class="action__scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 3.5-4"/></svg></span>
+    <h2 class="h-section">Register your warranty</h2>
+    <p>Your warranty is valid once it is registered. It takes two minutes with your invoice.</p>
+    <a class="btn btn--white" href="warranty.html">Register your warranty</a>
   </div>
   <div class="action action--red">
     <h2 class="h-section">Send an enquiry</h2>
@@ -124,29 +124,17 @@ function cardsBlock() {
 /* ---------- Home ---------- */
 
 export function home(site) {
-  const body = `<section class="hero">
-  <div class="hero__rings" aria-hidden="true">${inlineSvg("rings-a.svg")}</div>
-  <div class="hero__grid">
-    <div class="hero__text">
-      <h1 class="h-display hero__title">India’s truly <br>calibrated <br>plywood brand</h1>
-      <p class="lede">Every Duratim sheet has the same thickness from edge to edge, on both faces. Furniture fits right the first time, and every sheet is covered by a written warranty you can check online.</p>
+  const body = `${bannerBlock()}
+
+<section class="intro">
+  <div class="wrap intro__in">
+    <h1 class="h-display intro__title">India’s truly calibrated plywood brand</h1>
+    <div class="intro__side">
+      <p class="lede">One uniform thickness, edge to edge, on both faces. Furniture fits right the first time.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="#grades">See the six grades</a>
-        <a class="btn btn--line" href="warranty.html">Check your warranty</a>
+        <a class="btn btn--primary" ${enquireAttrs("")}>Enquire now</a>
+        <a class="btn btn--line" href="warranty.html">Register your warranty</a>
       </div>
-      <ul class="hero__facts" role="list">
-        <li><b>11 years to lifetime</b> warranty</li>
-        <li><b>Made in</b> ${h(site.address.city)}, ${h(site.address.state)}</li>
-      </ul>
-    </div>
-    <div class="hero__photos" data-tilt>
-      <div class="hero__main">${picture("interior-doorway", { sizes: HERO_SIZES, lazy: false })}</div>
-      <figure class="hero__inset">
-        <div class="hero__inset-in">
-          ${picture("plant-press", { sizes: "(min-width: 54rem) 19rem, 46vw", lazy: false })}
-          <figcaption>Our plant in ${h(site.address.city)}, ${h(site.address.state)}</figcaption>
-        </div>
-      </figure>
     </div>
   </div>
   <div class="ply" data-ply>
@@ -164,15 +152,13 @@ export function home(site) {
   </div>
 </section>
 
-${stripBlock()}
-
-${aboutBlock(site)}
+${techBlock()}
 
 ${showcaseBlock(site)}
 
-${spacesBlock()}
+${processBlock()}
 
-${processBlock("process-h", `<p class="process__more"><a class="link" href="technology.html">See all seven technologies</a></p>`)}
+${aboutBlock(site)}
 
 ${proofBlock()}
 
@@ -202,9 +188,9 @@ ${actionsBlock()}`;
     file: "index.html",
     title: "Duratim Performance Ply | India’s Truly Calibrated Plywood Brand",
     description:
-      "Duratim makes plywood calibrated on both sides to one uniform thickness. Six grades with warranties from 11 years to lifetime. Check your warranty or send an enquiry.",
+      "Duratim makes plywood calibrated on both sides to one uniform thickness. Six grades with warranties from 11 years to lifetime. Register your warranty or send an enquiry.",
     body,
-    preload: preloadPhoto("interior-doorway", HERO_SIZES),
+    preload: preloadPhoto("interior-doorway", "100vw"),
     jsonLd: [org, web],
   };
 }
@@ -286,10 +272,7 @@ export function about(site) {
     </div>
     <div>
       <h3 class="h-sub">Standards and marks on our sheets</h3>
-      <ul class="standards" role="list">
-        ${standards.map((s) => `<li><b>${h(s.code)}</b><span>${h(s.what)}</span></li>`).join("\n        ")}
-      </ul>
-      ${svgImg("brand/certifications.svg", "ISI marks for IS 710, IS 1659, IS 2202, IS 303 and IS 5509, with the E1, CE and Make in India marks", { cls: "standards-strip mono" })}
+      ${standardsTiles()}
     </div>
   </div>
 </section>
@@ -447,7 +430,7 @@ export function productPage(site, p, i) {
     <p class="lede">${h(p.summary)}</p>
     <div class="btn-row">
       <a class="btn btn--primary" ${enquireAttrs(p.id)}>Enquire about ${h(p.name)}</a>
-      <a class="btn btn--line" href="warranty.html">Check your warranty</a>
+      <a class="btn btn--line" href="warranty.html">Register your warranty</a>
     </div>
   </div>
 </section>
@@ -518,51 +501,32 @@ export function warranty(site) {
   const preview = !site.warrantyEndpoint;
   const body = `${pageHead({
     crumbs: [["index.html", "Home"], [null, "Warranty"]],
-    title: "Check or register your warranty",
-    lede: "Scan the QR code on your Duratim sheet or type the code. You’ll see the product, what it’s covered for and whether the warranty has been registered.",
+    title: "Register your warranty",
+    lede: "Your Duratim warranty is valid once it is registered here. Fill in your details and upload your invoice.",
   })}
 
-<section class="section" aria-label="Warranty check">
+<section class="section" aria-label="Warranty registration">
   <div class="wrap check">
     <div>
       <div class="check__panel">
-        <h2 class="h-sub">Enter your warranty code</h2>
-        <form id="warranty-form" novalidate>
-          <div class="field">
-            <label for="w-code">Warranty code</label>
-            <div class="codebar">
-              <input class="input" id="w-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" placeholder="DTXX-XXXX-XXXX" aria-describedby="w-code-hint w-code-err">
-              <button class="btn btn--primary" type="submit">Check warranty</button>
-            </div>
-            <p class="field__hint" id="w-code-hint">The code is printed with the QR code on your Duratim sheet or warranty card.</p>
-            <p class="field__error" id="w-code-err" hidden></p>
+        ${preview ? `<p class="notice"><span><b>Preview mode.</b> The warranty service isn’t connected yet, so nothing is sent or stored.</span></p>` : ""}
+        <form class="form" id="register-form" data-register-form novalidate>
+        ${registerFields()}
+          <p class="notice notice--error" data-register-error hidden></p>
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Register warranty</button>
           </div>
         </form>
-        <p class="or">or</p>
-        <button class="btn btn--line scan-btn" type="button" id="scan-start">${QR}Scan the QR code</button>
-        <div class="scanner" id="scanner" data-decoder="assets/vendor/jsqr.min.js" hidden>
-          <div class="scanner__view"><video playsinline muted aria-label="Camera preview"></video><div class="scanner__frame"></div></div>
-          <div class="scanner__foot"><span id="scan-status" role="status">Point the camera at the QR code</span><button class="btn btn--line btn--small" type="button" id="scan-stop">Stop scanning</button></div>
-        </div>
-        <p class="notice notice--error" id="scan-error" style="margin-top:1.25rem" hidden></p>
-        ${
-          preview
-            ? `<div class="samples">
-          <p class="notice"><span><b>Preview mode.</b> The warranty service isn’t connected yet, so this page checks against sample codes only. Try one:</span></p>
-          <div class="samples__list">${sampleWarranties.map((w) => `<button type="button" data-sample-code="${h(w.code)}">${h(w.code)}</button>`).join("")}</div>
-        </div>`
-            : ""
-        }
+        <div data-register-result aria-live="polite"></div>
+        <noscript><p class="notice" style="margin-top:1.5rem"><span>Registering needs JavaScript. Turn it on in your browser, or <a class="link" href="contact.html">contact us</a>.</span></p></noscript>
       </div>
-      <div class="result" id="warranty-result" aria-live="polite"></div>
-      <noscript><p class="notice" style="margin-top:1.5rem"><span>Checking a warranty needs JavaScript. Turn it on in your browser, or <a class="link" href="contact.html">contact us</a> with your code.</span></p></noscript>
     </div>
     <aside aria-labelledby="how-h">
       <h2 class="h-sub" id="how-h">How it works</h2>
       <ol class="steps" role="list">
-        <li><div><b>Scan or type the code</b><span>Use your phone camera on the QR code, or enter the code printed beside it.</span></div></li>
-        <li><div><b>See what you bought</b><span>We confirm the sheet is a genuine Duratim product and show its grade, batch and warranty.</span></div></li>
-        <li><div><b>Register the warranty</b><span>Add your name, dealer and purchase date once. After that, the same code shows your warranty as active.</span></div></li>
+        <li><div><b>Fill in your details</b><span>Who you are, and which Duratim product you bought.</span></div></li>
+        <li><div><b>Upload your invoice</b><span>A clear photo or a PDF of the dealer’s invoice.</span></div></li>
+        <li><div><b>Submit</b><span>Your warranty counts from the invoice date. Keep the invoice for any future claim.</span></div></li>
       </ol>
     </aside>
   </div>
@@ -577,7 +541,7 @@ export function warranty(site) {
     <table class="cover">
       <thead><tr><th scope="col">Product</th><th scope="col">Grade</th><th scope="col">Warranty</th><th scope="col">Money-back guarantee</th></tr></thead>
       <tbody>
-        ${products.map((p) => `<tr><th scope="row"><a href="${p.id}.html">${h(p.name)}</a></th><td>${h(p.grade)}</td><td>${h(p.warranty)}</td>${p.moneyBack ? `<td>${h(p.moneyBack)}</td>` : `<td class="no"><span aria-label="None">–</span></td>`}</tr>`).join("\n        ")}
+        ${products.map((p) => `<tr><th scope="row"><a href="${p.id}.html">${h(p.name)}</a></th><td>${h(p.grade)}</td><td>${h(p.warranty)}</td>${p.moneyBack ? `<td>${h(p.moneyBack)}</td>` : `<td class="no"><span class="vh">None</span>–</td>`}</tr>`).join("\n        ")}
       </tbody>
     </table>
     <p class="table-note">Warranty and money-back guarantee are subject to Duratim’s warranty terms. Ask your dealer for the full terms, or <a class="link" href="contact.html#enquiry">send us an enquiry</a>.</p>
@@ -586,10 +550,9 @@ export function warranty(site) {
 
   return {
     file: "warranty.html",
-    title: "Check or Register Your Duratim Plywood Warranty",
-    description: "Scan the QR code on your Duratim plywood or enter the warranty code to confirm it is genuine, see its warranty and register it.",
+    title: "Register Your Duratim Plywood Warranty",
+    description: "Register your Duratim plywood warranty online. Fill in your details, choose the product and upload your invoice.",
     body,
-    scripts: preview ? ["warranty-sample-data.js", "warranty.js"] : ["warranty.js"],
     noQuickbar: true,
   };
 }
@@ -638,8 +601,8 @@ export function contact(site) {
       </div>
       <div class="card">
         <h2 class="h-sub">Already bought Duratim?</h2>
-        <p class="mute">Confirm your sheet is genuine and register its warranty with the QR code.</p>
-        <a class="link" href="warranty.html">Check your warranty</a>
+        <p class="mute">Your warranty is valid once it is registered. Keep your invoice ready.</p>
+        <a class="link" href="warranty.html">Register your warranty</a>
       </div>
     </aside>
   </div>
@@ -673,15 +636,15 @@ export function privacy(site) {
       <p>This website is run by ${h(site.brandLong)}, manufactured by ${h(site.manufacturer)}, ${h(a.line1)}, ${h(a.city)}, ${h(a.state)}, ${h(a.country)}.</p>
 
       <h2 class="h-sub">What we collect</h2>
-      <p><strong>When you send an enquiry:</strong> your name, phone number, city and, if you give them, your email, state, the grade you are interested in and your message.</p>
-      <p><strong>When you register a warranty:</strong> the warranty code on your sheet, your name, phone number, city, the dealer you bought from and the purchase date.</p>
+      <p><strong>When you send an enquiry:</strong> your name, phone number, city, PIN code and, if you give them, your email, state and your message.</p>
+      <p><strong>When you register a warranty:</strong> your name, mobile number, city, state, PIN code, the product, the dealer you bought from, the invoice date and a copy of your invoice. If you give them, also your WhatsApp number, email, company name, grade and invoice number.</p>
       <p>We do not ask for payment details, and this website sets no advertising or tracking cookies. Your choice of day or night view is saved only in your own browser.</p>
 
       <h2 class="h-sub">Why we collect it</h2>
-      <p>To answer your enquiry, to record and honour your warranty, and to confirm that a sheet is genuine. We do not sell your details or use them for anything else.</p>
+      <p>To answer your enquiry, and to record and honour your warranty. We do not sell your details or use them for anything else.</p>
 
       <h2 class="h-sub">Who can see it</h2>
-      <p>Our own team, and the Duratim dealer who needs it to serve you. When someone checks a warranty code that is already registered, the page shows only the owner’s initials and city.</p>
+      <p>Our own team, and the Duratim dealer who needs it to serve you.</p>
 
       <h2 class="h-sub">Your choices</h2>
       <p>You can ask us to show you, correct or delete the details you have given us. ${reach.length ? `To do that, ${reach.join(" or ")}.` : `To do that, <a href="contact.html#enquiry">send us an enquiry</a> and mention “privacy”.`}</p>
@@ -714,7 +677,7 @@ export function notFound(site) {
     <div class="btn-row">
       <a class="btn btn--primary" href="index.html">Go to the home page</a>
       <a class="btn btn--line" href="products.html">See the products</a>
-      <a class="btn btn--line" href="warranty.html">Check your warranty</a>
+      <a class="btn btn--line" href="warranty.html">Register your warranty</a>
     </div>
   </div>
 </section>`,

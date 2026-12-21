@@ -1,4 +1,4 @@
-/* Duratim — form validation helpers and the enquiry form. No dependencies. */
+/* Duratim — form validation, the enquiry forms and warranty registration. No dependencies. */
 (function () {
   "use strict";
 
@@ -19,7 +19,15 @@
     var label = input.getAttribute("data-label") || "this field";
     var type = input.getAttribute("data-type") || input.type;
     if (type === "checkbox") return input.required && !input.checked ? "Tick " + label + "." : "";
-    if (!value) return input.required ? "Enter " + label + "." : "";
+    if (type === "file") {
+      var file = input.files && input.files[0];
+      if (!file) return input.required ? "Upload " + label + "." : "";
+      if (file.size > 5 * 1024 * 1024) return "This file is over 5 MB. Upload a smaller photo or PDF.";
+      if (!/^image\/|^application\/pdf$/.test(file.type)) return "Upload a photo (JPG or PNG) or a PDF.";
+      return "";
+    }
+    if (!value) return input.required ? (input.tagName === "SELECT" ? "Choose " : "Enter ") + label + "." : "";
+    if (type === "pin" && !/^[1-9]\d{5}$/.test(value)) return "Enter a 6-digit PIN code, for example 144205.";
     if (type === "tel") {
       var digits = value.replace(/\D/g, "");
       if (digits.length < 10 || digits.length > 13) return "Enter a phone number with 10 digits, for example 98765 43210.";
@@ -136,17 +144,21 @@
 
   /* ---------- Enquiry forms: the contact page form and the popup share this ---------- */
   function pickProduct(form, id) {
-    var select = form.elements.product;
-    if (!id || !select) return;
-    [].forEach.call(select.options, function (opt) {
-      if (opt.getAttribute("data-id") === id) select.value = opt.value;
-    });
+    var field = form.elements.product;
+    if (!field) return;
+    var known = id && cfg.products && cfg.products[id];
+    field.value = known ? known.name : "";
+    var about = form.parentNode.querySelector("[data-enquiry-about]");
+    if (about) {
+      about.textContent = known ? "About: " + known.name : "";
+      about.hidden = !known;
+    }
   }
 
   function compose(d) {
     var lines = ["New enquiry from the Duratim website", "", "Name: " + d.name, "Phone: " + d.phone];
     if (d.email) lines.push("Email: " + d.email);
-    lines.push("City: " + d.city + (d.state ? ", " + d.state : ""));
+    lines.push("City: " + d.city + (d.state ? ", " + d.state : "") + (d.pincode ? " - " + d.pincode : ""));
     if (d.role) lines.push("I am: " + d.role);
     if (d.product) lines.push("Interested in: " + d.product);
     if (d.message) lines.push("", d.message);
@@ -243,6 +255,60 @@
     } catch (e) {}
   }
 
+  /* ---------- Warranty registration: details plus a copy of the invoice ---------- */
+  var reg = doc.querySelector("[data-register-form]");
+  if (reg) {
+    var regOut = reg.parentNode.querySelector("[data-register-result]");
+    var regFail = reg.querySelector("[data-register-error]");
+    var regSubmit = reg.querySelector('[type="submit"]');
+    watch(reg);
+    var regDone = function (sent) {
+      var d = read(reg);
+      reg.hidden = true;
+      regOut.innerHTML =
+        '<div class="done" tabindex="-1"><h3 class="h-sub">' + TICK + (sent ? "Registration received" : "Preview mode: nothing was sent") + "</h3><p>" +
+        (sent
+          ? "Thanks, " + esc(d.name.split(" ")[0]) + ". We’ve received your warranty registration for " + esc(d.product) + ". Keep your invoice safe: you’ll need it for any claim."
+          : "The form works, but the warranty service isn’t connected yet. Add <code>warrantyEndpoint</code> in <code>source/site.config.mjs</code> and rebuild.") +
+        '</p><div class="btn-row"><button type="button" class="btn btn--line btn--small" data-register-again>Register another purchase</button></div></div>';
+      regOut.firstChild.focus();
+      regOut.querySelector("[data-register-again]").addEventListener("click", function () {
+        reg.reset();
+        reg.hidden = false;
+        regOut.innerHTML = "";
+        reg.elements.name.focus();
+      });
+    };
+    reg.addEventListener("submit", function (e) {
+      e.preventDefault();
+      regFail.hidden = true;
+      if (reg.elements.website && reg.elements.website.value) return; // spam trap
+      if (!validate(reg)) return;
+      busy(regSubmit, true, "Sending");
+      if (!cfg.warrantyEndpoint) {
+        setTimeout(function () {
+          busy(regSubmit, false);
+          regDone(false);
+        }, 500);
+        return;
+      }
+      var body = new FormData(reg);
+      body.append("source", "website-warranty-registration");
+      body.append("sentAt", new Date().toISOString());
+      fetch(cfg.warrantyEndpoint, { method: "POST", body: body, headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          busy(regSubmit, false);
+          regDone(true);
+        })
+        .catch(function () {
+          busy(regSubmit, false);
+          regFail.innerHTML = "<span><b>Your registration wasn’t sent.</b> Check your internet connection and try again.</span>";
+          regFail.hidden = false;
+        });
+    });
+  }
+
   /* ---------- Enquiry popup ---------- */
   var dialog = doc.getElementById("enquiry-dialog");
   if (!dialog || typeof dialog.showModal !== "function") return; // links fall back to the contact page
@@ -251,7 +317,7 @@
   function openEnquiry(productId) {
     var navToggle = doc.querySelector('.nav-toggle[aria-expanded="true"]');
     if (navToggle) navToggle.click();
-    if (popForm && !popForm.hidden) pickProduct(popForm, productId);
+    if (popForm) pickProduct(popForm, productId);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     var first = popForm && !popForm.hidden ? popForm.elements.name : dialog.querySelector("[data-enquiry-again]");
