@@ -142,6 +142,37 @@
 
   window.DTForms = { esc: esc, validate: validate, watch: watch, read: read, busy: busy, postJSON: postJSON, TICK: TICK };
 
+  /* ---------- Brochure: the download starts after an enquiry form has been filled in ---------- */
+  var BROCHURE_KEY = "duratim.brochure.ok";
+  function brochureOpen() {
+    try {
+      return localStorage.getItem(BROCHURE_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+  function startDownload(url) {
+    var a = doc.createElement("a");
+    a.href = url;
+    a.download = "";
+    doc.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function brochureMode(form, url) {
+    form._brochure = url || null;
+    var note = form.querySelector(".brochure-note");
+    var button = form.querySelector('[type="submit"]');
+    if (url && !note) {
+      note = doc.createElement("p");
+      note.className = "notice brochure-note";
+      note.innerHTML = "<span><b>Brochure.</b> Fill in this short form and your download starts.</span>";
+      form.insertBefore(note, form.firstChild);
+    }
+    if (!url && note) note.remove();
+    if (button) button.textContent = url ? "Send and download brochure" : "Send enquiry";
+  }
+
   /* ---------- Enquiry forms: the contact page form and the popup share this ---------- */
   function pickProduct(form, id) {
     var field = form.elements.product;
@@ -161,6 +192,7 @@
     lines.push("City: " + d.city + (d.state ? ", " + d.state : "") + (d.pincode ? " - " + d.pincode : ""));
     if (d.role) lines.push("I am: " + d.role);
     if (d.product) lines.push("Interested in: " + d.product);
+    if (d.wants) lines.push("Wants: " + d.wants);
     if (d.message) lines.push("", d.message);
     return lines.join("\n");
   }
@@ -183,13 +215,21 @@
           "The form works, but it isn’t connected to an inbox yet. Add an enquiry endpoint, WhatsApp number or email address in <code>source/site.config.mjs</code> and rebuild.",
         ],
       }[how];
+      // any enquiry opens the brochure for this visitor; if they came for it, it downloads now
+      var brochure = form._brochure;
+      try {
+        localStorage.setItem(BROCHURE_KEY, "1");
+      } catch (e) {}
+      if (brochure) startDownload(brochure);
       form.hidden = true;
       out.innerHTML =
-        '<div class="done" tabindex="-1"><h3 class="h-sub">' + TICK + esc(copy[0]) + "</h3><p>" + copy[1] +
-        '</p><div class="btn-row"><button type="button" class="btn btn--line btn--small" data-enquiry-again>Send another enquiry</button></div></div>';
+        '<div class="done" tabindex="-1"><h3 class="h-sub">' + TICK + esc(copy[0]) + "</h3><p>" + copy[1] + "</p>" +
+        (brochure ? '<p>Your brochure is downloading. If it doesn’t start, <a class="link" href="' + esc(brochure) + '" download>download it here</a>.</p>' : "") +
+        '<div class="btn-row"><button type="button" class="btn btn--line btn--small" data-enquiry-again>Send another enquiry</button></div></div>';
       out.firstChild.focus();
       out.querySelector("[data-enquiry-again]").addEventListener("click", function () {
         form.reset();
+        brochureMode(form, null);
         form.hidden = false;
         out.innerHTML = "";
         form.elements.name.focus();
@@ -209,6 +249,7 @@
       if (!validate(form)) return;
       var data = read(form);
       data.source = form.closest("dialog") ? "website-enquiry-popup" : "website-enquiry";
+      if (form._brochure) data.wants = "Brochure download";
       data.page = location.href;
       data.sentAt = new Date().toISOString();
       var extraFields = cfg.enquiryFields || {};
@@ -309,15 +350,45 @@
     });
   }
 
+  /* ---------- "Download brochure" buttons ---------- */
+  doc.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-brochure]");
+    if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var url = t.getAttribute("data-brochure");
+    e.preventDefault();
+    if (brochureOpen()) return startDownload(url);
+    if (window.DTEnquiry) return window.DTEnquiry.open(null, url);
+    if (pageForm) {
+      // contact page: the form is on the page itself
+      brochureMode(pageForm, url);
+      pageForm.scrollIntoView({ block: "start" });
+      if (!pageForm.hidden) pageForm.elements.name.focus({ preventScroll: true });
+    }
+  });
+  if (pageForm && /[?&]brochure=1/.test(location.search) && !brochureOpen()) {
+    var anyLink = doc.querySelector("[data-brochure]");
+    if (anyLink) brochureMode(pageForm, anyLink.getAttribute("data-brochure"));
+  }
+
   /* ---------- Enquiry popup ---------- */
   var dialog = doc.getElementById("enquiry-dialog");
   if (!dialog || typeof dialog.showModal !== "function") return; // links fall back to the contact page
   var popForm = dialog.querySelector("[data-enquiry-form]");
 
-  function openEnquiry(productId) {
+  var popTitle = dialog.querySelector("[data-enquiry-title]");
+  var popSub = dialog.querySelector("[data-enquiry-sub]");
+  var popCopy = [popTitle.textContent, popSub.textContent];
+
+  function openEnquiry(productId, brochureUrl) {
     var navToggle = doc.querySelector('.nav-toggle[aria-expanded="true"]');
     if (navToggle) navToggle.click();
-    if (popForm) pickProduct(popForm, productId);
+    if (popForm) {
+      pickProduct(popForm, productId);
+      if (popForm.hidden && brochureUrl) dialog.querySelector("[data-enquiry-again]").click(); // start a fresh form
+      brochureMode(popForm, brochureUrl);
+    }
+    popTitle.textContent = brochureUrl ? "Get the brochure" : popCopy[0];
+    popSub.textContent = brochureUrl ? "Tell us who you are and the download starts." : popCopy[1];
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     var first = popForm && !popForm.hidden ? popForm.elements.name : dialog.querySelector("[data-enquiry-again]");

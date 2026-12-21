@@ -195,6 +195,9 @@
     };
     var paintShow = function (i) {
       current = i;
+      slides.forEach(function (sl, k) {
+        sl.classList.toggle("is-current", k === i);
+      });
       goButtons.forEach(function (b, k) {
         if (k === i) b.setAttribute("aria-current", "true");
         else b.removeAttribute("aria-current");
@@ -242,6 +245,20 @@
     );
     paintShow(0);
   }
+
+  /* ---------- Thin bar at the top that fills as the page is read ---------- */
+  var readbar = doc.createElement("div");
+  readbar.className = "readbar";
+  readbar.setAttribute("aria-hidden", "true");
+  doc.body.appendChild(readbar);
+  var readTick = false;
+  var paintRead = function () {
+    readTick = false;
+    var max = root.scrollHeight - window.innerHeight;
+    readbar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, (window.pageYOffset || root.scrollTop) / max) : 0) + ")";
+  };
+  window.addEventListener("scroll", function () { if (!readTick) { readTick = true; requestAnimationFrame(paintRead); } }, { passive: true });
+  paintRead();
 
   /* ---------- Small helper: left / right swipe ---------- */
   function onSwipe(el, go) {
@@ -294,6 +311,7 @@
     };
     bannerEl.style.setProperty("--banner-time", B_TIME + "ms");
     bDots.forEach(function (d, k) { d.addEventListener("click", function () { bShow(k); }); });
+    setTimeout(function () { bannerEl.classList.add("is-live"); }, 1200); // later slides wipe in; the first one is simply there
     bannerEl.querySelector("[data-banner-prev]").addEventListener("click", function () { bShow(bIndex - 1); });
     bannerEl.querySelector("[data-banner-next]").addEventListener("click", function () { bShow(bIndex + 1); });
     bannerEl.addEventListener("mouseenter", function () { bHold = true; bPlay(); });

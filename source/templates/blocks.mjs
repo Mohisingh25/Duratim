@@ -22,7 +22,8 @@ const CHAT =
 
 export function brochureLink(site, cls = "btn btn--line") {
   if (!site.brochure) return "";
-  return `<a class="${cls}" href="${h(site.brochure)}" download>${DOWNLOAD}Download brochure<span class="vh"> (PDF${site.brochureSize ? ", " + h(site.brochureSize) : ""})</span></a>`;
+  // The button opens the enquiry form first; the download starts once it is filled in.
+  return `<a class="${cls}" href="contact.html?brochure=1#enquiry" data-brochure="${h(site.brochure)}">${DOWNLOAD}Download brochure<span class="vh"> (PDF${site.brochureSize ? ", " + h(site.brochureSize) : ""})</span></a>`;
 }
 
 /* ---------- Strip of technologies under the hero ---------- */
@@ -72,12 +73,12 @@ export function techBlock() {
   const gradesWith = (id) => products.filter((p) => p.features.includes(id));
   return `<section class="section techdial" id="technologies" aria-labelledby="tech-h" data-dial>
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal="head">
       <h2 class="h-section" id="tech-h">Seven technologies in one sheet</h2>
       <p>Tap a symbol to see what it does.</p>
     </div>
     <div class="dial">
-      <div class="dial__ring">
+      <div class="dial__ring" data-reveal="burst">
         <span class="dial__orbit" aria-hidden="true"></span>
         <svg class="dial__timer" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="dial__progress" cx="50" cy="50" r="49" pathLength="100"/></svg>
         <div role="tablist" aria-label="Technologies">
@@ -123,15 +124,15 @@ export function aboutBlock(site) {
     <figure class="photo-card" data-reveal="sheet">
       ${picture("plant-press", { sizes: "(min-width: 62rem) 36rem, 92vw" })}
       <figcaption><b>Our own automated plant</b><span>${h(site.address.city)}, ${h(site.address.state)}</span></figcaption>
-      <p class="photo-card__badge"><b>3</b><span>generations<br>in plywood</span></p>
+      <p class="photo-card__badge"><b data-count="3" data-suffix="">3</b><span>generations<br>in plywood</span></p>
     </figure>
-    <div class="about-home__text">
+    <div class="about-home__text" data-reveal="head">
       <h2 class="h-section" id="story-h">Our name is new. Our roots run deep.</h2>
       <p class="about-home__lead">Founded in ${h(site.founded)}, backed by three generations in plywood.</p>
-      <ul class="pledge__list" role="list">
-        <li>${CHECK}<span><b>Both sides calibrated.</b> No shimming, faster fitting.</span></li>
-        <li>${CHECK}<span><b>Made by machines.</b> The same sheet, batch after batch.</span></li>
-        <li>${CHECK}<span><b>Tested in our own lab.</b> Before any batch leaves.</span></li>
+      <ul class="pledge__list" role="list" data-reveal="list">
+        <li style="--i:0">${CHECK}<span><b>Both sides calibrated.</b> No shimming, faster fitting.</span></li>
+        <li style="--i:1">${CHECK}<span><b>Made by machines.</b> The same sheet, batch after batch.</span></li>
+        <li style="--i:2">${CHECK}<span><b>Tested in our own lab.</b> Before any batch leaves.</span></li>
       </ul>
       <a class="link" href="about.html">Read our story</a>
     </div>
@@ -141,7 +142,7 @@ export function aboutBlock(site) {
 
 /* ---------- Product showcase: one large card per grade, swipe or use the arrows ---------- */
 function gradeCard(p, i, site) {
-  const feats = p.features.map((id) => `<li><span class="gcard__ficon">${icon(tech[id].icon)}</span>${h(featureLabel[id] && id === "pure" ? featureLabel[id] : tech[id].name)}</li>`).join("");
+  const feats = p.features.map((id, k) => `<li style="--k:${k}"><span class="gcard__ficon">${icon(tech[id].icon)}</span>${h(featureLabel[id] && id === "pure" ? featureLabel[id] : tech[id].name)}</li>`).join("");
   return `<li class="gcard" id="grade-${p.id}" data-slide>
       <div class="gcard__photo">
         ${picture(p.photo, { sizes: "(min-width: 62rem) 26rem, 86vw", focus: p.focus, lazy: i > 0 })}
@@ -169,7 +170,7 @@ function gradeCard(p, i, site) {
 export function showcaseBlock(site) {
   return `<section class="section showcase" id="grades" aria-labelledby="range-h" data-showcase>
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal="head">
       <h2 class="h-section" id="range-h">Six grades, from 11 years to a lifetime</h2>
       <p>All calibrated on both sides. Swipe to compare.</p>
     </div>
@@ -238,12 +239,12 @@ export function standardsTiles() {
 export function proofBlock() {
   return `<section class="section proof" aria-labelledby="proof-h">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal="head">
       <h2 class="h-section" id="proof-h">What stands behind every sheet</h2>
       <p>Guarantees, tests and standards.</p>
     </div>
-    <ul class="proof__grid" role="list">
-      ${proof.map((f) => `<li class="proof__item"><h3><b${f.count ? ` data-count="${f.count}" data-suffix="${h(f.suffix)}"` : ""}>${h(f.figure)}</b> ${h(f.label)}</h3><p>${h(f.text)}</p></li>`).join("\n      ")}
+    <ul class="proof__grid" role="list" data-reveal="bars">
+      ${proof.map((f, i) => `<li class="proof__item" style="--i:${i}"><h3><b${f.count ? ` data-count="${f.count}" data-suffix="${h(f.suffix)}"` : ""}>${h(f.figure)}</b> ${h(f.label)}</h3><p>${h(f.text)}</p></li>`).join("\n      ")}
     </ul>
     <div class="certs">
       <h3 class="certs__title">Standards and marks</h3>
@@ -263,7 +264,7 @@ export function testimonialsBlock() {
       </li>`;
   return `<section class="section section--flush-top" aria-labelledby="quotes-h">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal="head">
       <h2 class="h-section" id="quotes-h">In their words</h2>
       <p>From the people who build with Duratim.</p>
     </div>
@@ -380,8 +381,8 @@ export function enquiryDialog(site) {
   <div class="enq__in">
     <div class="enq__head">
       <div>
-        <h2 class="h-sub" id="enq-pop-h">Send an enquiry</h2>
-        <p class="enq__sub">Tell us what you need. Our team will call you back.</p>
+        <h2 class="h-sub" id="enq-pop-h" data-enquiry-title>Send an enquiry</h2>
+        <p class="enq__sub" data-enquiry-sub>Tell us what you need. Our team will call you back.</p>
         <p class="enq__about" data-enquiry-about hidden></p>
       </div>
       <button class="iconbtn enq__close" type="button" data-enquire-close aria-label="Close the enquiry form">${CLOSE}</button>

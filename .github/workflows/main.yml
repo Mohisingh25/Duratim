@@ -1,9 +1,11 @@
+# Publishes the /site folder to GitHub Pages every time the main branch changes.
+# One-time setup on github.com: repository Settings → Pages → Source → "GitHub Actions".
 name: Deploy website to GitHub Pages
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # lets you run it by hand from the Actions tab
 
 permissions:
   contents: read
@@ -23,10 +25,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Rebuild /site from /source
-        run: node source/build.mjs
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Rebuild /site from /source for the published address
+        run: node source/build.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Upload the site folder
         uses: actions/upload-pages-artifact@v3
         with:

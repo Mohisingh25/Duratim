@@ -4524,3 +4524,207 @@ html:not(.no-js) .marks:not(.is-in) .mark__icon {
 .check__panel > .notice {
   margin-bottom: 1.75rem;
 }
+
+/* ==========================================================================
+   Motion pass: reading bar, button sheen, heading reveals, dial burst,
+   proof bars, grade-card choreography, banner wipe.
+   ========================================================================== */
+.readbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.brochure-note {
+  margin-bottom: 1.25rem;
+}
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn--primary:hover::after,
+  .btn--primary:focus-visible::after {
+    animation: sheen 0.8s var(--ease);
+  }
+  .banner__slide.is-on .btn--primary::after {
+    animation: sheen 1s var(--ease) 1.2s;
+  }
+  @keyframes sheen {
+    to {
+      transform: translateX(330%) skewX(-18deg);
+    }
+  }
+
+  /* later banner slides wipe in from the right */
+  .banner.is-live .banner__slide.is-on {
+    animation: banner-wipe 1s var(--ease) both;
+  }
+  @keyframes banner-wipe {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* headings rise out of a mask, the line under them follows */
+  .js [data-reveal="head"] .h-section {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(35%);
+    transition: clip-path 0.85s var(--ease), transform 0.85s var(--ease);
+  }
+  .js [data-reveal="head"] > p,
+  .js [data-reveal="head"] > .link {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.6s 0.3s, transform 0.6s var(--ease) 0.3s;
+  }
+  .js [data-reveal="head"].is-in .h-section {
+    clip-path: inset(-10% 0 -15% 0);
+    transform: none;
+  }
+  .js [data-reveal="head"].is-in > p,
+  .js [data-reveal="head"].is-in > .link {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* the seven symbols fly out from the centre of the dial */
+  .js [data-reveal="burst"]:not(.is-in) .dial__btn,
+  .js [data-reveal="burst"]:not(.is-in) .dial__core {
+    opacity: 0;
+  }
+  .js [data-reveal="burst"].is-in .dial__btn {
+    animation: dial-burst 0.75s cubic-bezier(0.2, 1.25, 0.4, 1) both;
+    animation-delay: calc(var(--i) * 80ms + 0.15s);
+  }
+  .js [data-reveal="burst"].is-in .dial__core {
+    animation: dial-core 0.6s var(--ease) both;
+  }
+  @keyframes dial-burst {
+    from {
+      opacity: 0;
+      transform: rotate(calc(var(--i) * 360deg / 7)) translateY(0) rotate(calc(var(--i) * -360deg / 7)) scale(0.2);
+    }
+  }
+  @keyframes dial-core {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* proof: the red rule draws, then the figure settles */
+  .js [data-reveal="bars"] .proof__item {
+    position: relative;
+    border-top-color: transparent;
+  }
+  .js [data-reveal="bars"] .proof__item::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0 auto 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--ease) calc(var(--i) * 130ms);
+  }
+  .js [data-reveal="bars"] .proof__item > * {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.6s calc(var(--i) * 130ms + 0.2s), transform 0.6s var(--ease) calc(var(--i) * 130ms + 0.2s);
+  }
+  .js [data-reveal="bars"].is-in .proof__item::before {
+    transform: scaleX(1);
+  }
+  .js [data-reveal="bars"].is-in .proof__item > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* promise list: ticks pop, lines slide in */
+  .js [data-reveal="list"] li {
+    opacity: 0;
+    transform: translateX(-1rem);
+    transition: opacity 0.5s calc(var(--i) * 140ms + 0.3s), transform 0.5s var(--ease) calc(var(--i) * 140ms + 0.3s);
+  }
+  .js [data-reveal="list"].is-in li {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-reveal="list"].is-in li svg {
+    animation: tick-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    animation-delay: calc(var(--i) * 140ms + 0.55s);
+  }
+  @keyframes tick-pop {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  /* grade cards: the one in front gets its seal stamped and its symbols dealt out */
+  .js .gcard .gcard__seal {
+    opacity: 0;
+  }
+  .js .gcard.is-current .gcard__seal {
+    animation: seal-stamp 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s both;
+  }
+  .js .gcard.is-current .gcard__photo picture img {
+    animation: card-zoom 7s ease-out both;
+  }
+  .js .gcard.is-current .gcard__feats li {
+    animation: feat-in 0.45s var(--ease) both;
+    animation-delay: calc(var(--k) * 60ms + 0.3s);
+  }
+  @keyframes seal-stamp {
+    0% {
+      opacity: 0;
+      transform: scale(2) rotate(-25deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.92) rotate(3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes card-zoom {
+    from {
+      transform: scale(1.12);
+    }
+  }
+  @keyframes feat-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.6rem);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .gcard .gcard__seal {
+    opacity: 1;
+  }
+}
+@media print {
+  .readbar {
+    display: none;
+  }
+}

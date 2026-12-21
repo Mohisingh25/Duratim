@@ -69,7 +69,8 @@ interiors. They are stored ready-sized in `site/assets/img/photos/` as
 - **Technology dial** (home): the seven technologies on a ring. It plays through them; tap a symbol, swipe or use the arrows.
 - **Grade showcase** (home): one large card per grade. Swipe, use the arrows or the name buttons.
 - **Standards and marks** (home, About): equal tiles cut from the brochure's own mark strip, stamped in on scroll; tap one to stamp it again.
-- **Figures** count up once when they come into view.
+- **Figures** count up once when they come into view; headings, the dial, the proof bars and the
+  warranty seals animate in as you scroll, and a thin bar at the top shows how far you have read.
 - **Enquiry popup** (every page) and the **phone action bar** ("Enquire now", "Register warranty").
 All of them work with the keyboard, respect "reduce motion", and the page still reads in full with JavaScript turned off.
 
@@ -93,10 +94,15 @@ The section is built but stays hidden until it has real content. Open `source/co
 `export const testimonials = [];` and add entries in the shape shown in the comment above it, then
 rebuild. Use real feedback only, with the person's permission. Do not publish invented reviews.
 
-### Brochure download
+### Brochure download (after the enquiry form)
 
-The "Download brochure" buttons serve `site/assets/docs/duratim-brochure.pdf`, a 2.4 MB screen copy of
-the brochure. Replace that file to update it. Set `brochure: ""` in `site.config.mjs` to remove the buttons.
+"Download brochure" opens the enquiry form first. When the visitor has filled it in, the enquiry is
+sent like any other (marked "Wants: Brochure download") and the PDF downloads. The same visitor is not
+asked again on that device. The file is `site/assets/docs/duratim-brochure.pdf` (a 2.4 MB screen copy);
+replace it to update the brochure, or set `brochure: ""` in `site.config.mjs` to remove the buttons.
+
+Good to know: this is a gate on the buttons, not a lock on the file. Someone who has the direct link
+to the PDF can still open it. A real lock needs a server that hands the file out after the form.
 
 ### Enquiry popup and direct contact buttons
 

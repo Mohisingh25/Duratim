@@ -14,7 +14,7 @@ const byId = Object.fromEntries(products.map((p) => [p.id, p]));
 function processBlock(headingId = "process-h", more = "") {
   return `<section class="section" aria-labelledby="${headingId}">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal="head">
       <h2 class="h-section" id="${headingId}">Pressed four times. Calibrated in between.</h2>
       <p>Every sheet passes through the QuadPro Cycle: two cold presses and two hot presses, with TrueCal calibration at the centre of the line.</p>
     </div>
