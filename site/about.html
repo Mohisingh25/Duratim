@@ -11,7 +11,7 @@
 <script>(function(){var d=document.documentElement,t=null,f="auto";try{t=localStorage.getItem("duratim-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=f==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):f}d.setAttribute("data-theme",t);d.className="js";addEventListener("load",function(){if(!window.DT_READY)d.className="no-js"})})()</script>
 <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/saira-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=024f5276">
+<link rel="stylesheet" href="assets/css/main.css?v=28fcdc6b">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
@@ -130,16 +130,43 @@
     </div>
     <div>
       <h3 class="h-sub">Standards and marks on our sheets</h3>
-      <ul class="standards" role="list">
-        <li><b>IS 303</b><span>Plywood for general purposes</span></li>
-        <li><b>IS 710</b><span>Marine plywood</span></li>
-        <li><b>IS 1659</b><span>Block boards</span></li>
-        <li><b>IS 2202</b><span>Wooden flush door shutters</span></li>
-        <li><b>IS 5509</b><span>Fire-retardant plywood</span></li>
-        <li><b>E1</b><span>Low formaldehyde emission class</span></li>
-        <li><b>CE</b><span>CE marking</span></li>
-      </ul>
-      <img src="assets/img/brand/certifications.svg" alt="ISI marks for IS 710, IS 1659, IS 2202, IS 303 and IS 5509, with the E1, CE and Make in India marks" width="241" height="24" class="standards-strip mono" loading="lazy" decoding="async">
+      <ul class="marks" role="list" data-marks>
+      <li class="mark" style="--n:0"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="IS 303 mark" style="--ratio:0.9108;--pos:38.915%"></span>
+        <span class="mark__code">IS 303</span>
+        <span class="mark__what">General purpose plywood</span>
+      </button></li>
+      <li class="mark" style="--n:1"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="IS 710 mark" style="--ratio:0.9108;--pos:0.000%"></span>
+        <span class="mark__code">IS 710</span>
+        <span class="mark__what">Marine plywood</span>
+      </button></li>
+      <li class="mark" style="--n:2"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="IS 1659 mark" style="--ratio:0.9108;--pos:13.142%"></span>
+        <span class="mark__code">IS 1659</span>
+        <span class="mark__what">Block boards</span>
+      </button></li>
+      <li class="mark" style="--n:3"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="IS 2202 mark" style="--ratio:0.9174;--pos:26.011%"></span>
+        <span class="mark__code">IS 2202</span>
+        <span class="mark__what">Flush door shutters</span>
+      </button></li>
+      <li class="mark" style="--n:4"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="IS 5509 mark" style="--ratio:0.9108;--pos:51.761%"></span>
+        <span class="mark__code">IS 5509</span>
+        <span class="mark__what">Fire-retardant plywood</span>
+      </button></li>
+      <li class="mark" style="--n:5"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="E1 mark" style="--ratio:0.6732;--pos:66.453%"></span>
+        <span class="mark__code">E1</span>
+        <span class="mark__what">Low emission class</span>
+      </button></li>
+      <li class="mark" style="--n:6"><button class="mark__in" type="button" aria-pressed="false">
+        <span class="mark__icon mono" role="img" aria-label="Make in India mark" style="--ratio:1.7094;--pos:100.000%"></span>
+        <span class="mark__code">Make in India</span>
+        <span class="mark__what">Made in Punjab</span>
+      </button></li>
+    </ul>
     </div>
   </div>
 </section>
@@ -147,10 +174,10 @@
 <section class="actions" aria-label="Warranty and enquiries">
   <div class="action action--dark">
     <picture><source type="image/avif" srcset="assets/img/photos/rings-dark-800.avif 800w, assets/img/photos/rings-dark-1600.avif 1600w" sizes="(min-width: 54rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/photos/rings-dark-800.webp 800w, assets/img/photos/rings-dark-1600.webp 1600w" sizes="(min-width: 54rem) 50vw, 100vw"><img src="assets/img/photos/rings-dark-1100.jpg" width="1600" height="942" alt="" loading="lazy" decoding="async"></picture>
-    <span class="action__scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"/></svg></span>
-    <h2 class="h-section">Check your warranty</h2>
-    <p>Scan the QR code on your Duratim sheet, or type the code, to confirm it is genuine and register your warranty.</p>
-    <a class="btn btn--white" href="warranty.html">Check your warranty</a>
+    <span class="action__scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 3.5-4"/></svg></span>
+    <h2 class="h-section">Register your warranty</h2>
+    <p>Your warranty is valid once it is registered. It takes two minutes with your invoice.</p>
+    <a class="btn btn--white" href="warranty.html">Register your warranty</a>
   </div>
   <div class="action action--red">
     <h2 class="h-section">Send an enquiry</h2>
@@ -177,7 +204,7 @@
       <nav aria-label="Support">
         <h2>Support</h2>
         <ul role="list">
-          <li><a href="warranty.html">Check your warranty</a></li>
+          <li><a href="warranty.html">Register your warranty</a></li>
           <li><a href="contact.html#enquiry" data-enquire>Send an enquiry</a></li>
           <li><a class="" href="assets/docs/duratim-brochure.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download brochure<span class="vh"> (PDF, 2.2 MB)</span></a></li>
           <li><a href="privacy.html">Privacy notice</a></li>
@@ -194,7 +221,7 @@
     <div class="site-footer__base">
       <p>© 2026 Duratim. Manufactured by Talwar Plywood Industries.</p>
       <ul class="site-footer__std" role="list" aria-label="Standards and marks">
-        <li>IS 303</li><li>IS 710</li><li>IS 1659</li><li>IS 2202</li><li>IS 5509</li><li>E1</li><li>CE</li><li>Make in India</li>
+        <li>IS 303</li><li>IS 710</li><li>IS 1659</li><li>IS 2202</li><li>IS 5509</li><li>E1</li><li>Make in India</li>
       </ul>
     </div>
   </div>
@@ -205,6 +232,7 @@
       <div>
         <h2 class="h-sub" id="enq-pop-h">Send an enquiry</h2>
         <p class="enq__sub">Tell us what you need. Our team will call you back.</p>
+        <p class="enq__about" data-enquiry-about hidden></p>
       </div>
       <button class="iconbtn enq__close" type="button" data-enquire-close aria-label="Close the enquiry form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
@@ -232,6 +260,11 @@
             <p class="field__error" id="p-city-err" hidden></p>
           </div>
           <div class="field">
+            <label for="p-pincode">PIN code</label>
+            <input class="input" id="p-pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" data-type="pin" data-label="your 6-digit PIN code" required aria-describedby="p-pincode-err">
+            <p class="field__error" id="p-pincode-err" hidden></p>
+          </div>
+          <div class="field">
             <label for="p-state">State <span class="opt">(optional)</span></label>
             <select class="input" id="p-state" name="state" autocomplete="address-level1">
               <option value="">Choose a state</option>
@@ -240,14 +273,6 @@
             <p class="field__error" hidden></p>
           </div>
           
-          <div class="field">
-            <label for="p-product">Grade you’re interested in <span class="opt">(optional)</span></label>
-            <select class="input" id="p-product" name="product">
-              <option value="">Not sure yet</option>
-              <option data-id="magnum">Magnum</option><option data-id="dura-pro-fr">Dura Pro FR</option><option data-id="dura-pro">Dura Pro</option><option data-id="elite">Elite</option><option data-id="select-pro">Select Pro</option><option data-id="select">Select</option>
-            </select>
-            <p class="field__error" hidden></p>
-          </div>
           <div class="field field--wide">
             <label for="p-message">What are you building? <span class="opt">(optional)</span></label>
             <textarea class="input" id="p-message" name="message" rows="3"></textarea>
@@ -258,6 +283,7 @@
             <p class="field__error" id="p-consent-err" hidden></p>
           </div>
         </div>
+        <input type="hidden" name="product" value="">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <p class="notice notice--error" data-enquiry-error hidden></p>
         <div class="form__foot">
@@ -270,11 +296,11 @@
 </dialog>
 <div class="quickbar" data-quickbar>
   <a class="quickbar__btn quickbar__btn--red" href="contact.html#enquiry" data-enquire>Enquire now</a>
-  <a class="quickbar__btn" href="warranty.html">Check warranty</a>
+  <a class="quickbar__btn" href="warranty.html">Register warranty</a>
 </div>
 <script src="assets/js/config.js?v=bbfa06df" defer></script>
-<script src="assets/js/main.js?v=7f7bdc55" defer></script>
-<script src="assets/js/forms.js?v=814ab26a" defer></script>
+<script src="assets/js/main.js?v=c88f08a6" defer></script>
+<script src="assets/js/forms.js?v=d496e9bd" defer></script>
 
 </body>
 </html>

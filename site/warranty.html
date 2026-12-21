@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check or Register Your Duratim Plywood Warranty | Duratim</title>
-<meta name="description" content="Scan the QR code on your Duratim plywood or enter the warranty code to confirm it is genuine, see its warranty and register it.">
+<title>Register Your Duratim Plywood Warranty | Duratim</title>
+<meta name="description" content="Register your Duratim plywood warranty online. Fill in your details, choose the product and upload your invoice.">
 <link rel="canonical" href="https://www.duratimply.com/warranty.html">
 <meta name="theme-color" content="#2f2b28">
 <meta name="color-scheme" content="dark light">
 <script>(function(){var d=document.documentElement,t=null,f="auto";try{t=localStorage.getItem("duratim-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=f==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):f}d.setAttribute("data-theme",t);d.className="js";addEventListener("load",function(){if(!window.DT_READY)d.className="no-js"})})()</script>
 <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/saira-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=024f5276">
+<link rel="stylesheet" href="assets/css/main.css?v=28fcdc6b">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Duratim Performance Ply">
-<meta property="og:title" content="Check or Register Your Duratim Plywood Warranty | Duratim">
-<meta property="og:description" content="Scan the QR code on your Duratim plywood or enter the warranty code to confirm it is genuine, see its warranty and register it.">
+<meta property="og:title" content="Register Your Duratim Plywood Warranty | Duratim">
+<meta property="og:description" content="Register your Duratim plywood warranty online. Fill in your details, choose the product and upload your invoice.">
 <meta property="og:url" content="https://www.duratimply.com/warranty.html">
 <meta property="og:image" content="https://www.duratimply.com/assets/img/brand/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -58,48 +58,137 @@
     <nav aria-label="Breadcrumb"><ol class="crumbs" role="list">
       <li><a href="index.html">Home</a></li><li aria-current="page">Warranty</li>
     </ol></nav>
-    <h1 class="h-display">Check or register your warranty</h1>
-    <p class="lede">Scan the QR code on your Duratim sheet or type the code. You’ll see the product, what it’s covered for and whether the warranty has been registered.</p>
+    <h1 class="h-display">Register your warranty</h1>
+    <p class="lede">Your Duratim warranty is valid once it is registered here. Fill in your details and upload your invoice.</p>
   </div>
 </section>
 
-<section class="section" aria-label="Warranty check">
+<section class="section" aria-label="Warranty registration">
   <div class="wrap check">
     <div>
       <div class="check__panel">
-        <h2 class="h-sub">Enter your warranty code</h2>
-        <form id="warranty-form" novalidate>
-          <div class="field">
-            <label for="w-code">Warranty code</label>
-            <div class="codebar">
-              <input class="input" id="w-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" placeholder="DTXX-XXXX-XXXX" aria-describedby="w-code-hint w-code-err">
-              <button class="btn btn--primary" type="submit">Check warranty</button>
+        <p class="notice"><span><b>Preview mode.</b> The warranty service isn’t connected yet, so nothing is sent or stored.</span></p>
+        <form class="form" id="register-form" data-register-form novalidate>
+        <fieldset class="form__set">
+          <legend>Your details</legend>
+          <div class="form__grid">
+            <div class="field">
+            <label for="r-name">Full name</label>
+            <input class="input" id="r-name" name="name" autocomplete="name" data-label="your full name" required aria-describedby="r-name-err">
+            
+            <p class="field__error" id="r-name-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-phone">Mobile number</label>
+            <input class="input" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-label="your mobile number" required aria-describedby="r-phone-err">
+            
+            <p class="field__error" id="r-phone-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-whatsapp">WhatsApp number <span class="opt">(optional)</span></label>
+            <input class="input" id="r-whatsapp" name="whatsapp" type="tel" inputmode="tel" data-label="your WhatsApp number" aria-describedby="r-whatsapp-err">
+            
+            <p class="field__error" id="r-whatsapp-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-email">Email <span class="opt">(optional)</span></label>
+            <input class="input" id="r-email" name="email" type="email" autocomplete="email" data-label="your email" aria-describedby="r-email-err">
+            
+            <p class="field__error" id="r-email-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-company">Company name <span class="opt">(optional)</span></label>
+            <input class="input" id="r-company" name="company" autocomplete="organization" aria-describedby="r-company-err">
+            
+            <p class="field__error" id="r-company-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-city">City</label>
+            <input class="input" id="r-city" name="city" autocomplete="address-level2" data-label="your city" required aria-describedby="r-city-err">
+            
+            <p class="field__error" id="r-city-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-state">State</label>
+            <select class="input" id="r-state" name="state" required data-label="your state" aria-describedby="r-state-err">
+              <option value="">Choose a state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+            </select>
+            <p class="field__error" id="r-state-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-pincode">PIN code</label>
+            <input class="input" id="r-pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" data-type="pin" data-label="your 6-digit PIN code" required aria-describedby="r-pincode-err">
+            
+            <p class="field__error" id="r-pincode-err" hidden></p>
+          </div>
+          </div>
+        </fieldset>
+        <fieldset class="form__set">
+          <legend>Your purchase</legend>
+          <div class="form__grid">
+            <div class="field">
+            <label for="r-product">Product</label>
+            <select class="input" id="r-product" name="product" required data-label="the product you bought" aria-describedby="r-product-err">
+              <option value="">Choose the product</option>
+              <option>Magnum</option><option>Dura Pro FR</option><option>Dura Pro</option><option>Elite</option><option>Select Pro</option><option>Select</option>
+            </select>
+            <p class="field__error" id="r-product-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-grade">Grade <span class="opt">(optional)</span></label>
+            <select class="input" id="r-grade" name="grade" aria-describedby="r-grade-err">
+              <option value="">Choose the grade</option>
+              <option>BWR</option><option>BWP</option>
+            </select>
+            <p class="field__error" id="r-grade-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-dealer">Dealer or shop name</label>
+            <input class="input" id="r-dealer" name="dealer" data-label="the dealer or shop you bought from" required aria-describedby="r-dealer-err">
+            
+            <p class="field__error" id="r-dealer-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-purchased">Invoice date</label>
+            <input class="input" id="r-purchased" name="purchased" type="date" data-label="the invoice date" required aria-describedby="r-purchased-err">
+            
+            <p class="field__error" id="r-purchased-err" hidden></p>
+          </div>
+            <div class="field">
+            <label for="r-invoiceNo">Invoice number <span class="opt">(optional)</span></label>
+            <input class="input" id="r-invoiceNo" name="invoiceNo"  aria-describedby="r-invoiceNo-err">
+            
+            <p class="field__error" id="r-invoiceNo-err" hidden></p>
+          </div>
+            <div class="field field--wide">
+              <label for="r-invoice">Upload your invoice</label>
+              <input class="input input--file" id="r-invoice" name="invoice" type="file" accept="image/*,application/pdf" required data-label="a photo or PDF of your invoice" aria-describedby="r-invoice-hint r-invoice-err">
+              <p class="field__hint" id="r-invoice-hint">A clear photo or a PDF, up to 5 MB.</p>
+              <p class="field__error" id="r-invoice-err" hidden></p>
             </div>
-            <p class="field__hint" id="w-code-hint">The code is printed with the QR code on your Duratim sheet or warranty card.</p>
-            <p class="field__error" id="w-code-err" hidden></p>
+            <div class="field field--wide field--check">
+              <label class="agree" for="r-consent"><input type="checkbox" id="r-consent" name="consent" value="yes" required data-label="the box to agree" aria-describedby="r-consent-err"><span>I confirm these details are correct and agree that Duratim may contact me about this warranty. <a href="privacy.html">Privacy notice</a></span></label>
+              <p class="field__error" id="r-consent-err" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <p class="notice notice--error" data-register-error hidden></p>
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Register warranty</button>
           </div>
         </form>
-        <p class="or">or</p>
-        <button class="btn btn--line scan-btn" type="button" id="scan-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"/></svg>Scan the QR code</button>
-        <div class="scanner" id="scanner" data-decoder="assets/vendor/jsqr.min.js" hidden>
-          <div class="scanner__view"><video playsinline muted aria-label="Camera preview"></video><div class="scanner__frame"></div></div>
-          <div class="scanner__foot"><span id="scan-status" role="status">Point the camera at the QR code</span><button class="btn btn--line btn--small" type="button" id="scan-stop">Stop scanning</button></div>
-        </div>
-        <p class="notice notice--error" id="scan-error" style="margin-top:1.25rem" hidden></p>
-        <div class="samples">
-          <p class="notice"><span><b>Preview mode.</b> The warranty service isn’t connected yet, so this page checks against sample codes only. Try one:</span></p>
-          <div class="samples__list"><button type="button" data-sample-code="DTMG-7K4P-2Q9X">DTMG-7K4P-2Q9X</button><button type="button" data-sample-code="DTFR-3M8T-5W2A">DTFR-3M8T-5W2A</button><button type="button" data-sample-code="DTDP-9C6R-1H7N">DTDP-9C6R-1H7N</button><button type="button" data-sample-code="DTEL-4X2J-8B5V">DTEL-4X2J-8B5V</button><button type="button" data-sample-code="DTSP-6N1Q-3Z8D">DTSP-6N1Q-3Z8D</button><button type="button" data-sample-code="DTSL-2V9F-7K3M">DTSL-2V9F-7K3M</button></div>
-        </div>
+        <div data-register-result aria-live="polite"></div>
+        <noscript><p class="notice" style="margin-top:1.5rem"><span>Registering needs JavaScript. Turn it on in your browser, or <a class="link" href="contact.html">contact us</a>.</span></p></noscript>
       </div>
-      <div class="result" id="warranty-result" aria-live="polite"></div>
-      <noscript><p class="notice" style="margin-top:1.5rem"><span>Checking a warranty needs JavaScript. Turn it on in your browser, or <a class="link" href="contact.html">contact us</a> with your code.</span></p></noscript>
     </div>
     <aside aria-labelledby="how-h">
       <h2 class="h-sub" id="how-h">How it works</h2>
       <ol class="steps" role="list">
-        <li><div><b>Scan or type the code</b><span>Use your phone camera on the QR code, or enter the code printed beside it.</span></div></li>
-        <li><div><b>See what you bought</b><span>We confirm the sheet is a genuine Duratim product and show its grade, batch and warranty.</span></div></li>
-        <li><div><b>Register the warranty</b><span>Add your name, dealer and purchase date once. After that, the same code shows your warranty as active.</span></div></li>
+        <li><div><b>Fill in your details</b><span>Who you are, and which Duratim product you bought.</span></div></li>
+        <li><div><b>Upload your invoice</b><span>A clear photo or a PDF of the dealer’s invoice.</span></div></li>
+        <li><div><b>Submit</b><span>Your warranty counts from the invoice date. Keep the invoice for any future claim.</span></div></li>
       </ol>
     </aside>
   </div>
@@ -118,8 +207,8 @@
         <tr><th scope="row"><a href="dura-pro-fr.html">Dura Pro FR</a></th><td>Fire retardant, BWP grade</td><td>30 years</td><td>300%</td></tr>
         <tr><th scope="row"><a href="dura-pro.html">Dura Pro</a></th><td>100% hardwood, BWP grade</td><td>25 years</td><td>300%</td></tr>
         <tr><th scope="row"><a href="elite.html">Elite</a></th><td>100% boiling water proof</td><td>20 years</td><td>200%</td></tr>
-        <tr><th scope="row"><a href="select-pro.html">Select Pro</a></th><td>Hardwood construction, BWR grade</td><td>15 years</td><td class="no"><span aria-label="None">–</span></td></tr>
-        <tr><th scope="row"><a href="select.html">Select</a></th><td>Alternate construction, BWR grade</td><td>11 years</td><td class="no"><span aria-label="None">–</span></td></tr>
+        <tr><th scope="row"><a href="select-pro.html">Select Pro</a></th><td>Hardwood construction, BWR grade</td><td>15 years</td><td class="no"><span class="vh">None</span>–</td></tr>
+        <tr><th scope="row"><a href="select.html">Select</a></th><td>Alternate construction, BWR grade</td><td>11 years</td><td class="no"><span class="vh">None</span>–</td></tr>
       </tbody>
     </table>
     <p class="table-note">Warranty and money-back guarantee are subject to Duratim’s warranty terms. Ask your dealer for the full terms, or <a class="link" href="contact.html#enquiry">send us an enquiry</a>.</p>
@@ -144,7 +233,7 @@
       <nav aria-label="Support">
         <h2>Support</h2>
         <ul role="list">
-          <li><a href="warranty.html">Check your warranty</a></li>
+          <li><a href="warranty.html">Register your warranty</a></li>
           <li><a href="contact.html#enquiry" data-enquire>Send an enquiry</a></li>
           <li><a class="" href="assets/docs/duratim-brochure.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download brochure<span class="vh"> (PDF, 2.2 MB)</span></a></li>
           <li><a href="privacy.html">Privacy notice</a></li>
@@ -161,7 +250,7 @@
     <div class="site-footer__base">
       <p>© 2026 Duratim. Manufactured by Talwar Plywood Industries.</p>
       <ul class="site-footer__std" role="list" aria-label="Standards and marks">
-        <li>IS 303</li><li>IS 710</li><li>IS 1659</li><li>IS 2202</li><li>IS 5509</li><li>E1</li><li>CE</li><li>Make in India</li>
+        <li>IS 303</li><li>IS 710</li><li>IS 1659</li><li>IS 2202</li><li>IS 5509</li><li>E1</li><li>Make in India</li>
       </ul>
     </div>
   </div>
@@ -172,6 +261,7 @@
       <div>
         <h2 class="h-sub" id="enq-pop-h">Send an enquiry</h2>
         <p class="enq__sub">Tell us what you need. Our team will call you back.</p>
+        <p class="enq__about" data-enquiry-about hidden></p>
       </div>
       <button class="iconbtn enq__close" type="button" data-enquire-close aria-label="Close the enquiry form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
@@ -199,6 +289,11 @@
             <p class="field__error" id="p-city-err" hidden></p>
           </div>
           <div class="field">
+            <label for="p-pincode">PIN code</label>
+            <input class="input" id="p-pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" data-type="pin" data-label="your 6-digit PIN code" required aria-describedby="p-pincode-err">
+            <p class="field__error" id="p-pincode-err" hidden></p>
+          </div>
+          <div class="field">
             <label for="p-state">State <span class="opt">(optional)</span></label>
             <select class="input" id="p-state" name="state" autocomplete="address-level1">
               <option value="">Choose a state</option>
@@ -207,14 +302,6 @@
             <p class="field__error" hidden></p>
           </div>
           
-          <div class="field">
-            <label for="p-product">Grade you’re interested in <span class="opt">(optional)</span></label>
-            <select class="input" id="p-product" name="product">
-              <option value="">Not sure yet</option>
-              <option data-id="magnum">Magnum</option><option data-id="dura-pro-fr">Dura Pro FR</option><option data-id="dura-pro">Dura Pro</option><option data-id="elite">Elite</option><option data-id="select-pro">Select Pro</option><option data-id="select">Select</option>
-            </select>
-            <p class="field__error" hidden></p>
-          </div>
           <div class="field field--wide">
             <label for="p-message">What are you building? <span class="opt">(optional)</span></label>
             <textarea class="input" id="p-message" name="message" rows="3"></textarea>
@@ -225,6 +312,7 @@
             <p class="field__error" id="p-consent-err" hidden></p>
           </div>
         </div>
+        <input type="hidden" name="product" value="">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <p class="notice notice--error" data-enquiry-error hidden></p>
         <div class="form__foot">
@@ -237,9 +325,8 @@
 </dialog>
 
 <script src="assets/js/config.js?v=bbfa06df" defer></script>
-<script src="assets/js/main.js?v=7f7bdc55" defer></script>
-<script src="assets/js/forms.js?v=814ab26a" defer></script>
-<script src="assets/js/warranty-sample-data.js?v=7845c444" defer></script>
-<script src="assets/js/warranty.js?v=62275aab" defer></script>
+<script src="assets/js/main.js?v=c88f08a6" defer></script>
+<script src="assets/js/forms.js?v=d496e9bd" defer></script>
+
 </body>
 </html>
