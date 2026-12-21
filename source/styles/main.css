@@ -4160,31 +4160,6 @@ html:has(dialog[open]) {
   border-radius: 50%;
   animation: dial-spin 70s linear infinite;
 }
-.dial__timer {
-  position: absolute;
-  left: calc(var(--b) / 2);
-  top: calc(var(--b) / 2);
-  width: calc(100% - var(--b));
-  height: calc(100% - var(--b));
-  overflow: visible;
-  transform: rotate(-90deg);
-}
-.dial__timer circle {
-  fill: none;
-  stroke: var(--rule-strong);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.dial__timer .dial__progress {
-  stroke: var(--red);
-  stroke-width: 3;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-}
-.dial.is-playing .dial__progress,
-.is-playing .dial__progress {
-  animation: dial-fill var(--dial-time, 4.5s) linear both;
-}
 .dial__btn {
   position: absolute;
   left: 50%;
@@ -4570,18 +4545,6 @@ html:not(.no-js) .marks:not(.is-in) .mark__icon {
     }
   }
 
-  /* later banner slides wipe in from the right */
-  .banner.is-live .banner__slide.is-on {
-    animation: banner-wipe 1s var(--ease) both;
-  }
-  @keyframes banner-wipe {
-    from {
-      clip-path: inset(0 0 0 100%);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
 
   /* headings rise out of a mask, the line under them follows */
   .js [data-reveal="head"] .h-section {
@@ -4726,5 +4689,149 @@ html:not(.no-js) .marks:not(.is-in) .mark__icon {
 @media print {
   .readbar {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Smoothness pass. Everything that moves here uses transform or opacity only,
+   and endless motion stops when it is off screen.
+   ========================================================================== */
+
+/* A blurred header has to re-blur whatever moves under it on every frame. Solid is free. */
+.site-header {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Banner: the picture sits in its own layer */
+.banner__slide {
+  overflow: hidden;
+}
+.banner__media {
+  position: absolute;
+  inset: 0;
+}
+.banner.is-paused .banner__slide.is-on picture img {
+  animation-play-state: paused;
+}
+
+/* Dial: a plain ring, and a bar that fills while it plays by itself */
+.dial__track {
+  position: absolute;
+  inset: calc(var(--b) / 2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+}
+.dial__bar {
+  flex: none;
+  width: 3.5rem;
+  height: 3px;
+  margin-left: 0.4rem;
+  overflow: hidden;
+  background: var(--rule-strong);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.dial__bar i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.is-playing .dial__bar {
+  opacity: 1;
+}
+.dial__orbit {
+  animation-play-state: paused;
+}
+.is-seen .dial__orbit {
+  animation-play-state: running;
+}
+.dial__btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .dial__bar i {
+    animation: bar-fill var(--dial-time, 4.5s) linear both;
+  }
+  @keyframes bar-fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .is-seen .dial__btn[aria-selected="true"]::after {
+    animation: dial-ping 1.9s ease-out infinite;
+  }
+  @keyframes dial-ping {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.75);
+    }
+  }
+
+  /* Banner slides arrive by sliding their frame in while the photo stays put: transforms only */
+  .banner__slide {
+    transition: opacity 0s 1s, visibility 0s 1s;
+  }
+  .banner__slide.is-on {
+    transition: none;
+  }
+  .banner.is-live .banner__slide.is-on {
+    animation: banner-in 0.95s var(--ease) both;
+  }
+  .banner.is-live .banner__slide.is-on picture {
+    animation: banner-in-photo 0.95s var(--ease) both;
+  }
+  @keyframes banner-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes banner-in-photo {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* The banner photo moves a little slower than the page */
+  @supports (animation-timeline: scroll()) {
+    .banner__media {
+      animation: banner-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+    @keyframes banner-drift {
+      to {
+        transform: translateY(16%);
+      }
+    }
+  }
+
+  /* Grade cards are dealt in from the right the first time they are seen */
+  .js [data-reveal="deal"] .gcard {
+    opacity: 0;
+    transform: translateX(4.5rem);
+  }
+  .js [data-reveal="deal"].is-in .gcard {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s calc(var(--i) * 110ms), transform 0.85s var(--ease) calc(var(--i) * 110ms);
   }
 }

@@ -12,7 +12,7 @@ const byId = Object.fromEntries(products.map((p) => [p.id, p]));
 /* ---------- shared blocks ---------- */
 
 function processBlock(headingId = "process-h", more = "") {
-  return `<section class="section" aria-labelledby="${headingId}">
+  return `<section class="section" id="${headingId.replace(/-h$/, "")}" aria-labelledby="${headingId}">
   <div class="wrap">
     <div class="head" data-reveal="head">
       <h2 class="h-section" id="${headingId}">Pressed four times. Calibrated in between.</h2>

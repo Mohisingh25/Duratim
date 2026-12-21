@@ -47,7 +47,7 @@ export function bannerBlock() {
     ${banner
       .map(
         (b, i) => `<div class="banner__slide${i === 0 ? " is-on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
-      ${picture(b.photo, { sizes: "100vw", lazy: i > 0, focus: b.focus, alt: "" })}
+      <div class="banner__media">${picture(b.photo, { sizes: "100vw", lazy: i > 0, focus: b.focus, alt: "" })}</div>
       <div class="banner__shade"></div>
       <div class="wrap banner__text">
         <p class="banner__title">${h(b.title)}</p>
@@ -80,7 +80,7 @@ export function techBlock() {
     <div class="dial">
       <div class="dial__ring" data-reveal="burst">
         <span class="dial__orbit" aria-hidden="true"></span>
-        <svg class="dial__timer" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="dial__progress" cx="50" cy="50" r="49" pathLength="100"/></svg>
+        <span class="dial__track" aria-hidden="true"></span>
         <div role="tablist" aria-label="Technologies">
           ${technologies
             .map(
@@ -109,6 +109,7 @@ export function techBlock() {
         <div class="dial__nav">
           <button class="iconbtn" type="button" data-dial-prev aria-label="Previous technology">${CHEV("prev")}</button>
           <button class="iconbtn" type="button" data-dial-next aria-label="Next technology">${CHEV("next")}</button>
+          <span class="dial__bar" aria-hidden="true"><i></i></span>
           <a class="link" href="technology.html">How each one works</a>
         </div>
       </div>
@@ -143,7 +144,7 @@ export function aboutBlock(site) {
 /* ---------- Product showcase: one large card per grade, swipe or use the arrows ---------- */
 function gradeCard(p, i, site) {
   const feats = p.features.map((id, k) => `<li style="--k:${k}"><span class="gcard__ficon">${icon(tech[id].icon)}</span>${h(featureLabel[id] && id === "pure" ? featureLabel[id] : tech[id].name)}</li>`).join("");
-  return `<li class="gcard" id="grade-${p.id}" data-slide>
+  return `<li class="gcard" id="grade-${p.id}" style="--i:${i}" data-slide>
       <div class="gcard__photo">
         ${picture(p.photo, { sizes: "(min-width: 62rem) 26rem, 86vw", focus: p.focus, lazy: i > 0 })}
         ${svgImg(`products/${p.id}-warranty-seal.svg`, `${p.warranty} warranty${p.moneyBack ? `, ${p.moneyBack} money-back guarantee` : ""}`, { cls: "gcard__seal" })}
@@ -178,7 +179,7 @@ export function showcaseBlock(site) {
       ${products.map((p, i) => `<a class="showcase__tab" href="#grade-${p.id}" data-go="${i}"${i === 0 ? ' aria-current="true"' : ""}>${h(p.name)}</a>`).join("\n      ")}
     </nav>
   </div>
-  <ul class="showcase__track" role="list" tabindex="0" aria-label="Duratim grades">
+  <ul class="showcase__track" role="list" tabindex="0" aria-label="Duratim grades" data-reveal="deal">
     ${products.map((p, i) => gradeCard(p, i, site)).join("\n    ")}
   </ul>
   <div class="wrap showcase__foot">

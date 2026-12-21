@@ -227,7 +227,11 @@ The site follows the brochure. A few things in the brochure disagree with each o
 - Fonts (Jost, Saira) are self-hosted variable files, preloaded, with size-matched fallbacks to prevent layout shift.
 - Photos are AVIF with WebP and JPEG fallbacks, in several widths, lazy-loaded with fixed dimensions.
 - Logos, product marks, seals and icons are vectors taken straight from the brochure PDF.
-- Animations use transform, opacity and clip only, and switch off for visitors who ask for reduced motion.
+- Everything that moves uses transform or opacity, so the browser can run it off the main thread
+  (Lighthouse flags no non-composited animations). The header is solid, not blurred, because a blurred
+  header has to re-blur whatever moves under it on every frame.
+- The banner timer, its slow zoom and the dial's motion stop while they are off screen.
+- Animations switch off for visitors who ask for reduced motion.
 - Pages pre-render on hover in Chrome and cross-fade between each other (View Transitions).
 
 Lighthouse (mobile profile, tested locally): 98 to 100 performance, 100 accessibility, 100 best practices

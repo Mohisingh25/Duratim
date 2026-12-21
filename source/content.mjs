@@ -267,7 +267,7 @@ export const proof = [
 // Home page banner: one real photo and one short message per slide.
 export const banner = [
   { photo: "interior-doorway", focus: "50% 38%", title: "Plywood that is truly calibrated", sub: "One thickness, edge to edge, on both faces.", cta: "See the six grades", href: "#grades" },
-  { photo: "plant-press", focus: "50% 45%", title: "Pressed four times, then calibrated", sub: "Made in our own automated plant in Punjab.", cta: "See how it is made", href: "#process-h" },
+  { photo: "plant-press", focus: "50% 45%", title: "Pressed four times, then calibrated", sub: "Made in our own automated plant in Punjab.", cta: "See how it is made", href: "#process" },
   { photo: "kitchen-cabinets", focus: "50% 55%", title: "Bought Duratim? Register your warranty", sub: "It takes two minutes with your invoice.", cta: "Register your warranty", href: "warranty.html" },
 ];
 

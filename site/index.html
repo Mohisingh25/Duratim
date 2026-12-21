@@ -11,7 +11,7 @@
 <script>(function(){var d=document.documentElement,t=null,f="auto";try{t=localStorage.getItem("duratim-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=f==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):f}d.setAttribute("data-theme",t);d.className="js";addEventListener("load",function(){if(!window.DT_READY)d.className="no-js"})})()</script>
 <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/saira-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=13a974db">
+<link rel="stylesheet" href="assets/css/main.css?v=4f70dc6d">
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/photos/interior-doorway-520.avif 520w, assets/img/photos/interior-doorway-917.avif 917w" imagesizes="100vw" fetchpriority="high">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
@@ -57,7 +57,7 @@
 <section class="banner" aria-roledescription="carousel" aria-label="Duratim at a glance" data-banner>
   <div class="banner__slides">
     <div class="banner__slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 3">
-      <picture><source type="image/avif" srcset="assets/img/photos/interior-doorway-520.avif 520w, assets/img/photos/interior-doorway-917.avif 917w" sizes="100vw"><source type="image/webp" srcset="assets/img/photos/interior-doorway-520.webp 520w, assets/img/photos/interior-doorway-917.webp 917w" sizes="100vw"><img src="assets/img/photos/interior-doorway-917.jpg" width="917" height="1459" alt="" style="object-position:50% 38%" fetchpriority="high" decoding="async"></picture>
+      <div class="banner__media"><picture><source type="image/avif" srcset="assets/img/photos/interior-doorway-520.avif 520w, assets/img/photos/interior-doorway-917.avif 917w" sizes="100vw"><source type="image/webp" srcset="assets/img/photos/interior-doorway-520.webp 520w, assets/img/photos/interior-doorway-917.webp 917w" sizes="100vw"><img src="assets/img/photos/interior-doorway-917.jpg" width="917" height="1459" alt="" style="object-position:50% 38%" fetchpriority="high" decoding="async"></picture></div>
       <div class="banner__shade"></div>
       <div class="wrap banner__text">
         <p class="banner__title">Plywood that is truly calibrated</p>
@@ -66,16 +66,16 @@
       </div>
     </div>
     <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-      <picture><source type="image/avif" srcset="assets/img/photos/plant-press-640.avif 640w, assets/img/photos/plant-press-1100.avif 1100w, assets/img/photos/plant-press-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/img/photos/plant-press-640.webp 640w, assets/img/photos/plant-press-1100.webp 1100w, assets/img/photos/plant-press-1600.webp 1600w" sizes="100vw"><img src="assets/img/photos/plant-press-1100.jpg" width="1833" height="1349" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"></picture>
+      <div class="banner__media"><picture><source type="image/avif" srcset="assets/img/photos/plant-press-640.avif 640w, assets/img/photos/plant-press-1100.avif 1100w, assets/img/photos/plant-press-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/img/photos/plant-press-640.webp 640w, assets/img/photos/plant-press-1100.webp 1100w, assets/img/photos/plant-press-1600.webp 1600w" sizes="100vw"><img src="assets/img/photos/plant-press-1100.jpg" width="1833" height="1349" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"></picture></div>
       <div class="banner__shade"></div>
       <div class="wrap banner__text">
         <p class="banner__title">Pressed four times, then calibrated</p>
         <p class="banner__sub">Made in our own automated plant in Punjab.</p>
-        <a class="btn btn--primary" href="#process-h">See how it is made</a>
+        <a class="btn btn--primary" href="#process">See how it is made</a>
       </div>
     </div>
     <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-      <picture><source type="image/avif" srcset="assets/img/photos/kitchen-cabinets-520.avif 520w, assets/img/photos/kitchen-cabinets-917.avif 917w" sizes="100vw"><source type="image/webp" srcset="assets/img/photos/kitchen-cabinets-520.webp 520w, assets/img/photos/kitchen-cabinets-917.webp 917w" sizes="100vw"><img src="assets/img/photos/kitchen-cabinets-917.jpg" width="917" height="1459" alt="" style="object-position:50% 55%" loading="lazy" decoding="async"></picture>
+      <div class="banner__media"><picture><source type="image/avif" srcset="assets/img/photos/kitchen-cabinets-520.avif 520w, assets/img/photos/kitchen-cabinets-917.avif 917w" sizes="100vw"><source type="image/webp" srcset="assets/img/photos/kitchen-cabinets-520.webp 520w, assets/img/photos/kitchen-cabinets-917.webp 917w" sizes="100vw"><img src="assets/img/photos/kitchen-cabinets-917.jpg" width="917" height="1459" alt="" style="object-position:50% 55%" loading="lazy" decoding="async"></picture></div>
       <div class="banner__shade"></div>
       <div class="wrap banner__text">
         <p class="banner__title">Bought Duratim? Register your warranty</p>
@@ -128,7 +128,7 @@
     <div class="dial">
       <div class="dial__ring" data-reveal="burst">
         <span class="dial__orbit" aria-hidden="true"></span>
-        <svg class="dial__timer" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="dial__progress" cx="50" cy="50" r="49" pathLength="100"/></svg>
+        <span class="dial__track" aria-hidden="true"></span>
         <div role="tablist" aria-label="Technologies">
           <button class="dial__btn" type="button" style="--i:0" role="tab" id="dial-tab-mattcore" aria-controls="dial-panel-mattcore" aria-selected="true" tabindex="0"><span class="dial__icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.05 20.22"><path fill="currentColor" fill-rule="evenodd" d="M4.18 6.25C2.95 7.73.77 8.02.57 9.46 0 13.69 1.73 13.2 3.71 13.24c-.41.69-2.77 2.43-3.04 3.18-.2.55-.17 2.4.07 2.88.43.84 1.11.9 2.27.9h25.1c1.14 0 1.9.02 2.34-.75.28-.51.34-2.31.14-2.97-.22-.69-2.55-2.55-3.04-3.23 2.05-.13 3.5.6 3.12-3.7-.14-1.58-2.72-2.04-3.57-3.31 1.67-.03 3.69.4 3.35-1.13-.13-.57-3.31-3.27-3.79-3.79-.52-.56-.87-1.05-1.93-1.06H9.6C4.18.26 6.18 0 2.29 3.5 1.93 3.82.92 4.61.8 5.03.33 6.66 2.85 6.2 4.18 6.25m-2.09-1.1 27.07.02C24.7.91 26.03 1.31 22.59 1.31c-4.06 0-12.46-.19-16.1-.01-.67.03-2.13 1.7-3.02 2.51-.43.39-.97 1.01-1.38 1.34m.09 11.15 26.88.02c-.45-.56-1.11-1.08-1.64-1.62-.31-.32-.51-.55-.8-.84-.76-.74-.5-.63-1.99-.63H6.31c-1.82-.01-1.92 1.1-4.13 3.07m-.45 2.69c.66.29 27.08.28 27.77 0a5 5 0 0 0 .1-1.6H1.64c-.01.54-.04 1.16.09 1.6M3.81 8c2.48.2 20.16.02 23.63.02-.65-.86-2.04-1.79-3.2-1.79H7.57c-1.43 0-1.86-.12-3.76 1.77"/></svg></span><span class="vh">MattCore</span></button>
           <button class="dial__btn" type="button" style="--i:1" role="tab" id="dial-tab-quadpro" aria-controls="dial-panel-quadpro" aria-selected="false" tabindex="-1"><span class="dial__icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39.77 19.76"><path fill="currentColor" fill-rule="evenodd" d="M23.69 8.23c-1-.55-1.33-2.08-2.7-1.42-.44 1.48 3.34 4.1 3.42 4.11.29.02 3.99-2.6 3.52-4.09-1.29-.67-1.23.41-2.7 1.45l-.01-6.47c0-.97-.07-1.31-1.11-1.24-.76.89-.36 6.18-.42 7.66M5.42 1.82l-.01 6.47c-.6-.68-2.06-2.37-2.7-1.37-.39.94.92 1.83 1.43 2.33 2.36 2.34 1.63 2.44 5.36-1.33.34-.34.76-2.97-2.53.38-.02-2.39.46-7.6-.7-7.74-.81-.1-.85.55-.85 1.26m9.13.75-.01 5.72c-2.66-3.12-3.21-1.1-2.47-.31 3.86 4.02 2.96 3.64 6.37.2.43-.45.58-.63.34-1.38-1.36-.64-1.6.93-2.69 1.46 0-1.71.35-7.31-.45-7.69-1.39-.09-1.09.83-1.09 2m18.29 0v5.7c-.82-.63-2.02-2.4-2.72-1.36-.43.81.4 1.32 1.31 2.22 2.87 2.88 1.95 2.12 5.37-1.08.91-.85 0-1.84-.9-1.28-.26.16-1.24 1.26-1.51 1.54-.11-2.53.07-4.99-.12-7.54-1.5-.77-1.43.51-1.43 1.8M1.89 16.28l.02 1.59c11.29.23 24.39.01 35.93.01l.03-3.65H1.9zm-.49-3.42C0 13.46.3 15.25.37 17.54c.06 2.22 1.86 1.86 3.78 1.86 4.92.01 33.43.18 34.2-.1 1.42-.52 1.1-3.02 1.06-4.66-.06-2.33-1.73-1.94-3.81-1.94-5 .02-33.35-.21-34.2.16"/></svg></span><span class="vh">QuadPro Cycle</span></button>
@@ -189,6 +189,7 @@
         <div class="dial__nav">
           <button class="iconbtn" type="button" data-dial-prev aria-label="Previous technology"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="iconbtn" type="button" data-dial-next aria-label="Next technology"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="dial__bar" aria-hidden="true"><i></i></span>
           <a class="link" href="technology.html">How each one works</a>
         </div>
       </div>
@@ -211,8 +212,8 @@
       <a class="showcase__tab" href="#grade-select" data-go="5">Select</a>
     </nav>
   </div>
-  <ul class="showcase__track" role="list" tabindex="0" aria-label="Duratim grades">
-    <li class="gcard" id="grade-magnum" data-slide>
+  <ul class="showcase__track" role="list" tabindex="0" aria-label="Duratim grades" data-reveal="deal">
+    <li class="gcard" id="grade-magnum" style="--i:0" data-slide>
       <div class="gcard__photo">
         <picture><source type="image/avif" srcset="assets/img/photos/board-samples-520.avif 520w, assets/img/photos/board-samples-917.avif 917w" sizes="(min-width: 62rem) 26rem, 86vw"><source type="image/webp" srcset="assets/img/photos/board-samples-520.webp 520w, assets/img/photos/board-samples-917.webp 917w" sizes="(min-width: 62rem) 26rem, 86vw"><img src="assets/img/photos/board-samples-917.jpg" width="917" height="1460" alt="Plywood and veneer sample boards laid out on a table" style="object-position:50% 40%" fetchpriority="high" decoding="async"></picture>
         <img src="assets/img/products/magnum-warranty-seal.svg" alt="Lifetime warranty, 500% money-back guarantee" width="87" height="83" class="gcard__seal" loading="lazy" decoding="async">
@@ -234,7 +235,7 @@
         </div>
       </div>
     </li>
-    <li class="gcard" id="grade-dura-pro-fr" data-slide>
+    <li class="gcard" id="grade-dura-pro-fr" style="--i:1" data-slide>
       <div class="gcard__photo">
         <picture><source type="image/avif" srcset="assets/img/photos/kitchen-cabinets-520.avif 520w, assets/img/photos/kitchen-cabinets-917.avif 917w" sizes="(min-width: 62rem) 26rem, 86vw"><source type="image/webp" srcset="assets/img/photos/kitchen-cabinets-520.webp 520w, assets/img/photos/kitchen-cabinets-917.webp 917w" sizes="(min-width: 62rem) 26rem, 86vw"><img src="assets/img/photos/kitchen-cabinets-917.jpg" width="917" height="1459" alt="A modern kitchen with oak-finish cabinets and a built-in oven" style="object-position:50% 45%" loading="lazy" decoding="async"></picture>
         <img src="assets/img/products/dura-pro-fr-warranty-seal.svg" alt="30 years warranty, 300% money-back guarantee" width="87" height="83" class="gcard__seal" loading="lazy" decoding="async">
@@ -256,7 +257,7 @@
         </div>
       </div>
     </li>
-    <li class="gcard" id="grade-dura-pro" data-slide>
+    <li class="gcard" id="grade-dura-pro" style="--i:2" data-slide>
       <div class="gcard__photo">
         <picture><source type="image/avif" srcset="assets/img/photos/staircase-520.avif 520w, assets/img/photos/staircase-917.avif 917w" sizes="(min-width: 62rem) 26rem, 86vw"><source type="image/webp" srcset="assets/img/photos/staircase-520.webp 520w, assets/img/photos/staircase-917.webp 917w" sizes="(min-width: 62rem) 26rem, 86vw"><img src="assets/img/photos/staircase-917.jpg" width="917" height="1459" alt="A floating timber staircase beside a dark wood-panelled wall" style="object-position:50% 60%" loading="lazy" decoding="async"></picture>
         <img src="assets/img/products/dura-pro-warranty-seal.svg" alt="25 years warranty, 300% money-back guarantee" width="87" height="83" class="gcard__seal" loading="lazy" decoding="async">
@@ -278,7 +279,7 @@
         </div>
       </div>
     </li>
-    <li class="gcard" id="grade-elite" data-slide>
+    <li class="gcard" id="grade-elite" style="--i:3" data-slide>
       <div class="gcard__photo">
         <picture><source type="image/avif" srcset="assets/img/photos/kitchen-sink-520.avif 520w, assets/img/photos/kitchen-sink-917.avif 917w, assets/img/photos/kitchen-sink-1400.avif 1400w" sizes="(min-width: 62rem) 26rem, 86vw"><source type="image/webp" srcset="assets/img/photos/kitchen-sink-520.webp 520w, assets/img/photos/kitchen-sink-917.webp 917w, assets/img/photos/kitchen-sink-1400.webp 1400w" sizes="(min-width: 62rem) 26rem, 86vw"><img src="assets/img/photos/kitchen-sink-917.jpg" width="1831" height="2916" alt="A bright kitchen counter with a sink below a window" style="object-position:50% 55%" loading="lazy" decoding="async"></picture>
         <img src="assets/img/products/elite-warranty-seal.svg" alt="20 years warranty, 200% money-back guarantee" width="87" height="83" class="gcard__seal" loading="lazy" decoding="async">
@@ -300,7 +301,7 @@
         </div>
       </div>
     </li>
-    <li class="gcard" id="grade-select-pro" data-slide>
+    <li class="gcard" id="grade-select-pro" style="--i:4" data-slide>
       <div class="gcard__photo">
         <picture><source type="image/avif" srcset="assets/img/photos/slat-wall-520.avif 520w, assets/img/photos/slat-wall-917.avif 917w" sizes="(min-width: 62rem) 26rem, 86vw"><source type="image/webp" srcset="assets/img/photos/slat-wall-520.webp 520w, assets/img/photos/slat-wall-917.webp 917w" sizes="(min-width: 62rem) 26rem, 86vw"><img src="assets/img/photos/slat-wall-917.jpg" width="917" height="1459" alt="A grey sofa in front of a wall of vertical timber slats" style="object-position:50% 70%" loading="lazy" decoding="async"></picture>
         <img src="assets/img/products/select-pro-warranty-seal.svg" alt="15 years warranty" width="83" height="69" class="gcard__seal" loading="lazy" decoding="async">
@@ -322,7 +323,7 @@
         </div>
       </div>
     </li>
-    <li class="gcard" id="grade-select" data-slide>
+    <li class="gcard" id="grade-select" style="--i:5" data-slide>
       <div class="gcard__photo">
         <picture><source type="image/avif" srcset="assets/img/photos/living-room-541.avif 541w" sizes="(min-width: 62rem) 26rem, 86vw"><source type="image/webp" srcset="assets/img/photos/living-room-541.webp 541w" sizes="(min-width: 62rem) 26rem, 86vw"><img src="assets/img/photos/living-room-541.jpg" width="541" height="854" alt="A living room with display shelving and cream leather seating" style="object-position:50% 60%" loading="lazy" decoding="async"></picture>
         <img src="assets/img/products/select-warranty-seal.svg" alt="11 years warranty" width="83" height="69" class="gcard__seal" loading="lazy" decoding="async">
@@ -357,7 +358,7 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="process-h">
+<section class="section" id="process" aria-labelledby="process-h">
   <div class="wrap">
     <div class="head" data-reveal="head">
       <h2 class="h-section" id="process-h">Pressed four times. Calibrated in between.</h2>
@@ -580,7 +581,7 @@
   <a class="quickbar__btn" href="warranty.html">Register warranty</a>
 </div>
 <script src="assets/js/config.js?v=bbfa06df" defer></script>
-<script src="assets/js/main.js?v=52b08001" defer></script>
+<script src="assets/js/main.js?v=283aee65" defer></script>
 <script src="assets/js/forms.js?v=4d70e52d" defer></script>
 
 </body>

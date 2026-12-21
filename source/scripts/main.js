@@ -107,6 +107,16 @@
   }
 
   /* ---------- Scroll reveals ---------- */
+  if (!reduceMotion) {
+    var tagForReveal = function (selector, kind) {
+      [].forEach.call(doc.querySelectorAll(selector), function (el) {
+        if (el.hasAttribute("data-reveal") || el.closest("[data-reveal]") || el.getBoundingClientRect().top < window.innerHeight) return;
+        el.setAttribute("data-reveal", kind);
+      });
+    };
+    tagForReveal(".head", "head");
+    tagForReveal(".certs, .cover, .check__panel, .quote, .matrix, .contact-list", "rise");
+  }
   var revealEls = [].slice.call(doc.querySelectorAll("[data-reveal]"));
   if (!("IntersectionObserver" in window) || reduceMotion) {
     revealEls.forEach(function (el) {
@@ -286,10 +296,11 @@
     var bIndex = 0;
     var bTimer = null;
     var bHold = false;
+    var bAway = false; // scrolled out of view: stop the timer and the slow zoom
     var B_TIME = 6500;
     var bPlay = function () {
       clearTimeout(bTimer);
-      var still = bHold || reduceMotion || doc.hidden;
+      var still = bHold || bAway || reduceMotion || doc.hidden;
       bannerEl.classList.toggle("is-paused", still);
       if (!still) bTimer = setTimeout(function () { bShow(bIndex + 1); }, B_TIME);
     };
@@ -321,6 +332,12 @@
     doc.addEventListener("visibilitychange", bPlay);
     onSwipe(bannerEl, function (dir) { bShow(bIndex + dir); });
     bShow(0);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        bAway = !entries[0].isIntersecting;
+        bPlay();
+      }).observe(bannerEl);
+    }
   }
 
   /* ---------- Technology dial: plays through the seven until someone takes over ---------- */
@@ -338,8 +355,8 @@
     var dPlay = function () {
       clearTimeout(dTimer);
       var playing = dAuto && dSeen && !doc.hidden;
-      var ring = dial.querySelector(".dial__progress");
-      var fresh = ring.cloneNode(true); // restarts the timer ring
+      var ring = dial.querySelector(".dial__bar i");
+      var fresh = ring.cloneNode(true); // restarts the timer bar
       ring.parentNode.replaceChild(fresh, ring);
       dial.classList.toggle("is-playing", playing);
       if (playing) dTimer = setTimeout(function () { dShow(dIndex + 1); }, D_TIME);
@@ -382,6 +399,7 @@
       new IntersectionObserver(
         function (entries) {
           dSeen = entries[0].isIntersecting;
+          dial.classList.toggle("is-seen", dSeen); // endless motion only runs while the dial is on screen
           dPlay();
         },
         { threshold: 0.35 }
