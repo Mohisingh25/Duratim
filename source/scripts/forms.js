@@ -135,6 +135,31 @@
     });
   }
 
+  /* Google Apps Script: plain text keeps the request simple (no preflight, which it can't answer),
+     and it always replies 200, so success is what the reply says. */
+  function isSheet(url) {
+    return /^https:\/\/script\.google\.com\//.test(url || "");
+  }
+  function postSheet(url, data) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (reply) {
+        if (!reply || reply.ok !== true) throw new Error((reply && reply.error) || "Not saved");
+      });
+  }
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result).split(",")[1]); };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
   window.DTForms = { esc: esc, validate: validate, watch: watch, read: read, busy: busy, postJSON: postJSON, TICK: TICK };
 
   /* ---------- Brochure: the download starts after an enquiry form has been filled in ---------- */
@@ -252,7 +277,9 @@
 
       if (cfg.enquiryEndpoint) {
         busy(submit, true, "Sending");
-        postJSON(cfg.enquiryEndpoint, data)
+        var toSheet = isSheet(cfg.enquiryEndpoint);
+        if (toSheet) data.form = "enquiry";
+        (toSheet ? postSheet(cfg.enquiryEndpoint, data) : postJSON(cfg.enquiryEndpoint, data))
           .then(function () {
             busy(submit, false);
             done("sent", data);
@@ -328,12 +355,26 @@
         }, 500);
         return;
       }
-      var body = new FormData(reg);
-      body.append("source", "website-warranty-registration");
-      body.append("sentAt", new Date().toISOString());
-      fetch(cfg.warrantyEndpoint, { method: "POST", body: body, headers: { Accept: "application/json" } })
-        .then(function (r) {
+      var sending;
+      if (isSheet(cfg.warrantyEndpoint)) {
+        var file = reg.elements.invoice.files[0];
+        sending = fileToBase64(file).then(function (b64) {
+          var data = read(reg);
+          delete data.invoice;
+          data.form = "warranty";
+          data.invoiceFile = { name: file.name, type: file.type, data: b64 };
+          return postSheet(cfg.warrantyEndpoint, data);
+        });
+      } else {
+        var body = new FormData(reg);
+        body.append("source", "website-warranty-registration");
+        body.append("sentAt", new Date().toISOString());
+        sending = fetch(cfg.warrantyEndpoint, { method: "POST", body: body, headers: { Accept: "application/json" } }).then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
+        });
+      }
+      sending
+        .then(function () {
           busy(regSubmit, false);
           regDone(true);
         })
