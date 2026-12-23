@@ -1,0 +1,15 @@
+// Cloudflare settings for the Duratim website.
+{
+  "name": "duratim",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Pages go through worker/index.js, which locks /admin. Images, styles and fonts skip it.
+    "run_worker_first": ["/*", "!/assets/*"]
+  }
+}

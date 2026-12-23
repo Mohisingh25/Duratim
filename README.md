@@ -89,7 +89,7 @@ The banner slides are in `banner` in `source/content.mjs` (photo, title, one lin
 
 ### Image manager (admin page)
 
-Open `/admin/` on the live site (for example `https://duratimply.github.io/Duratim/admin/`). It lists
+Open `/admin/` on the live site (for example `https://www.duratimply.com/admin/`). It lists
 every photo on the site with the size to upload, lets you replace any of them, and saves straight to
 this GitHub repository. The site then rebuilds by itself in about a minute.
 
@@ -108,11 +108,15 @@ A larger image in the same shape is fine. The page cuts and resizes it in the br
 to choose what stays in the frame), makes the sizes each screen needs, and never enlarges a small image.
 JPG, PNG or WebP. For each photo you can also edit the short description that screen readers and Google use.
 
-**Signing in.** The page asks for a GitHub access token. Create a fine-grained token limited to this
+**Password.** On Cloudflare, `/admin/` asks for a password before the page is sent (`worker/index.js`).
+Set or change it in Workers & Pages > duratim > Settings > Variables and secrets, as a **secret** called
+`ADMIN_PASSWORD` (12 characters or more). It is never stored in this repository. Changing it signs
+everyone out. A sign-in lasts 12 hours. The GitHub Pages copy of the site has no admin page.
+
+**GitHub token.** After the password, the page asks for a GitHub access token. Create a fine-grained token limited to this
 one repository with **Contents: Read and write** (the page has the steps). The token is kept only in
 that browser, is sent only to GitHub, and is never stored in these files. Treat it like a password and
-give it an expiry date. The page itself is public but can do nothing without a token, and it asks
-search engines not to list it.
+give it an expiry date. The page can do nothing without a token.
 
 **Not changed from the admin page:** the logo, product wordmarks, warranty seals, certification marks
 and icons (vector artwork in `source/inline-svg/` and `site/assets/img/brand/`), the page texture, and
