@@ -148,14 +148,17 @@
   },
   "plant": {
     "alt": "The hot press line inside the Duratim plant in Hoshiarpur",
-    "w": 1571,
-    "h": 1178,
+    "w": 1448,
+    "h": 1086,
     "widths": [
       640,
       1100,
-      1571
+      1448
     ],
-    "jpg": 1100
+    "jpg": 1100,
+    "formats": [
+      "webp"
+    ]
   },
   "about-interior": {
     "alt": "A long corridor lined with vertical timber slats",
