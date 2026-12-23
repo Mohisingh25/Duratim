@@ -89,7 +89,7 @@ The banner slides are in `banner` in `source/content.mjs` (photo, title, one lin
 
 ### Image manager (admin page)
 
-Open `/admin/` on the live site (for example `https://mohisingh25.github.io/Duratim/admin/`). It lists
+Open `/admin/` on the live site (for example `https://duratimply.github.io/Duratim/admin/`). It lists
 every photo on the site with the size to upload, lets you replace any of them, and saves straight to
 this GitHub repository. The site then rebuilds by itself in about a minute.
 
@@ -150,15 +150,26 @@ The popup and the Contact page share one form (`enquiryFields` in `source/templa
 `privacy.html` describes what the two forms collect, in plain words, based on how this site works.
 Have it checked by whoever advises Duratim on legal matters before launch.
 
-## 3. The site is in preview mode until you connect it
+## 3. Where the forms go
 
-Nothing is connected to a server yet, so two pages show a yellow **Preview mode** notice:
+Both forms save to a Google Sheet through a Google Apps Script web app. Its address is in
+`enquiryEndpoint` and `warrantyEndpoint` in `source/site.config.mjs`. If those are emptied, the forms
+show a yellow **Preview mode** notice and send nothing.
 
-- **Enquiry form** (`contact.html`): validates and shows the success state, but sends nothing.
-- **Warranty** (`warranty.html`): the registration form validates everything, including the invoice
-  file, and shows the result, but sends and stores nothing.
+### Connect the Google Sheet (both forms)
 
-The notices disappear automatically once the settings below are filled in.
+1. Open the Google Sheet that should receive the data, then **Extensions > Apps Script**.
+2. Delete what is there, paste all of `source/google-sheet/Code.gs`, and save.
+3. Choose `setup` in the toolbar and press **Run**. Allow access. It makes the two tabs
+   (Enquiries, Warranty registrations) and a Drive folder, "Duratim warranty invoices".
+4. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**.
+5. Put the address (it ends in `/exec`) in `enquiryEndpoint` and `warrantyEndpoint` in `source/site.config.mjs` and commit.
+
+The Sheet and invoices belong to the Google account that does this and stay private to it. "Anyone"
+only lets visitors submit; it does not let them read the Sheet. The web app address is visible in the
+site's code, so junk entries are possible. If you add columns, add them on the right.
+
+The two sections below are only for using another service instead.
 
 ### Enquiry form — pick one
 
@@ -205,6 +216,12 @@ Point a QR code at `https://YOUR-SITE/warranty.html` to open the registration fo
 
 `.htaccess` (Apache/cPanel) and `_headers` (Netlify, Cloudflare Pages) set compression,
 caching and security headers. Any static host works.
+
+### Cloudflare Workers (connected to this repository)
+
+In Workers & Pages > duratim > Settings > Builds, the **Build command** must be `node source/build.mjs`
+and the deploy command `npx wrangler deploy`. Without the build command Cloudflare publishes the old
+files in `/site` and changes made in `/source` don't appear. Every commit to `main` starts a new build.
 
 ### Go live on GitHub Pages (free)
 
