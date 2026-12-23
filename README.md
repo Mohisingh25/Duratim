@@ -88,6 +88,43 @@ All of them work with the keyboard, respect "reduce motion", and the page still 
 
 The banner slides are in `banner` in `source/content.mjs` (photo, title, one line, button).
 
+### Image manager (admin page)
+
+Open `/admin/` on the live site (for example `https://mohisingh25.github.io/Duratim/admin/`). It lists
+every photo on the site with the size to upload, lets you replace any of them, and saves straight to
+this GitHub repository. The site then rebuilds by itself in about a minute.
+
+| Where | Upload size (px) |
+| --- | --- |
+| Home banner, computer (3 slides) | 2400 × 1100 |
+| Home banner, phone (3 slides) | 1080 × 1600 |
+| Product photos (6) | 1200 × 1920 |
+| "Where will you use it?" photos (5) | 1200 × 1920 |
+| The plant | 1600 × 1200 |
+| Interior on the About page | 1200 × 1920 |
+| Plantation | 1600 × 1280 |
+| Dark background behind "Register your warranty" | 1600 × 941 |
+| Picture shown when a link is shared | 1200 × 630 |
+
+A larger image in the same shape is fine. The page cuts and resizes it in the browser (drag the preview
+to choose what stays in the frame), makes the sizes each screen needs, and never enlarges a small image.
+JPG, PNG or WebP. For each photo you can also edit the short description that screen readers and Google use.
+
+**Signing in.** The page asks for a GitHub access token. Create a fine-grained token limited to this
+one repository with **Contents: Read and write** (the page has the steps). The token is kept only in
+that browser, is sent only to GitHub, and is never stored in these files. Treat it like a password and
+give it an expiry date. The page itself is public but can do nothing without a token, and it asks
+search engines not to list it.
+
+**Not changed from the admin page:** the logo, product wordmarks, warranty seals, certification marks
+and icons (vector artwork in `source/inline-svg/` and `site/assets/img/brand/`), the page texture, and
+the brochure PDF (`site/assets/docs/duratim-brochure.pdf`).
+
+**How it works.** The slots are listed in `source/photo-slots.json`; sizes and descriptions of the
+current photos are in `source/images.json`. The admin page writes the new files to
+`site/assets/img/photos/`, updates `images.json` and removes the old sizes, all in one commit.
+Photos replaced this way are WebP with a JPEG fallback (browsers cannot make AVIF).
+
 ### Testimonials
 
 The section is built but stays hidden until it has real content. Open `source/content.mjs`, find

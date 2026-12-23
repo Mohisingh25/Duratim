@@ -35,17 +35,30 @@ export function svgImg(rel, alt, { cls = "", lazy = true } = {}) {
   return `<img src="assets/img/${rel}" alt="${h(alt)}" width="${w}" height="${hh}"${cls ? ` class="${cls}"` : ""}${lazy ? ' loading="lazy"' : ""} decoding="async">`;
 }
 
-/** Responsive photo: AVIF, then WebP, then a JPEG for very old browsers. */
-export function picture(name, { sizes = "100vw", lazy = true, alt, focus } = {}) {
+const PHONE = "(max-width: 47.99rem)";
+const photoSet = (name, im, ext) => im.widths.map((w) => `assets/img/photos/${name}-${w}.${ext} ${w}w`).join(", ");
+/** The modern formats a photo exists in. Photos replaced in the admin page have no AVIF. */
+const photoFormats = (im) => (im.formats || ["avif", "webp"]).filter((f) => f !== "jpg");
+const photoSources = (name, im, sizes, media = "") => {
+  const m = media ? ` media="${media}"` : "";
+  const modern = photoFormats(im).map((f) => `<source${m} type="image/${f}" srcset="${photoSet(name, im, f)}" sizes="${sizes}">`);
+  // a phone picture needs a last source of its own, or old browsers would show the computer one
+  const last = media || !modern.length ? [`<source${m} type="image/jpeg" srcset="${modern.length ? `assets/img/photos/${name}-${im.jpg}.jpg ${im.jpg}w` : photoSet(name, im, "jpg")}" sizes="${sizes}">`] : [];
+  return modern.concat(media || !modern.length ? last : []).join("");
+};
+
+/**
+ * Responsive photo: AVIF, then WebP, then a JPEG for very old browsers.
+ * `phone` names a second photo that phones get instead (used by the home page banner).
+ */
+export function picture(name, { sizes = "100vw", lazy = true, alt, focus, phone } = {}) {
   const im = images[name];
   if (!im) throw new Error(`Unknown photo "${name}"`);
-  const base = `assets/img/photos/${name}`;
-  const set = (ext) => im.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+  if (phone && !images[phone]) throw new Error(`Unknown photo "${phone}"`);
   const style = focus ? ` style="object-position:${focus}"` : "";
   return (
-    `<picture><source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">` +
-    `<source type="image/webp" srcset="${set("webp")}" sizes="${sizes}">` +
-    `<img src="${base}-${im.jpg}.jpg" width="${im.w}" height="${im.h}" alt="${h(alt ?? im.alt)}"${style}` +
+    `<picture>${phone ? photoSources(phone, images[phone], sizes, PHONE) : ""}${photoSources(name, im, sizes)}` +
+    `<img src="assets/img/photos/${name}-${im.jpg}.jpg" width="${im.w}" height="${im.h}" alt="${h(alt ?? im.alt)}"${style}` +
     `${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></picture>`
   );
 }
@@ -58,11 +71,18 @@ export function wordmarkIsTall(id) {
   const m = rawSvg(INLINE, `wordmarks/${id}.svg`).match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
   return +m[1] / +m[2] < 4.5;
 }
-/** <link rel="preload"> for the first photo on a page. */
-export function preloadPhoto(name, sizes) {
-  const im = images[name];
-  const set = im.widths.map((w) => `assets/img/photos/${name}-${w}.avif ${w}w`).join(", ");
-  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${set}" imagesizes="${sizes}" fetchpriority="high">`;
+/** Path of a photo's JPEG, for places that need one plain address (search engines, sharing). */
+export function photoUrl(name) {
+  return `assets/img/photos/${name}-${images[name].jpg}.jpg`;
+}
+/** <link rel="preload"> for the first photo on a page (and its phone version, if it has one). */
+export function preloadPhoto(name, sizes, phone) {
+  const link = (n, media) => {
+    const im = images[n];
+    const f = photoFormats(im)[0] || "jpg";
+    return `<link rel="preload" as="image" type="image/${f === "jpg" ? "jpeg" : f}" imagesrcset="${photoSet(n, im, f)}" imagesizes="${sizes}"${media ? ` media="${media}"` : ""} fetchpriority="high">`;
+  };
+  return phone ? link(phone, PHONE) + "\n" + link(name, "(min-width: 48rem)") : link(name);
 }
 
 export const SUN =

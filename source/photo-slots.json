@@ -1,0 +1,421 @@
+[
+  {
+    "key": "banner-1",
+    "group": "Home page banner",
+    "label": "Banner 1 (computer)",
+    "where": "Home page, first slide, on computers and tablets",
+    "aspect": [
+      24,
+      11
+    ],
+    "recommend": [
+      2400,
+      1100
+    ],
+    "widths": [
+      1200,
+      1800,
+      2400
+    ],
+    "alt": false
+  },
+  {
+    "key": "banner-1-phone",
+    "group": "Home page banner",
+    "label": "Banner 1 (phone)",
+    "where": "Home page, first slide, on phones",
+    "aspect": [
+      27,
+      40
+    ],
+    "recommend": [
+      1080,
+      1600
+    ],
+    "widths": [
+      540,
+      810,
+      1080
+    ],
+    "alt": false
+  },
+  {
+    "key": "banner-2",
+    "group": "Home page banner",
+    "label": "Banner 2 (computer)",
+    "where": "Home page, second slide, on computers and tablets",
+    "aspect": [
+      24,
+      11
+    ],
+    "recommend": [
+      2400,
+      1100
+    ],
+    "widths": [
+      1200,
+      1800,
+      2400
+    ],
+    "alt": false
+  },
+  {
+    "key": "banner-2-phone",
+    "group": "Home page banner",
+    "label": "Banner 2 (phone)",
+    "where": "Home page, second slide, on phones",
+    "aspect": [
+      27,
+      40
+    ],
+    "recommend": [
+      1080,
+      1600
+    ],
+    "widths": [
+      540,
+      810,
+      1080
+    ],
+    "alt": false
+  },
+  {
+    "key": "banner-3",
+    "group": "Home page banner",
+    "label": "Banner 3 (computer)",
+    "where": "Home page, third slide, on computers and tablets",
+    "aspect": [
+      24,
+      11
+    ],
+    "recommend": [
+      2400,
+      1100
+    ],
+    "widths": [
+      1200,
+      1800,
+      2400
+    ],
+    "alt": false
+  },
+  {
+    "key": "banner-3-phone",
+    "group": "Home page banner",
+    "label": "Banner 3 (phone)",
+    "where": "Home page, third slide, on phones",
+    "aspect": [
+      27,
+      40
+    ],
+    "recommend": [
+      1080,
+      1600
+    ],
+    "widths": [
+      540,
+      810,
+      1080
+    ],
+    "alt": false
+  },
+  {
+    "key": "grade-magnum",
+    "group": "Product photos",
+    "label": "Magnum",
+    "where": "Magnum card on the home page, the Products page and the Magnum page",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "grade-dura-pro-fr",
+    "group": "Product photos",
+    "label": "Dura Pro FR",
+    "where": "Dura Pro FR card on the home page, the Products page and its own page",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "grade-dura-pro",
+    "group": "Product photos",
+    "label": "Dura Pro",
+    "where": "Dura Pro card on the home page, the Products page and its own page",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "grade-elite",
+    "group": "Product photos",
+    "label": "Elite",
+    "where": "Elite card on the home page, the Products page and its own page",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "grade-select-pro",
+    "group": "Product photos",
+    "label": "Select Pro",
+    "where": "Select Pro card on the home page, the Products page and its own page",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "grade-select",
+    "group": "Product photos",
+    "label": "Select",
+    "where": "Select card on the home page, the Products page and its own page",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "space-kitchens",
+    "group": "“Where will you use it?” (Products page)",
+    "label": "Kitchens",
+    "where": "Products page, grade finder, Kitchens",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "space-humid",
+    "group": "“Where will you use it?” (Products page)",
+    "label": "Bathrooms and humid areas",
+    "where": "Products page, grade finder, humid areas",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "space-furniture",
+    "group": "“Where will you use it?” (Products page)",
+    "label": "Wardrobes and furniture",
+    "where": "Products page, grade finder, furniture",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "space-public",
+    "group": "“Where will you use it?” (Products page)",
+    "label": "Offices, hotels and hospitals",
+    "where": "Products page, grade finder, public spaces",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "space-life",
+    "group": "“Where will you use it?” (Products page)",
+    "label": "A home for life",
+    "where": "Products page, grade finder, a home for life",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "plant",
+    "group": "Plant and story",
+    "label": "The plant",
+    "where": "Home page (about block) and the About page",
+    "aspect": [
+      4,
+      3
+    ],
+    "recommend": [
+      1600,
+      1200
+    ],
+    "widths": [
+      640,
+      1100,
+      1600
+    ],
+    "alt": true
+  },
+  {
+    "key": "about-interior",
+    "group": "Plant and story",
+    "label": "Interior on the About page",
+    "where": "About page, beside the story",
+    "aspect": [
+      5,
+      8
+    ],
+    "recommend": [
+      1200,
+      1920
+    ],
+    "widths": [
+      520,
+      900,
+      1200
+    ],
+    "alt": true
+  },
+  {
+    "key": "plantation",
+    "group": "Plant and story",
+    "label": "Plantation",
+    "where": "About page, sustainability section",
+    "aspect": [
+      5,
+      4
+    ],
+    "recommend": [
+      1600,
+      1280
+    ],
+    "widths": [
+      640,
+      1100,
+      1600
+    ],
+    "alt": true
+  },
+  {
+    "key": "rings-dark",
+    "group": "Backgrounds",
+    "label": "Dark background behind “Register your warranty”",
+    "where": "Every page, the red and dark block near the bottom. Use a dark, quiet image.",
+    "aspect": [
+      17,
+      10
+    ],
+    "recommend": [
+      1600,
+      941
+    ],
+    "widths": [
+      800,
+      1600
+    ],
+    "alt": false
+  }
+]

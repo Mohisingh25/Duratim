@@ -4793,10 +4793,10 @@ html:not(.no-js) .marks:not(.is-in) .mark__icon {
   .banner__slide.is-on {
     transition: none;
   }
-  .banner.is-live .banner__slide.is-on {
+  .banner__slide.is-entering {
     animation: banner-in 0.95s var(--ease) both;
   }
-  .banner.is-live .banner__slide.is-on picture {
+  .banner__slide.is-entering picture {
     animation: banner-in-photo 0.95s var(--ease) both;
   }
   @keyframes banner-in {

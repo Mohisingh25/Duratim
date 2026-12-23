@@ -47,7 +47,7 @@ export function bannerBlock() {
     ${banner
       .map(
         (b, i) => `<div class="banner__slide${i === 0 ? " is-on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
-      <div class="banner__media">${picture(b.photo, { sizes: "100vw", lazy: i > 0, focus: b.focus, alt: "" })}</div>
+      <div class="banner__media">${picture(b.photo, { sizes: "100vw", lazy: i > 0, alt: "", phone: b.photo + "-phone" })}</div>
       <div class="banner__shade"></div>
       <div class="wrap banner__text">
         <p class="banner__title">${h(b.title)}</p>
@@ -123,7 +123,7 @@ export function aboutBlock(site) {
   return `<section class="section about-home" aria-labelledby="story-h">
   <div class="wrap about-home__grid">
     <figure class="photo-card" data-reveal="sheet">
-      ${picture("plant-press", { sizes: "(min-width: 62rem) 36rem, 92vw" })}
+      ${picture("plant", { sizes: "(min-width: 62rem) 36rem, 92vw" })}
       <figcaption><b>Our own automated plant</b><span>${h(site.address.city)}, ${h(site.address.state)}</span></figcaption>
       <p class="photo-card__badge"><b data-count="3" data-suffix="">3</b><span>generations<br>in plywood</span></p>
     </figure>

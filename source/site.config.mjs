@@ -42,6 +42,11 @@ export default {
   // Leave empty ("") to remove the buttons.
   brochure: "assets/docs/duratim-brochure.pdf",
 
+  // ── Image manager (/admin/) ───────────────────────────────────────────────
+  // The GitHub repository the image manager saves to. It asks the admin for an
+  // access token in the browser; no token is ever stored in these files.
+  github: { owner: "Mohisingh25", repo: "Duratim", branch: "main" },
+
   // ── Day / night view ──────────────────────────────────────────────────────
   // What a visitor sees before they use the switch in the header:
   //   "auto"  follow their phone or computer setting (day = light, night = dark)

@@ -307,6 +307,7 @@
     var bShow = function (i) {
       bIndex = (i + bSlides.length) % bSlides.length;
       bSlides.forEach(function (s, k) {
+        s.classList.toggle("is-entering", bStarted && k === bIndex); // only a slide that replaces another one slides in
         s.classList.toggle("is-on", k === bIndex);
         if (k === bIndex) s.removeAttribute("inert");
         else s.setAttribute("inert", "");
@@ -322,7 +323,7 @@
     };
     bannerEl.style.setProperty("--banner-time", B_TIME + "ms");
     bDots.forEach(function (d, k) { d.addEventListener("click", function () { bShow(k); }); });
-    setTimeout(function () { bannerEl.classList.add("is-live"); }, 1200); // later slides wipe in; the first one is simply there
+    var bStarted = false; // the first slide is simply there
     bannerEl.querySelector("[data-banner-prev]").addEventListener("click", function () { bShow(bIndex - 1); });
     bannerEl.querySelector("[data-banner-next]").addEventListener("click", function () { bShow(bIndex + 1); });
     bannerEl.addEventListener("mouseenter", function () { bHold = true; bPlay(); });
@@ -332,6 +333,7 @@
     doc.addEventListener("visibilitychange", bPlay);
     onSwipe(bannerEl, function (dir) { bShow(bIndex + dir); });
     bShow(0);
+    bStarted = true;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         bAway = !entries[0].isIntersecting;

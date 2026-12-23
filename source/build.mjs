@@ -13,6 +13,7 @@ import site from "./site.config.mjs";
 import { products } from "./content.mjs";
 import { layout } from "./templates/layout.mjs";
 import * as pages from "./templates/pages.mjs";
+import { adminPage } from "./templates/admin.mjs";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const OUT = join(SRC, "..", "site");
@@ -32,7 +33,7 @@ if (site.brochure && !existsSync(join(OUT, site.brochure))) site.brochure = "";
 if (site.brochure) site.brochureSize = (statSync(join(OUT, site.brochure)).size / 1048576).toFixed(1) + " MB";
 
 // 1. Scripts. (Photos, logos, fonts and favicon already live in /site/assets and are never touched.)
-const SCRIPTS = ["main.js", "forms.js"];
+const SCRIPTS = ["main.js", "forms.js", "admin.js"];
 for (const name of SCRIPTS) write(`assets/js/${name}`, read(`scripts/${name}`));
 
 // 2. Stylesheet, lightly minified (comments and spare whitespace removed).
@@ -102,7 +103,17 @@ write(
       .join("\n") +
     `\n</urlset>\n`
 );
-write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
+
+// Image manager: lists every photo with the size to upload, and saves new ones to GitHub.
+if (site.github && site.github.repo) {
+  const slots = JSON.parse(read("photo-slots.json")).concat({
+    key: "og", group: "Sharing", label: "Picture shown when a link is shared",
+    where: "WhatsApp, Facebook, LinkedIn and other apps show this picture next to a link to the site",
+    aspect: [1200, 630], recommend: [1200, 630], widths: [1200], fixed: [1200, 630], file: "site/assets/img/brand/og.jpg", alt: false,
+  });
+  write("admin/index.html", adminPage(site, slots, JSON.parse(read("images.json")), hash(read("scripts/admin.js"))));
+}
 write(
   "site.webmanifest",
   JSON.stringify(

@@ -1,5 +1,5 @@
 // Page bodies. Each function returns { file, title, description, body, ... } for layout().
-import { h, icon, inlineSvg, svgImg, picture, wordmark, wordmarkIsTall, preloadPhoto, ARROW, QR, TICK, telHref, mapsHref } from "./helpers.mjs";
+import { h, icon, inlineSvg, svgImg, picture, wordmark, wordmarkIsTall, preloadPhoto, ARROW, QR, TICK, telHref, mapsHref, photoUrl } from "./helpers.mjs";
 import { pageHead, band } from "./layout.mjs";
 import { bannerBlock, techBlock, aboutBlock, showcaseBlock, proofBlock, testimonialsBlock, standardsTiles, enquiryFields, registerFields, reachButtons, enquireAttrs, brochureLink } from "./blocks.mjs";
 import { technologies, products, process, standards, featureLabel, spaces } from "../content.mjs";
@@ -190,7 +190,7 @@ ${actionsBlock()}`;
     description:
       "Duratim makes plywood calibrated on both sides to one uniform thickness. Six grades with warranties from 11 years to lifetime. Register your warranty or send an enquiry.",
     body,
-    preload: preloadPhoto("interior-doorway", "100vw"),
+    preload: preloadPhoto("banner-1", "100vw", "banner-1-phone"),
     jsonLd: [org, web],
   };
 }
@@ -206,7 +206,7 @@ export function about(site) {
   })}
 
 <section class="split" aria-labelledby="roots-h">
-  <div class="split__media" data-reveal="sheet">${picture("plant-press", { sizes: HALF })}</div>
+  <div class="split__media" data-reveal="sheet">${picture("plant", { sizes: HALF })}</div>
   <div class="split__body">
     <h2 class="h-section" id="roots-h">Born in Punjab. Built on the core.</h2>
     <div class="prose">
@@ -219,7 +219,7 @@ export function about(site) {
 </section>
 
 <section class="split split--flip" aria-label="Vision and mission">
-  <div class="split__media split__media--shade" data-reveal="sheet">${picture("interior-corridor", { sizes: HALF })}</div>
+  <div class="split__media split__media--shade" data-reveal="sheet">${picture("about-interior", { sizes: HALF })}</div>
   <div class="split__body">
     <h2 class="h-section">Our vision</h2>
     <div class="prose">
@@ -477,7 +477,7 @@ export function productPage(site, p, i) {
         name: `Duratim ${p.name}`,
         category: "Plywood",
         description: p.body[0] + " " + p.body[1],
-        image: `${site.baseUrl}/assets/img/photos/${p.photo}-${p.photo === "living-room" ? 541 : 917}.jpg`,
+        image: `${site.baseUrl}/${photoUrl(p.photo)}`,
         brand: { "@type": "Brand", name: site.brand },
         manufacturer: { "@type": "Organization", name: site.manufacturer },
         url: `${site.baseUrl}/${p.id}.html`,
