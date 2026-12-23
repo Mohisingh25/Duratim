@@ -45,7 +45,7 @@ export default {
   // ── Image manager (/admin/) ───────────────────────────────────────────────
   // The GitHub repository the image manager saves to. It asks the admin for an
   // access token in the browser; no token is ever stored in these files.
-  github: { owner: "Mohisingh25", repo: "Duratim", branch: "main" },
+  github: { owner: "duratimply", repo: "Duratim", branch: "main" },
 
   // ── Day / night view ──────────────────────────────────────────────────────
   // What a visitor sees before they use the switch in the header:
@@ -54,18 +54,11 @@ export default {
   defaultTheme: "auto",
 
   // ── Where form data goes ──────────────────────────────────────────────────
-  // The website is front-end only for now. Until these are filled in, the
-  // enquiry form and the warranty page run in PREVIEW MODE (a notice is shown
-  // on the page, sample warranty codes are used, nothing is sent anywhere).
-  //
-  // enquiryEndpoint  — URL that accepts POST with a JSON body (see README).
-  //                    If it is empty but `whatsapp` is set, the enquiry opens
-  //                    in WhatsApp instead; if only `email` is set, in the
-  //                    visitor's mail app.
-  // warrantyEndpoint — URL that answers GET ?code=… and accepts POST to
-  //                    register a warranty (see README for the JSON shapes).
-  enquiryEndpoint: "",
-  warrantyEndpoint: "",
+  // Both forms save to the Google Sheet through this web app address (from Apps
+  // Script, ends in /exec). Steps: README, "Connect the Google Sheet".
+  // Left empty, the forms run in PREVIEW MODE and send nothing.
+  enquiryEndpoint: "https://script.google.com/macros/s/AKfycbw6T9nK5Izfu9PtWXgZKr_Km06Obc3gGQMkSJhaPkXjzc4_oBkTS2OTizBgqqm68Vco/exec",
+  warrantyEndpoint: "https://script.google.com/macros/s/AKfycbw6T9nK5Izfu9PtWXgZKr_Km06Obc3gGQMkSJhaPkXjzc4_oBkTS2OTizBgqqm68Vco/exec",
 
   // Extra fields added to every enquiry sent to enquiryEndpoint.
   // Some form services need an access key here, e.g. { access_key: "…" }.
