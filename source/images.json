@@ -76,7 +76,10 @@
       520,
       900
     ],
-    "jpg": 900
+    "jpg": 900,
+    "formats": [
+      "webp"
+    ]
   },
   "grade-dura-pro-fr": {
     "alt": "A modern kitchen with oak-finish cabinets and a built-in oven",
@@ -86,7 +89,10 @@
       520,
       900
     ],
-    "jpg": 900
+    "jpg": 900,
+    "formats": [
+      "webp"
+    ]
   },
   "grade-dura-pro": {
     "alt": "A floating timber staircase beside a dark wood-panelled wall",
@@ -96,18 +102,23 @@
       520,
       900
     ],
-    "jpg": 900
+    "jpg": 900,
+    "formats": [
+      "webp"
+    ]
   },
   "grade-elite": {
     "alt": "A bright kitchen counter with a sink below a window",
-    "w": 1200,
-    "h": 1920,
+    "w": 900,
+    "h": 1440,
     "widths": [
       520,
-      900,
-      1200
+      900
     ],
-    "jpg": 900
+    "jpg": 900,
+    "formats": [
+      "webp"
+    ]
   },
   "grade-select-pro": {
     "alt": "A grey sofa in front of a wall of vertical timber slats",
@@ -117,16 +128,23 @@
       520,
       900
     ],
-    "jpg": 900
+    "jpg": 900,
+    "formats": [
+      "webp"
+    ]
   },
   "grade-select": {
     "alt": "A living room with display shelving and cream leather seating",
-    "w": 520,
-    "h": 832,
+    "w": 900,
+    "h": 1440,
     "widths": [
-      520
+      520,
+      900
     ],
-    "jpg": 520
+    "jpg": 900,
+    "formats": [
+      "webp"
+    ]
   },
   "plant": {
     "alt": "The hot press line inside the Duratim plant in Hoshiarpur",
