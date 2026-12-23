@@ -4,7 +4,7 @@
 // Edit site.config.mjs (contact details, form endpoints) or content.mjs (copy),
 // run this again, then upload the contents of /site to your hosting.
 
-import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -106,7 +106,10 @@ write(
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
 
 // Image manager: lists every photo with the size to upload, and saves new ones to GitHub.
-if (site.github && site.github.repo) {
+// GitHub Pages (the only place that sets SITE_URL) cannot check a password, so its copy has no admin page.
+// On Cloudflare, worker/index.js asks for the password.
+if (process.env.SITE_URL) rmSync(join(OUT, "admin"), { recursive: true, force: true });
+else if (site.github && site.github.repo) {
   const slots = JSON.parse(read("photo-slots.json")).concat({
     key: "og", group: "Sharing", label: "Picture shown when a link is shared",
     where: "WhatsApp, Facebook, LinkedIn and other apps show this picture next to a link to the site",
