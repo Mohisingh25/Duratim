@@ -2,7 +2,7 @@
 import { h, icon, inlineSvg, svgImg, picture, wordmark, wordmarkIsTall, preloadPhoto, ARROW, QR, TICK, telHref, mapsHref, photoUrl } from "./helpers.mjs";
 import { pageHead, band } from "./layout.mjs";
 import { bannerBlock, techBlock, aboutBlock, showcaseBlock, proofBlock, testimonialsBlock, standardsTiles, enquiryFields, registerFields, reachButtons, enquireAttrs, brochureLink } from "./blocks.mjs";
-import { technologies, products, process, standards, featureLabel, spaces } from "../content.mjs";
+import { technologies, products, process, standards, featureLabel } from "../content.mjs";
 
 const HALF = "(min-width: 54rem) 50vw, 100vw";
 const HERO_SIZES = "(min-width: 54rem) 40vw, 100vw";
@@ -60,45 +60,6 @@ function actionsBlock() {
     <h2 class="h-section">Send an enquiry</h2>
     <p>Homeowner, architect, contractor or dealer: tell us what you’re building and our team will get back to you.</p>
     <a class="btn btn--white" ${enquireAttrs("")}>Send an enquiry</a>
-  </div>
-</section>`;
-}
-
-function gradeLink(id) {
-  const p = byId[id];
-  return `<li><a class="grade" href="${p.id}.html">
-            <span class="grade__mark${wordmarkIsTall(p.id) ? " grade__mark--tall" : ""}">${wordmark(p.id, p.name)}</span>
-            <span class="grade__line">${h(p.line)}</span>
-            <span class="grade__term">${h(p.warranty)}</span>
-            ${ARROW}
-          </a></li>`;
-}
-
-/** Pick a room, see its photo and the grades made for it. Works as plain stacked sections without JavaScript. */
-function finderBlock() {
-  return `<section class="section finder" id="finder" aria-labelledby="finder-h" data-finder>
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h-section" id="finder-h">Where will you use it?</h2>
-      <p>Pick a space to see the grades made for it.</p>
-    </div>
-    <div class="finder__tabs" role="tablist" aria-labelledby="finder-h">
-      ${spaces.map((s, i) => `<button class="finder__tab" type="button" role="tab" id="finder-tab-${s.id}" aria-controls="finder-panel-${s.id}" aria-selected="${i === 0}">${h(s.label)}</button>`).join("\n      ")}
-    </div>
-    ${spaces
-      .map(
-        (s) => `<div class="finder__panel" role="tabpanel" id="finder-panel-${s.id}" aria-labelledby="finder-tab-${s.id}">
-      <div class="finder__photo">${picture(s.photo, { sizes: "(min-width: 54rem) 36rem, 92vw" })}</div>
-      <div class="finder__body">
-        <h3 class="finder__title">${h(s.label)}</h3>
-        <p>${h(s.text)}</p>
-        <ul class="grades" role="list">
-          ${s.grades.map(gradeLink).join("\n          ")}
-        </ul>
-      </div>
-    </div>`
-      )
-      .join("\n    ")}
   </div>
 </section>`;
 }
@@ -369,8 +330,6 @@ export function productsPage(site) {
   </div>
 </section>
 
-${finderBlock().replace('class="section finder"', 'class="section section--flush-top finder"')}
-
 <section class="section section--flush-top" aria-labelledby="compare-h">
   <div class="wrap">
     <div class="head">
@@ -637,7 +596,7 @@ export function privacy(site) {
 
       <h2 class="h-sub">What we collect</h2>
       <p><strong>When you send an enquiry:</strong> your name, phone number, city, PIN code and, if you give them, your email, state and your message.</p>
-      <p><strong>When you register a warranty:</strong> your name, mobile number, city, state, PIN code, the product, the dealer you bought from, the invoice date and a copy of your invoice. If you give them, also your WhatsApp number, email, company name, grade and invoice number.</p>
+      <p><strong>When you register a warranty:</strong> your name, mobile number, city, state, PIN code, the product and a copy of your invoice. If you give them, also your WhatsApp number, email, company name, grade and invoice number.</p>
       <p>We do not ask for payment details, and this website sets no advertising or tracking cookies. Your choice of day or night view is saved only in your own browser.</p>
 
       <h2 class="h-sub">Why we collect it</h2>

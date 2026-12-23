@@ -33,11 +33,6 @@
       if (digits.length < 10 || digits.length > 13) return "Enter a phone number with 10 digits, for example 98765 43210.";
     }
     if (type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return "Enter an email address like name@example.com.";
-    if (type === "date") {
-      var d = new Date(value + "T00:00:00");
-      if (isNaN(d)) return "Choose " + label + ".";
-      if (d > new Date()) return "The purchase date can’t be in the future.";
-    }
     return "";
   }
 

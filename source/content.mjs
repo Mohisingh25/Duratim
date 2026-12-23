@@ -200,50 +200,6 @@ export const products = [
   },
 ];
 
-// Grade finder (products page) and the photo tiles on the home page: a room, a photo, and the grades the brochure recommends for it.
-export const spaces = [
-  {
-    id: "kitchens",
-    tile: "Kitchens",
-    label: "Kitchens",
-    photo: "space-kitchens",
-    text: "Steam, spills and heat are part of every kitchen. These grades are bonded with BWP-grade resin and tested for 144 hours in boiling water.",
-    grades: ["dura-pro-fr", "dura-pro", "elite"],
-  },
-  {
-    id: "humid",
-    tile: "Bathrooms",
-    label: "Bathrooms and humid spaces",
-    photo: "space-humid",
-    text: "Where moisture never fully leaves, the bond is what matters. Both grades stay firmly bonded through BoilGuard 144 testing.",
-    grades: ["dura-pro", "elite"],
-  },
-  {
-    id: "furniture",
-    tile: "Wardrobes and beds",
-    label: "Wardrobes, beds and shelving",
-    photo: "space-furniture",
-    text: "For furniture in dry and moderately humid rooms. BWR-grade bonding and both-side calibration make clean joinery and neat finishing easy.",
-    grades: ["select-pro", "select"],
-  },
-  {
-    id: "public",
-    tile: "Offices and hotels",
-    label: "Offices, hotels and hospitals",
-    photo: "space-public",
-    text: "Spaces where safety comes first need plywood that resists fire. Dura Pro FR is treated through the core and certified to IS 5509.",
-    grades: ["dura-pro-fr"],
-  },
-  {
-    id: "life",
-    tile: "A home for life",
-    label: "A home built for life",
-    photo: "space-life",
-    text: "Magnum carries all seven Duratim technologies and a lifetime warranty. It is plywood you choose once, for life.",
-    grades: ["magnum"],
-  },
-];
-
 // Standards and marks. `mark` is [x, width] of that mark inside
 // site/assets/img/brand/certifications.svg (the strip from the brochure, 240.84 wide).
 export const standards = [

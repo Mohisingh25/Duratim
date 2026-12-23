@@ -1,6 +1,6 @@
 // Home-page sections and the enquiry popup. Used by pages.mjs and layout.mjs.
 import { h, icon, svgImg, picture, wordmark, wordmarkIsTall, telHref, ARROW } from "./helpers.mjs";
-import { technologies, products, standards, proof, testimonials, spaces, states, featureLabel, banner } from "../content.mjs";
+import { technologies, products, standards, proof, testimonials, states, featureLabel, banner } from "../content.mjs";
 
 const tech = Object.fromEntries(technologies.map((t) => [t.id, t]));
 const byId = Object.fromEntries(products.map((p) => [p.id, p]));
@@ -195,28 +195,6 @@ export function showcaseBlock(site) {
 </section>`;
 }
 
-/* ---------- Where it is used: photo tiles that open the grade finder ---------- */
-export function spacesBlock() {
-  return `<section class="section section--flush-top" aria-labelledby="spaces-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h-section" id="spaces-h">Where will you use it?</h2>
-      <p>Pick a space to see the grades made for it.</p>
-    </div>
-    <ul class="tiles" role="list">
-      ${spaces
-        .map(
-          (s) => `<li><a class="tile" href="products.html?space=${s.id}#finder">
-        ${picture(s.tilePhoto || s.photo, { sizes: "(min-width: 62rem) 15rem, (min-width: 36rem) 31vw, 46vw", alt: "" })}
-        <span class="tile__text"><b>${h(s.tile)}</b><span>${s.grades.length === 1 ? h(byId[s.grades[0]].name) : `${s.grades.length} grades`}</span></span>
-      </a></li>`
-        )
-        .join("\n      ")}
-    </ul>
-  </div>
-</section>`;
-}
-
 /* ---------- Standards and marks: one tile per mark, cut from the brochure's own strip ---------- */
 const STRIP_W = 240.84;
 const STRIP_H = 24.33;
@@ -300,7 +278,7 @@ export function enquiryFields(prefix, { compact = false } = {}) {
           ${select("state", "State", "Choose a state", states.map((s) => `<option>${h(s)}</option>`).join(""))}
           ${compact ? "" : select("role", "I am a", "Choose one", ["Homeowner", "Architect or interior designer", "Contractor or carpenter", "Dealer or distributor", "Other"].map((r) => `<option>${r}</option>`).join(""))}
           <div class="field field--wide">
-            <label for="${prefix}-message">What are you building? <span class="opt">(optional)</span></label>
+            <label for="${prefix}-message">Your message <span class="opt">(optional)</span></label>
             <textarea class="input" id="${prefix}-message" name="message" rows="${compact ? 3 : 4}"></textarea>
             <p class="field__error" hidden></p>
           </div>
@@ -347,9 +325,7 @@ export function registerFields() {
           <div class="form__grid">
             ${sel("product", "Product", "Choose the product", products.map((p) => p.name), { pick: "the product you bought" })}
             ${sel("grade", "Grade", "Choose the grade", ["BWR", "BWP"], { optional: true })}
-            ${f("dealer", "Dealer or shop name", 'data-label="the dealer or shop you bought from"')}
-            ${f("purchased", "Invoice date", 'type="date" data-label="the invoice date"')}
-            ${f("invoiceNo", "Invoice number", "", { optional: true })}
+            ${f("invoiceNo", "Invoice number", "", { optional: true, wide: true })}
             <div class="field field--wide">
               <label for="r-invoice">Upload your invoice</label>
               <input class="input input--file" id="r-invoice" name="invoice" type="file" accept="image/*,application/pdf" required data-label="a photo or PDF of your invoice" aria-describedby="r-invoice-hint r-invoice-err">

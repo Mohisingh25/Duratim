@@ -117,56 +117,6 @@
     ],
     "jpg": 520
   },
-  "space-kitchens": {
-    "alt": "A modern kitchen with oak-finish cabinets and a built-in oven",
-    "w": 900,
-    "h": 1440,
-    "widths": [
-      520,
-      900
-    ],
-    "jpg": 900
-  },
-  "space-humid": {
-    "alt": "A bright kitchen counter with a sink below a window",
-    "w": 1200,
-    "h": 1920,
-    "widths": [
-      520,
-      900,
-      1200
-    ],
-    "jpg": 900
-  },
-  "space-furniture": {
-    "alt": "A living room with display shelving and cream leather seating",
-    "w": 520,
-    "h": 832,
-    "widths": [
-      520
-    ],
-    "jpg": 520
-  },
-  "space-public": {
-    "alt": "A long corridor lined with vertical timber slats",
-    "w": 900,
-    "h": 1440,
-    "widths": [
-      520,
-      900
-    ],
-    "jpg": 900
-  },
-  "space-life": {
-    "alt": "A grey sofa in front of a wall of vertical timber slats",
-    "w": 900,
-    "h": 1440,
-    "widths": [
-      520,
-      900
-    ],
-    "jpg": 900
-  },
   "plant": {
     "alt": "The hot press line inside the Duratim plant in Hoshiarpur",
     "w": 1571,

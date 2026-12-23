@@ -1,5 +1,5 @@
 /* Duratim — shared behaviour: day/night view, menu, header state, scroll reveals,
-   the calibration sheet, the grade finder, the grade showcase and the hero photos. No dependencies. */
+   the calibration sheet, the grade showcase and the hero photos. No dependencies. */
 (function () {
   "use strict";
 
@@ -137,56 +137,6 @@
     revealEls.forEach(function (el) {
       io.observe(el);
     });
-  }
-
-  /* ---------- Grade finder: tabs that swap a photo and the grades for that room ---------- */
-  var finder = doc.querySelector("[data-finder]");
-  if (finder) {
-    var tabs = [].slice.call(finder.querySelectorAll('[role="tab"]'));
-    var panels = tabs.map(function (t) {
-      return doc.getElementById(t.getAttribute("aria-controls"));
-    });
-    var selectTab = function (index, byUser) {
-      tabs.forEach(function (t, k) {
-        var on = k === index;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (panels[k]) panels[k].hidden = !on;
-      });
-      if (byUser) {
-        tabs[index].focus({ preventScroll: true });
-        // keep the chosen tab in view inside the scrolling row on phones
-        var row = tabs[index].parentNode;
-        if (row.scrollWidth > row.clientWidth) {
-          row.scrollTo({ left: tabs[index].offsetLeft - row.clientWidth / 2 + tabs[index].offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
-        }
-      }
-    };
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () {
-        selectTab(i, true);
-      });
-      t.addEventListener("keydown", function (e) {
-        var to = -1;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (i + 1) % tabs.length;
-        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === "Home") to = 0;
-        else if (e.key === "End") to = tabs.length - 1;
-        if (to > -1) {
-          e.preventDefault();
-          selectTab(to, true);
-        }
-      });
-    });
-    // products.html?space=kitchens#finder opens that space first
-    var startTab = 0;
-    try {
-      var wantSpace = new URLSearchParams(location.search).get("space");
-      tabs.forEach(function (t, k) {
-        if (wantSpace && t.id === "finder-tab-" + wantSpace) startTab = k;
-      });
-    } catch (e) {}
-    selectTab(startTab, false);
   }
 
   /* ---------- Grade showcase: swipe, arrows or the name buttons ---------- */

@@ -27,7 +27,6 @@ python3 -m http.server 8080      # or: npx serve .
 |---|---|---|
 | Phone, WhatsApp, email, hours, social links, domain | `source/site.config.mjs` | `node build.mjs` |
 | Which view visitors see first (day, night, or match their device) | `defaultTheme` in `source/site.config.mjs` | `node build.mjs` |
-| Rooms and grades in "Where will you use it?" | `spaces` in `source/content.mjs` | `node build.mjs` |
 | Product, technology and warranty copy | `source/content.mjs` | `node build.mjs` |
 | Page layout and wording | `source/templates/pages.mjs`, `layout.mjs` | `node build.mjs` |
 | Colours, type, spacing, animation | `source/styles/main.css` | `node build.mjs` |
@@ -99,7 +98,6 @@ this GitHub repository. The site then rebuilds by itself in about a minute.
 | Home banner, computer (3 slides) | 2400 × 1100 |
 | Home banner, phone (3 slides) | 1080 × 1600 |
 | Product photos (6) | 1200 × 1920 |
-| "Where will you use it?" photos (5) | 1200 × 1920 |
 | The plant | 1600 × 1200 |
 | Interior on the About page | 1200 × 1920 |
 | Plantation | 1600 × 1280 |
@@ -186,10 +184,10 @@ uploads the invoice. Set `warrantyEndpoint` in `site.config.mjs` to a URL that a
 `multipart/form-data` POST and answers with any 2xx status. Fields sent:
 
 `name`, `phone`, `whatsapp`, `email`, `company`, `city`, `state`, `pincode`, `product`, `grade`,
-`dealer`, `purchased` (invoice date, YYYY-MM-DD), `invoiceNo`, `invoice` (the file: photo or PDF, up to
+`invoiceNo`, `invoice` (the file: photo or PDF, up to
 5 MB), `consent`, `source`, `sentAt`.
 
-Required on the page: name, mobile, city, state, PIN code, product, dealer, invoice date, invoice file
+Required on the page: name, mobile, city, state, PIN code, product, invoice file
 and the consent box. Until an endpoint is set, the page says "Preview mode" and sends nothing.
 Because a file is attached, WhatsApp or email links cannot carry a registration; it needs a form
 service or your own server.
