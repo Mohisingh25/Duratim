@@ -4667,3 +4667,21 @@ html:not(.no-js) .marks:not(.is-in) .mark__icon {
     transition: opacity 0.7s calc(var(--i) * 110ms), transform 0.85s var(--ease) calc(var(--i) * 110ms);
   }
 }
+
+/* ---------- Questions about the brand (About page) ---------- */
+.faq {
+  margin: 2rem 0 0;
+  max-width: 52rem;
+}
+.faq > div {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.faq dt {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.faq dd {
+  margin: 0.4rem 0 0;
+}
