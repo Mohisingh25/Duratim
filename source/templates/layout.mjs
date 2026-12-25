@@ -12,9 +12,9 @@ const NAV = [
 ];
 
 export function layout(site, page, ver) {
-  const url = site.baseUrl.replace(/\/$/, "") + "/" + (page.file === "index.html" ? "" : page.file);
+  const url = site.baseUrl.replace(/\/$/, "") + "/" + (page.file === "index.html" ? "" : page.file.replace(/\.html$/, ""));
   const ogImage = site.baseUrl.replace(/\/$/, "") + "/assets/img/brand/og.jpg";
-  const title = page.file === "index.html" ? page.title : `${page.title} | ${site.brand}`;
+  const title = page.file === "index.html" ? page.title : `${page.title} | ${site.brandShort}`;
   const ld = (page.jsonLd || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
   const active = page.nav || page.file;
   const theme = ["light", "dark"].includes(site.defaultTheme) ? site.defaultTheme : "auto";
@@ -33,7 +33,8 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/saira-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css?v=${ver.css}">${page.preload ? "\n" + page.preload : ""}
-<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">

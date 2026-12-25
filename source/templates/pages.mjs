@@ -91,7 +91,7 @@ export function home(site) {
   <div class="wrap intro__in">
     <h1 class="h-display intro__title">India’s truly calibrated plywood brand</h1>
     <div class="intro__side">
-      <p class="lede">One uniform thickness, edge to edge, on both faces. Furniture fits right the first time.</p>
+      <p class="lede">Duratim Ply is one uniform thickness, edge to edge, on both faces. Furniture fits right the first time.</p>
       <div class="btn-row">
         <a class="btn btn--primary" ${enquireAttrs("")}>Enquire now</a>
         <a class="btn btn--line" href="warranty.html">Register your warranty</a>
@@ -132,24 +132,24 @@ ${actionsBlock()}`;
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.brandLong,
-    alternateName: site.brand,
+    alternateName: [site.brandShort, "Duratim Plywood", site.brand],
     url: site.baseUrl + "/",
     logo: site.baseUrl + "/assets/img/brand/logo-512.png",
     slogan: site.tagline,
     foundingDate: site.founded,
-    description: "Duratim makes calibrated, high-performance plywood in a fully automated plant in Hoshiarpur, Punjab.",
+    description: "Duratim Performance Ply (Duratim Ply) is an Indian plywood brand made by Talwar Plywood Industries in Hoshiarpur, Punjab. It makes six grades calibrated on both sides: Magnum, Dura Pro FR, Dura Pro, Elite, Select Pro and Select.",
     address: { "@type": "PostalAddress", streetAddress: a.line1, addressLocality: a.city, addressRegion: a.state, addressCountry: "IN", ...(a.postalCode ? { postalCode: a.postalCode } : {}) },
     ...(site.phone ? { telephone: site.phone } : {}),
     ...(site.email ? { email: site.email } : {}),
     sameAs: Object.values(site.social || {}).filter(Boolean),
   };
-  const web = { "@context": "https://schema.org", "@type": "WebSite", name: site.brandLong, url: site.baseUrl + "/" };
+  const web = { "@context": "https://schema.org", "@type": "WebSite", name: site.brandShort, alternateName: [site.brandLong, "Duratim Plywood", site.brand, "duratimply.com"], url: site.baseUrl + "/" };
 
   return {
     file: "index.html",
-    title: "Duratim Performance Ply | India’s Truly Calibrated Plywood Brand",
+    title: "Duratim Ply | India’s Truly Calibrated Plywood Brand",
     description:
-      "Duratim makes plywood calibrated on both sides to one uniform thickness. Six grades with warranties from 11 years to lifetime. Register your warranty or send an enquiry.",
+      "Official website of Duratim Performance Ply. Plywood calibrated on both sides, made in Hoshiarpur, Punjab. Six grades with warranties from 11 years to lifetime.",
     body,
     preload: preloadPhoto("banner-1", "100vw", "banner-1-phone"),
     jsonLd: [org, web],
@@ -157,6 +157,25 @@ ${actionsBlock()}`;
 }
 
 /* ---------- About ---------- */
+
+/** Plain answers to what people ask about the brand. Google and its AI answers read these too. */
+function faqBlock(site) {
+  const faqs = [
+    ["What is Duratim Ply?", `Duratim Ply, in full ${site.brandLong}, is an Indian plywood brand founded in ${site.founded}. Every sheet is calibrated on both sides to one uniform thickness.`],
+    ["Who makes Duratim plywood, and where?", `${site.manufacturer} makes it in a fully automated plant at Vill. Sataur, Dasuya Road, Hoshiarpur, Punjab.`],
+    ["Which grades does Duratim make?", `Six: ${products.map((p) => `${p.name} (${p.warranty === "Lifetime" ? "lifetime" : p.warranty.replace(" years", "-year")} warranty)`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`],
+    ["Which Duratim plywood is right for a kitchen or bathroom?", "Elite, Dura Pro and Dura Pro FR. All three are tested for 144 hours in boiling water. Dura Pro FR is also fire retardant."],
+    ["How do I register my Duratim warranty?", "Fill in the form on our warranty page and upload your invoice."],
+  ];
+  return `<section class="section section--flush-top" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 class="h-section" id="faq-h">Questions about Duratim Ply</h2>
+    <dl class="faq">
+      ${faqs.map(([q, a]) => `<div><dt>${h(q)}</dt><dd>${h(a)}</dd></div>`).join("\n      ")}
+    </dl>
+  </div>
+</section>`;
+}
 
 export function about(site) {
   const a = site.address;
@@ -238,11 +257,13 @@ export function about(site) {
   </div>
 </section>
 
+${faqBlock(site)}
+
 ${actionsBlock()}`;
 
   return {
     file: "about.html",
-    title: "About Duratim: Our Story, Vision and Sustainability",
+    title: "About Us: Our Story, Vision and Sustainability",
     description:
       "Founded in 2022 in Hoshiarpur, Punjab and backed by three generations in plywood, Duratim makes calibrated plywood from responsibly grown agro-forestry timber.",
     body,
@@ -364,7 +385,7 @@ ${band("Not sure which grade you need?", "Tell us where the plywood will be used
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `Duratim ${p.name}`, url: `${site.baseUrl}/${p.id}.html` })),
+        itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `Duratim ${p.name}`, url: `${site.baseUrl}/${p.id}` })),
       },
     ],
   };
@@ -433,20 +454,20 @@ export function productPage(site, p, i) {
       {
         "@context": "https://schema.org",
         "@type": "Product",
-        name: `Duratim ${p.name}`,
+        name: `Duratim ${p.name} Plywood`,
         category: "Plywood",
         description: p.body[0] + " " + p.body[1],
         image: `${site.baseUrl}/${photoUrl(p.photo)}`,
         brand: { "@type": "Brand", name: site.brand },
         manufacturer: { "@type": "Organization", name: site.manufacturer },
-        url: `${site.baseUrl}/${p.id}.html`,
+        url: `${site.baseUrl}/${p.id}`,
       },
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: site.baseUrl + "/" },
-          { "@type": "ListItem", position: 2, name: "Products", item: site.baseUrl + "/products.html" },
+          { "@type": "ListItem", position: 2, name: "Products", item: site.baseUrl + "/products" },
           { "@type": "ListItem", position: 3, name: p.name },
         ],
       },
@@ -509,7 +530,7 @@ export function warranty(site) {
 
   return {
     file: "warranty.html",
-    title: "Register Your Duratim Plywood Warranty",
+    title: "Register Your Plywood Warranty",
     description: "Register your Duratim plywood warranty online. Fill in your details, choose the product and upload your invoice.",
     body,
     noQuickbar: true,
@@ -569,7 +590,7 @@ export function contact(site) {
 
   return {
     file: "contact.html",
-    title: "Contact Duratim: Plywood Enquiries and Dealership",
+    title: "Contact Us: Plywood Enquiries and Dealership",
     description: `Send an enquiry to Duratim Performance Ply. Manufacturing unit: ${site.manufacturer}, ${a.line1}, ${a.city}, ${a.state}, ${a.country}.`,
     body,
     noDialog: true,
@@ -622,7 +643,7 @@ export function privacy(site) {
 
 export function notFound(site) {
   // Folder the site lives in: "/" on its own domain, "/duratim-website/" on a github.io project address.
-  const basePath = new URL(site.baseUrl + "/").pathname;
+  const basePath = site.basePath;
   return {
     file: "404.html",
     title: "Page not found",
