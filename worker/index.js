@@ -13,7 +13,19 @@ const MIN_LENGTH = 12;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!isAdmin(url.pathname)) return env.ASSETS.fetch(request);
+
+    // One address for Google: https://www.duratimply.com
+    if (url.hostname === "duratimply.com" || (url.hostname === "www.duratimply.com" && url.protocol === "http:")) {
+      return Response.redirect("https://www.duratimply.com" + url.pathname + url.search, 301);
+    }
+
+    if (!isAdmin(url.pathname)) {
+      const res = await env.ASSETS.fetch(request);
+      if (!url.hostname.endsWith(".workers.dev")) return res;
+      const copy = new Response(res.body, res); // the test address stays out of Google
+      copy.headers.set("X-Robots-Tag", "noindex");
+      return copy;
+    }
 
     const password = env.ADMIN_PASSWORD || "";
     if (password.length < MIN_LENGTH) {
