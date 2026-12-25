@@ -10,6 +10,7 @@ export default {
 
   brand: "Duratim",
   brandLong: "Duratim Performance Ply",
+  brandShort: "Duratim Ply", // what people type into Google; used in page titles
   tagline: "India’s truly calibrated plywood brand",
   founded: "2022",
 

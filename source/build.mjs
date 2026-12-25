@@ -24,9 +24,10 @@ const write = (p, data) => {
 };
 const hash = (s) => createHash("md5").update(s).digest("hex").slice(0, 8);
 
-// The GitHub Pages workflow passes the real address of the published site, so links,
-// the sitemap and the "page not found" page are right there without editing the config.
-if (process.env.SITE_URL) site.baseUrl = process.env.SITE_URL;
+// Every copy of the site (Cloudflare, GitHub Pages) names www.duratimply.com as the original,
+// so Google lists that one and not a duplicate.
+// Folder the site sits in: / on the real domain, /Duratim/ on GitHub Pages.
+site.basePath = new URL((process.env.SITE_URL || site.baseUrl).replace(/\/*$/, "/")).pathname;
 site.baseUrl = site.baseUrl.replace(/\/+$/, "");
 // Brochure download: hide the buttons if the file is missing, and show its size.
 if (site.brochure && !existsSync(join(OUT, site.brochure))) site.brochure = "";
@@ -90,7 +91,12 @@ const all = [
   pages.privacy(site),
   pages.notFound(site),
 ];
-for (const page of all) write(page.file, layout(site, page, ver));
+// Cloudflare serves /about, and redirects /about.html to it. Linking straight to /about saves a redirect on every click.
+const cleanLinks = (html) => html.replace(/href="([a-z0-9-]+)\.html([?#"])/g, (m, name, end) => `href="${name === "index" ? "./" : name}${end}`);
+for (const page of all) {
+  const html = layout(site, page, ver);
+  write(page.file, process.env.WORKERS_CI ? cleanLinks(html) : html);
+}
 
 // 5. Files for search engines, browsers and hosting.
 const today = new Date().toISOString().slice(0, 10);
@@ -99,7 +105,7 @@ write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     all
       .filter((p) => !p.noindex)
-      .map((p) => `  <url><loc>${site.baseUrl}/${p.file === "index.html" ? "" : p.file}</loc><lastmod>${today}</lastmod></url>`)
+      .map((p) => `  <url><loc>${site.baseUrl}/${p.file === "index.html" ? "" : p.file.replace(/\.html$/, "")}</loc><lastmod>${today}</lastmod></url>`)
       .join("\n") +
     `\n</urlset>\n`
 );
